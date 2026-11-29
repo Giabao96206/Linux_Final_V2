@@ -1,0 +1,131 @@
+{
+  "purpose": "Public examples for Watcher monitoring; public matches are not proof of leaks or maliciousness.",
+  "items": [
+    {
+      "path": "/api/threats_watcher/monitored-keywords/",
+      "id": 1,
+      "name": "Microsoft",
+      "created": true
+    },
+    {
+      "path": "/api/threats_watcher/monitored-keywords/",
+      "id": 2,
+      "name": "Windows",
+      "created": true
+    },
+    {
+      "path": "/api/threats_watcher/monitored-keywords/",
+      "id": 3,
+      "name": "Fortinet",
+      "created": true
+    },
+    {
+      "path": "/api/threats_watcher/monitored-keywords/",
+      "id": 4,
+      "name": "Cisco",
+      "created": true
+    },
+    {
+      "path": "/api/threats_watcher/monitored-keywords/",
+      "id": 5,
+      "name": "Chrome",
+      "created": true
+    },
+    {
+      "path": "/api/threats_watcher/monitored-keywords/",
+      "id": 6,
+      "name": "ransomware",
+      "created": true
+    },
+    {
+      "path": "/api/threats_watcher/source/",
+      "id": 218,
+      "name": "https://www.cert.ssi.gouv.fr/feed/",
+      "created": true
+    },
+    {
+      "path": "/api/threats_watcher/source/",
+      "id": 219,
+      "name": "https://api.msrc.microsoft.com/update-guide/rss",
+      "created": true
+    },
+    {
+      "path": "/api/threats_watcher/source/",
+      "id": 24,
+      "name": "https://blog.talosintelligence.com/rss/",
+      "created": false
+    },
+    {
+      "path": "/api/cyber_watch/watch-rules/",
+      "id": 1,
+      "name": "DEMO - Microsoft và trình duyệt",
+      "created": true
+    },
+    {
+      "path": "/api/cyber_watch/watch-rules/",
+      "id": 2,
+      "name": "DEMO - ImageMagick và Ruby",
+      "created": true
+    },
+    {
+      "path": "/api/cyber_watch/watch-rules/",
+      "id": 3,
+      "name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "created": true
+    },
+    {
+      "path": "/api/data_leak/keyword/",
+      "id": 1,
+      "name": "thalesgroup-cert/Watcher",
+      "created": true
+    },
+    {
+      "path": "/api/data_leak/keyword/",
+      "id": 2,
+      "name": "OWASP Juice Shop",
+      "created": true
+    },
+    {
+      "path": "/api/common/legitimate_domains/",
+      "id": 14,
+      "name": "python.org",
+      "created": true
+    },
+    {
+      "path": "/api/site_monitoring/site/",
+      "id": 2,
+      "name": "www.python.org",
+      "created": true
+    },
+    {
+      "path": "/api/common/legitimate_domains/",
+      "id": 15,
+      "name": "mozilla.org",
+      "created": true
+    },
+    {
+      "path": "/api/site_monitoring/site/",
+      "id": 3,
+      "name": "www.mozilla.org",
+      "created": true
+    },
+    {
+      "path": "/api/dns_finder/keyword_monitored/",
+      "id": 1,
+      "name": "thalesgroup-cert",
+      "created": true
+    },
+    {
+      "path": "/api/threats_watcher/monitored-keywords/",
+      "id": 7,
+      "name": "lừa đảo",
+      "created": true
+    },
+    {
+      "path": "/api/threats_watcher/source/",
+      "id": 220,
+      "name": "https://vnexpress.net/rss/so-hoa.rss",
+      "created": true
+    }
+  ]
+}

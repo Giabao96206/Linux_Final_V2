@@ -1,0 +1,84 @@
+name: watcher-vm
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db_watcher:
+    image: mysql:8.0.40
+    restart: unless-stopped
+    env_file: .env.vm
+    environment:
+      MYSQL_DATABASE: db_watcher
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD="$$MYSQL_PASSWORD" mysqladmin -u "$$MYSQL_USER" ping --silent']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    logging: *logging
+
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - ./Searx/searx:/etc/searxng:rw
+    logging: *logging
+
+  certstream:
+    image: 0rickyy0/certstream-server-go:v1.8.2
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - ./certstream-config.yaml:/app/config.yaml:ro
+    healthcheck:
+      test: [CMD, pgrep, certstream]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    logging: *logging
+
+  watcher:
+    image: ghcr.io/thalesgroup-cert/watcher:latest
+    restart: unless-stopped
+    env_file: .env.vm
+    environment:
+      NO_PROXY: localhost,127.0.0.1,db_watcher,searxng,certstream
+      no_proxy: localhost,127.0.0.1,db_watcher,searxng,certstream
+    command: [python, manage.py, runserver, '0.0.0.0:9002', --noreload]
+    ports:
+      - "9002:9002"
+    volumes:
+      - model_cache:/root/.cache/huggingface
+      - ./Watcher/Watcher/frontend/static/frontend:/app/Watcher/frontend/static/frontend:ro
+      - ./Watcher/Watcher/frontend/static/frontend:/app/Watcher/static/frontend:ro
+      - ./Watcher/Watcher/dns_finder:/app/Watcher/dns_finder:ro
+    depends_on:
+      db_watcher:
+        condition: service_healthy
+      searxng:
+        condition: service_started
+      certstream:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, curl, -fsS, -o, /dev/null, 'http://127.0.0.1:9002/']
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+    logging: *logging
+
+volumes:
+  db_data:
+  model_cache:

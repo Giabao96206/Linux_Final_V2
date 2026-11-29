@@ -1,0 +1,2532 @@
+{
+  "rss_keywords": [
+    {
+      "id": 1,
+      "name": "Microsoft",
+      "occurrences": 241,
+      "level": "super_hot",
+      "last_seen": "2026-11-29T12:39:16.955563",
+      "posturls": [
+        "https://canarytrap.com/resources/most-common-penetration-test-findings/,2026-11-29 06:29:03",
+        "https://bsky.app/profile/hacker.at.thenote.app/post/3n3fhlckods24,2026-11-29 02:43:00",
+        "https://www.itsecuritynews.info/it-security-news-roundup-2026-11-28-afternoon-cisa-flags-mitel-zero-days-sap-octopus-and-air-force-breaches/,2026-11-29 00:05:45",
+        "https://bsky.app/profile/hacker.at.thenote.app/post/3n3f2gpw4wk24,2026-11-28 22:47:00",
+        "https://bsky.app/profile/hacker.at.thenote.app/post/3n3eyqajas224,2026-11-28 22:17:00",
+        "https://bsky.app/profile/hacker.at.thenote.app/post/3n3ewzouhuk24,2026-11-28 21:46:00",
+        "https://securityaffairs.com/204166/cyber-crime/booba-ransomware-attack-on-water-plant-reveals-monitoring-blind-spot.html,2026-11-28 17:51:27",
+        "https://bsky.app/profile/ninjaowl.ai/post/3n3ctlhh5gr2z,2026-11-28 01:39:00",
+        "https://canarytrap.com/resources/smart-homes-security/,2026-11-27 23:21:12",
+        "https://securityaffairs.com/204136/security/air-force-cloud-one-breach-updates-blocked-migration-paused-scope-unknown.html,2026-11-27 22:03:05",
+        "https://bsky.app/profile/ninjaowl.ai/post/3n3cezvhacm2n,2026-11-27 21:19:00",
+        "https://www.sentinelone.com/blog/the-good-the-bad-and-the-ugly-in-cybersecurity-week-48-8,2026-11-27 21:00:00",
+        "https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html,2026-11-27 18:49:34",
+        "https://www.helpnetsecurity.com/2026/11/27/artex-ai-pentest-framework-china-north-korea-state-hackers/,2026-11-27 18:06:57",
+        "https://securityaffairs.com/204100/data-breach/fifa-confirms-a-cyberattack-hackers-claim-12-gb-of-internal-files.html,2026-11-27 15:48:03",
+        "https://korben.info/windows-11-moins-de-ram.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-27 15:27:26",
+        "https://cio.economictimes.indiatimes.com/news/data-center/japans-jera-enters-talks-with-anthropic-meta-to-build-data-centres/136212035,2026-11-27 13:30:25",
+        "https://www.computerworld.com/article/4254127/microsoft-365-backup-extends-retention-period-from-two-to-ten-years.html,2026-11-27 12:44:00",
+        "https://bsky.app/profile/innovirtuoso.bsky.social/post/3n3b7kfqb2p2q,2026-11-27 10:08:00",
+        "https://bsky.app/profile/techhelpkb.bsky.social/post/3n3aki5nnm22h,2026-11-27 03:51:00",
+        "https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433,2026-11-27 02:04:00",
+        "https://bsky.app/profile/techhelpkb.bsky.social/post/3n3a27afo3c2m,2026-11-26 23:00:00",
+        "https://bsky.app/profile/virusbtn.bsky.social/post/3n37i375hjc2c,2026-11-26 17:35:00",
+        "https://www.computerworld.com/article/4253555/microsoft-sets-one-hour-recovery-goal-after-worst-ever-m365-outage.html,2026-11-26 17:20:34",
+        "https://bsky.app/profile/hackread.bsky.social/post/3n37etijh2k2r,2026-11-26 16:37:00",
+        "https://hackread.com/hackers-hugging-face-ai-site-builder-fake-microsoft-login-pages/,2026-11-26 16:28:59",
+        "https://www.computerweekly.com/news/366655349/Capita-CEO-goodbye-message-talks-up-tech-transformation-but-AI-failure-is-his-legacy,2026-11-26 13:45:00",
+        "https://www.computerweekly.com/news/366655555/Cloudera-bets-on-hybrid-AI-and-data-sovereignty-as-Middle-East-demand-accelerates,2026-11-26 13:05:00",
+        "https://blog.qualys.com/category/product-tech,2026-11-26 12:33:42",
+        "https://www.hkcert.org/security-bulletin/microsoft-edge-multiple-vulnerabilities_20261126,2026-11-26 09:00:00",
+        "https://bsky.app/profile/innovirtuoso.bsky.social/post/3n35sewdjlb2z,2026-11-26 01:35:00",
+        "https://www.theregister.com/security/2026/11/25/microsofts-ntlm-security-changes-trip-up-third-party-logins/5312085,2026-11-26 00:01:00",
+        "https://www.cybersecuritydive.com/news/microsoft-remediates-azure-flaw-following-attacks-against-norwegian-energy/875755/,2026-11-25 22:36:37",
+        "https://bsky.app/profile/cert-fr.bsky.social/post/3n35h6vxaod2u,2026-11-25 22:14:00",
+        "https://bsky.app/profile/techhelpkb.bsky.social/post/3n35gvj5zi227,2026-11-25 22:09:00",
+        "https://www.secureblink.com/threat-feeds/cert-in-ties-ai-agentic-frameworks-to-bank-payment-fraud,2026-11-25 21:24:33",
+        "https://www.undernews.fr/hacking-hacktivisme/le-detournement-dartex-pour-pirater-la-commission-europeenne-ou-la-cia-illustre-la-montee-en-puissance-de-lia-agentique-offensive.html,2026-11-25 21:18:08",
+        "https://bsky.app/profile/keesnk.bsky.social/post/3n35dfabv3c2d,2026-11-25 21:06:00",
+        "https://bsky.app/profile/reconbee.bsky.social/post/3n35bdaqs5c2a,2026-11-25 20:29:00",
+        "https://bsky.app/profile/reconbee.bsky.social/post/3n35bbvh5d22a,2026-11-25 20:29:00",
+        "https://www.computerworld.com/article/4251640/why-the-blue-tsunami-may-help-microsoft.html,2026-11-25 18:00:00",
+        "https://bsky.app/profile/virusbtn.bsky.social/post/3n34vojlk4s2d,2026-11-25 17:01:00",
+        "https://www.computerworld.com/article/4252841/openclaw-launches-an-ai-performance-benchmark-that-it-argues-is-more-realistic-than-others.html,2026-11-25 09:33:03",
+        "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1620/,2026-11-25 07:00:00",
+        "https://www.techrepublic.com/article/news-microsoft-365-code-red-outage-response/,2026-11-25 03:28:44",
+        "https://www.kaspersky.com/blog/humans-review-chatgpt-copilot/57611/,2026-11-24 23:38:35",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-112732,2026-11-24 23:00:00",
+        "https://blog.knowbe4.com/microsoft-outage-phishing-email-surge,2026-11-24 20:00:01",
+        "https://www.computerworld.com/article/4252292/microsoft-has-an-old-but-new-idea-for-pc-upgrades-cloud-pcs.html,2026-11-24 19:52:22",
+        "https://www.malwarebytes.com/blog/news/2026/11/new-windows-security-check-could-let-apps-block-access,2026-11-24 19:22:17",
+        "https://thehackernews.com/2026/11/microsoft-fixes-azure-api-management.html,2026-11-24 17:44:49",
+        "https://www.infosecurity-magazine.com/blogs/mind-the-hack-omnial-ai-microsoft/,2026-11-24 17:10:00",
+        "https://korben.info/stalwart-remplace-exchange.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-24 15:12:14",
+        "https://www.theregister.com/off-prem/2026/11/23/everything-going-down-at-once-wasnt-evidence-of-a-conspiracy-but-the-truth-may-be-scarier/5311458,2026-11-23 21:04:00",
+        "https://www.computerworld.com/article/4245310/ai-agent-security-concerns-kick-start-confidential-computing.html,2026-11-23 19:42:27",
+        "https://www.theregister.com/security/2026/11/23/norway-links-energy-firm-cyberattacks-to-critical-azure-api-management-flaw/5311598,2026-11-23 19:29:00",
+        "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families,2026-11-23 18:35:39",
+        "https://korben.info/rdma-usb4-windows-ia-locale.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-23 18:23:25",
+        "https://www.seqrite.com/blog/cloader-bot-campaign-targets-thai-organizations-through-luajit-based-malware-delivery/,2026-11-23 15:52:46",
+        "https://www.theregister.com/columnists/2026/11/23/when-microsoft-apple-and-the-faa-cant-keep-it-up-its-a-system-of-a-down/5311363,2026-11-23 15:42:00",
+        "https://bsky.app/profile/techhelpkb.bsky.social/post/3n2xhd54nm226,2026-11-23 13:01:00",
+        "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1604/,2026-11-23 07:00:00",
+        "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1603/,2026-11-23 07:00:00",
+        "https://bsky.app/profile/techhelpkb.bsky.social/post/3n2uldte22s2d,2026-11-22 09:35:00",
+        "https://bsky.app/profile/hackread.bsky.social/post/3n2t5whip3s23,2026-11-21 20:02:00",
+        "https://cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks,2026-11-21 10:17:16",
+        "https://bsky.app/profile/techhelpkb.bsky.social/post/3n2rirlpfi22o,2026-11-21 04:11:00",
+        "https://cisomag.com/every-agent-passed-the-audit-the-data-still-walked-out/,2026-11-21 00:08:43",
+        "https://www.darkreading.com/cyber-risk/what-we-missed-nvidia-ceo-scandal-rocks-ai-industry,2026-11-21 00:04:04",
+        "https://www.zdnet.com/innovation/signal-restricts-screenshots-over-ai-agent-concerns/,2026-11-21 00:03:37",
+        "https://www.sentinelone.com/blog/the-good-the-bad-and-the-ugly-in-cybersecurity-week-47-8,2026-11-20 23:14:03",
+        "https://cyble.com/blog/europe-2027-cyber-compliance/,2026-11-20 21:02:09",
+        "https://www.darkreading.com/endpoint-security/microsoft-offense-defense-ai-security-tools,2026-11-20 20:51:30",
+        "https://www.computerworld.com/article/4251449/nadella-heres-why-microsoft-offered-buyouts-to-60000-employees.html,2026-11-20 14:21:00",
+        "https://bsky.app/profile/techhelpkb.bsky.social/post/3n2pb7acptc2s,2026-11-20 06:50:00",
+        "https://blog.talosintelligence.com/the-internet-needs-a-nap-and-you-do-too/,2026-11-20 02:00:00",
+        "https://bsky.app/profile/techhelpkb.bsky.social/post/3n2oqqtq3c22j,2026-11-20 01:55:00",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118302,2026-11-19 23:00:00",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83722,2026-11-19 23:00:00",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83760,2026-11-19 23:00:00",
+        "https://bsky.app/profile/peter-ruairc.bsky.social/post/3n2o4li3dke22,2026-11-19 19:55:00",
+        "https://www.techrepublic.com/article/news-microsoft-agent-framework-pypi-credential-theft/,2026-11-19 18:27:47",
+        "https://duo.com/blog/protect-entra-id-with-duo,2026-11-19 12:00:00",
+        "https://www.malwarebytes.com/blog/ai/2026/11/outage-or-attack-dont-let-social-media-fill-in-the-gaps,2026-11-19 05:07:01",
+        "https://www.imperva.com/blog/java4shell-cve-2026-114938-what-you-need-to-know-and-how-imperva-protects-you/,2026-11-19 04:41:03",
+        "https://isc.sans.edu/diary/rss/33532,2026-11-19 02:54:50",
+        "https://www.techrepublic.com/article/news-november-2026-tech-outages-timeline/,2026-11-19 02:30:35",
+        "https://www.cert.at/en/blog/2026/11/quo-vadis-cvd,2026-11-19 00:02:24",
+        "https://blog.cloudflare.com/java4shell-waf-protection/,2026-11-18 21:52:10",
+        "https://www.zdnet.com/innovation/microsoft-licensed-weights-ai-models-ignite-2026/,2026-11-18 19:56:53",
+        "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/,2026-11-18 18:00:00",
+        "https://cybersafe.news/java4shell-vulnerability-poses-serious-threat-to-major-java-applications/,2026-11-18 17:24:52",
+        "https://cybersafe.news/malicious-microsoft-agent-framework-versions-exposed/,2026-11-18 17:12:35",
+        "https://bsky.app/profile/virusbtn.bsky.social/post/3n2lccnbqh22o,2026-11-18 16:59:00",
+        "https://blog.qualys.com/category/vulnerabilities-threat-research,2026-11-18 06:00:59",
+        "https://www.techrepublic.com/article/news-microsoft-365-cloud-backup-data-recovery/,2026-11-17 23:22:07",
+        "https://www.kaspersky.com/blog/microsoft-365-outage-phishing/56724/,2026-11-17 18:40:23",
+        "https://any.run/cybersecurity-blog/us-logistics-cyber-threats-3-campaigns/,2026-11-17 18:32:09",
+        "https://www.cyberpilot.io/cyberpilot-blog/how-to-stop-phishing-report-overload-in-microsoft-defender,2026-11-17 17:38:23",
+        "https://bsky.app/profile/peter-ruairc.bsky.social/post/3n2ioafidkc2k,2026-11-17 15:55:00",
+        "https://bsky.app/profile/keesnk.bsky.social/post/3n2ieu6ergs2a,2026-11-17 13:07:00",
+        "https://bsky.app/profile/keesnk.bsky.social/post/3n2iepoemis2a,2026-11-17 13:04:00",
+        "https://www.janbrennenstuhl.eu/refresh-token-lifetime/,2026-11-17 06:00:00",
+        "https://bsky.app/profile/peter-ruairc.bsky.social/post/3n2gl6sf3cc22,2026-11-16 19:55:00",
+        "https://heimdalsecurity.com/blog/microsoft-copilot-adoption-gap/,2026-11-16 19:14:43",
+        "https://www.troyhunt.com/weekly-update-530/,2026-11-16 14:09:38",
+        "https://bsky.app/profile/peter-ruairc.bsky.social/post/3n2dncmbnl427,2026-11-15 15:55:00",
+        "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/,2026-11-14 04:23:19",
+        "https://blog.talosintelligence.com/artex-and-beyond/,2026-11-14 03:57:13",
+        "https://www.wired.com/story/microsoft-365-crawls-back-to-life-after-a-24-hour-outage/,2026-11-14 02:08:57",
+        "https://www.sentinelone.com/blog/the-good-the-bad-and-the-ugly-in-cybersecurity-week-46-8,2026-11-14 00:46:55",
+        "https://www.wired.com/story/the-microsoft-outage-is-a-warning-for-the-world/,2026-11-14 00:15:54",
+        "https://bsky.app/profile/technijian.bsky.social/post/3n26xgjk5zs2t,2026-11-13 19:12:00",
+        "https://bsky.app/profile/rcinghio.bsky.social/post/3n26wl2qhis2u,2026-11-13 18:57:00",
+        "https://bsky.app/profile/cyber-asia.bsky.social/post/3n26gkg3gec2u,2026-11-13 14:10:00",
+        "https://www.wired.com/story/major-microsoft-outlook-outage-hits-365-customers-north-america/,2026-11-13 03:01:33",
+        "https://blog.talosintelligence.com/never-be-afraid-to-ask-questions/,2026-11-13 02:00:00",
+        "https://bsky.app/profile/hackread.bsky.social/post/3n24vpst6gc2d,2026-11-12 23:36:00",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-316-01,2026-11-12 19:00:00",
+        "https://cyble.com/blog/can-agentic-ai-investigate-phishing-campaign/,2026-11-12 13:20:29",
+        "https://duo.com/blog/unlocking-identity-visibility-for-microsoft,2026-11-12 12:00:00",
+        "https://cybersafe.news/cereal-malware-targets-government-servers/,2026-11-11 20:21:59",
+        "https://cybersafe.news/microsoft-fixes-1259-vulnerabilities-in-latest-update/,2026-11-11 20:04:24",
+        "https://bsky.app/profile/keesnk.bsky.social/post/3mzzf36pmm22w,2026-11-11 14:01:00",
+        "https://bsky.app/profile/keesnk.bsky.social/post/3mzzf24bky22w,2026-11-11 14:00:00",
+        "https://duo.com/blog/agentic-security-starts-with-visibility,2026-11-11 12:00:00",
+        "https://www.jpcert.or.jp/english/at/2026/at260035.html,2026-11-11 09:21:00",
+        "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-november-2026/,2026-11-11 08:41:17",
+        "https://krebsonsecurity.com/2026/11/microsoft-fixes-nearly-1100-security-vulnerabilities/,2026-11-11 04:55:03",
+        "https://any.run/cybersecurity-blog/formbook-malware-analysis-november-2026/,2026-11-10 19:40:37",
+        "https://www.infosecurity-magazine.com/blogs/microsoft-sspr-changes-options/,2026-11-10 19:00:00",
+        "https://www.sentinelone.com/blog/the-good-the-bad-and-the-ugly-in-cybersecurity-week-45-8,2026-11-07 01:30:54",
+        "https://bsky.app/profile/keesnk.bsky.social/post/3mzngnqjomc23,2026-11-06 19:57:00",
+        "https://bsky.app/profile/keesnk.bsky.social/post/3mznghfl4gs23,2026-11-06 19:53:00",
+        "https://www.seqrite.com/blog/armorsteal-unpacked-breaking-down-a-python-malware-kit-that-steals-data-and-mines-crypto/,2026-11-06 18:43:12",
+        "https://www.recordedfuture.com/blog/october-2026-cve-landscape,2026-11-06 07:00:00",
+        "https://www.virtru.com/blog/file-encryption/gcc-high-otp-retirement-file-sharing,2026-11-05 03:41:08",
+        "https://bsky.app/profile/technijian.bsky.social/post/3mzfpnxft322p,2026-11-03 18:17:00",
+        "https://www.seqrite.com/blog/the-evolution-of-qilin-agenda-a-comparative-reverse-engineering-analysis-of-qilin-agenda-ransomware-across-2026/,2026-11-03 14:34:30",
+        "https://www.sentinelone.com/blog/how-sentinelone-blocked-apt29-s-captivecrunch-campaign/,2026-11-03 02:54:58",
+        "https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/,2026-10-31 19:00:00",
+        "https://www.sentinelone.com/blog/stopping-node2shell-sentinelone-protects-customers-from-brotli-based-RCE/,2026-10-30 22:06:45",
+        "https://www.scnsoft.com/security/azure-security-essentials,2026-10-30 14:19:13",
+        "https://cio.economictimes.indiatimes.com/news/next-gen-technologies/nvision-develops-quantum-computing-chips-using-smartphone-display-techniques/135293371,2026-10-30 09:31:00",
+        "https://cyber.gc.ca/en/guidance/managing-security-risks-vibe-coding-itsm60043,2026-10-30 03:28:02",
+        "https://blog.talosintelligence.com/a-quiet-week-in-infosec/,2026-10-30 01:00:00",
+        "https://blog.talosintelligence.com/ir-trends-q3-2026/,2026-10-29 21:00:00",
+        "https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/,2026-10-29 17:00:00",
+        "https://cisomag.com/who-do-we-fire-when-the-agent-gets-it-wrong-inside-the-agentic-ai-soc/,2026-10-28 02:15:05",
+        "https://www.itpro.com/security/phishing/microsoft-teams-is-getting-a-suite-new-ai-features-to-crack-down-on-phishing-attacks,2026-10-27 22:08:57",
+        "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-joins-microsoft-integrated-cloud-email-security-ices-ecosystem,2026-10-26 23:14:47",
+        "https://cyber.gc.ca/en/guidance/cyber-threat-bulletin-agentic-artificial-intelligence-accelerating-cyber-attacks,2026-10-26 21:01:03",
+        "https://cyber.gc.ca/en/guidance/cyber-threat-aviation,2026-10-24 01:06:10",
+        "https://www.exabeam.com/blog/security-operations-center/what-is-the-difference-between-exabeam-and-crowdstrike-for-siem-and-security-operations/,2026-10-23 00:05:55",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-293a,2026-10-20 02:18:07",
+        "https://bsky.app/profile/keesnk.bsky.social/post/3my5ajbclzk2y,2026-10-18 15:59:00",
+        "https://bsky.app/profile/keesnk.bsky.social/post/3my5aexf2ms2y,2026-10-18 15:57:00",
+        "https://blogs.vmware.com/security/2026/10/genai-zero-trust-threat-defense.html,2026-10-17 04:09:33",
+        "https://www.virtru.com/blog/data-centric-security/beyond-the-sandbox,2026-10-14 21:35:32",
+        "https://www.jpcert.or.jp/english/at/2026/at260031.html,2026-10-14 09:25:00",
+        "https://krebsonsecurity.com/2026/10/microsoft-patches-more-than-1400-security-flaws/,2026-10-14 06:24:53",
+        "https://cisomag.com/what-the-nuclear-treaty-got-right-and-why-ai-still-cant-use-it/,2026-10-14 04:16:32",
+        "https://cisomag.com/ec-council-releases-adg-2-0-and-offers-its-ai-governance-crosswalks-free-to-every-government-regulator-and-standards-body-as-nations-split-on-ai-rules/,2026-10-14 03:41:39",
+        "https://cio.economictimes.indiatimes.com/news/next-gen-technologies/microsoft-plans-huge-deployment-of-its-own-ai-chips-with-an-eye-on-saving-costs/134906279,2026-10-13 09:33:43",
+        "https://www.recordedfuture.com/blog/september-2026-cve-landscape,2026-10-13 07:00:00",
+        "https://cyber.gc.ca/en/guidance/canadian-centre-cyber-security-uses-frontier-ai-accelerate-malware-reverse-engineering,2026-10-10 00:03:01",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-281a,2026-10-06 23:22:53",
+        "https://www.welivesecurity.com/en/videos/month-security-tony-anscombe-september-2026/,2026-09-30 15:00:00",
+        "https://www.hackingarticles.in/windows-privilege-escalation-semanagevolumeprivilege/,2026-09-25 20:22:30",
+        "https://cyber.gc.ca/en/news-events/joint-guidance-detecting-and-mitigating-active-directory-compromises,2026-09-15 20:39:46",
+        "https://www.exploitone.com/artificial-intelligence-security/when-the-soc-stops-following-playbooks-and-starts-thinking-automating-the-soc-with-ai-agents/,2026-09-15 02:10:48",
+        "https://bsky.app/profile/happygeek.bsky.social/post/3mv3mde6o3k2e,2026-09-09 20:10:00",
+        "https://duo.com/blog/duo-vs-okta-iam-comparison,2026-09-09 11:00:00",
+        "https://www.jpcert.or.jp/english/at/2026/at260025.html,2026-09-09 09:36:00",
+        "https://bsky.app/profile/seifreed.bsky.social/post/3muzij5cfic2s,2026-09-08 23:56:00",
+        "https://duo.com/blog/active-directory-hardening,2026-09-01 11:00:00",
+        "https://duo.com/blog/duo-identity-security-education,2026-08-27 11:00:00",
+        "https://vistainfosec.com/blog/ai-llm-penetration-testing-guide/,2026-08-26 14:18:33",
+        "https://ventureinsecurity.net/p/how-ai-is-actually-remaking-security,2026-08-26 06:44:31",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-237a,2026-08-20 23:32:14",
+        "https://bsky.app/profile/mbissey.bsky.social/post/3mtg4of6ace2s,2026-08-19 13:39:00",
+        "https://bsky.app/profile/heitec.bsky.social/post/3mtdiitvyi72b,2026-08-18 12:32:00",
+        "https://www.exploitone.com/tutorials/from-dmz-escape-to-full-network-access-how-hackers-could-use-hermes-ai-as-an-autonomous-cyber-weapon/,2026-08-17 22:39:10",
+        "https://www.jpcert.or.jp/english/at/2026/at260022.html,2026-08-12 09:27:00",
+        "https://duo.com/blog/duo-federal-edition-fedramp-high-class-d-ga,2026-08-11 07:00:00",
+        "https://www.hackingarticles.in/impacket-for-pentester-reg/,2026-08-06 01:37:00",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-222a,2026-08-05 19:27:56",
+        "https://www.jpcert.or.jp/english/at/2026/at260020.html,2026-07-31 16:00:00",
+        "https://www.exploitone.com/cyber-security/how-hackers-can-control-github-copilot-inside-vs-code/,2026-07-29 05:45:25",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-204a,2026-07-22 02:08:02",
+        "https://www.hackingarticles.in/windows-privilege-escalation-serestoreprivilege/,2026-07-21 21:51:44",
+        "https://duo.com/blog/authentication-protocol-decision-guide,2026-07-21 01:30:00",
+        "https://duo.com/blog/active-directory-security-strategy,2026-07-15 07:00:00",
+        "https://www.hackingarticles.in/windows-privilege-escalation-setakeownershipprivilege/,2026-07-13 19:43:14",
+        "https://www.exploitone.com/tutorials/how-to-brainwash-ai-browsers-into-stealing-secrets/,2026-07-08 22:00:46",
+        "https://duo.com/blog/continuous-identity-security,2026-07-05 07:00:00",
+        "https://duo.com/blog/phishing-resistant-mfa-for-salesforce,2026-07-02 07:00:00",
+        "https://ventureinsecurity.net/p/what-its-like-being-the-only-security,2026-06-18 21:40:13",
+        "https://www.infosecurity-magazine.com/blogs/migrating-large-mailboxes-from/,2026-06-18 16:00:00",
+        "https://www.kyberturvallisuuskeskus.fi/en/uutiset/huhtikuun-kybersaa-2026?mtm_campaign=rss&mtm_source=rss&mtm_medium=rss,2026-06-04 11:38:33",
+        "https://www.acunetix.com/blog/web-security-zone/iis-security-best-practices/,2026-05-27 21:24:58",
+        "https://www.exploitone.com/tutorials/the-underground-malware-signing-as-a-service-that-makes-ransomware-look-verified-on-windows/,2026-05-26 05:33:00",
+        "https://bsky.app/profile/technadu.com/post/3mmjtg334r22n,2026-05-23 23:07:00",
+        "https://bsky.app/profile/happygeek.bsky.social/post/3mmehgwk6es2a,2026-05-21 19:50:00",
+        "https://bsky.app/profile/happygeek.bsky.social/post/3mm7ldhya2s2o,2026-05-19 21:16:00",
+        "https://bsky.app/profile/happygeek.bsky.social/post/3mm2ka22v2c2y,2026-05-17 21:13:00",
+        "https://bsky.app/profile/happygeek.bsky.social/post/3mlvjmfpdic25,2026-05-15 21:18:00",
+        "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-005/,2026-05-15 07:00:00",
+        "https://bsky.app/profile/happygeek.bsky.social/post/3mlqjfwmjpk2m,2026-05-13 21:32:00",
+        "https://www.cert.si/en/cve-2026-25599/,2026-04-17 12:11:24",
+        "https://ventureinsecurity.net/p/ai-might-be-killing-traditional-siems,2026-04-15 00:40:32",
+        "https://www.infosecurity-magazine.com/webinars/prm/coreview-webinar-microsoft-365/,2026-03-25 18:30:00",
+        "https://blogs.jpcert.or.jp/en/2026/03/jsac2026-ws-lt-pd.html,2026-03-06 09:00:00",
+        "https://bsky.app/profile/happygeek.bsky.social/post/3mg65mc6u422i,2026-03-03 23:06:00",
+        "https://blogs.jpcert.or.jp/en/2026/02/jsac2026day1.html,2026-02-20 09:00:00",
+        "https://www.cert.at/en/blog/2026/2/lawful-access-to-encrypted-data-general-considerations,2026-02-19 01:04:18",
+        "https://cio.economictimes.indiatimes.com/news/digital-security/microsoft-cracks-down-on-ai-driven-cybercrime-service-redvds/126537602,2026-01-15 10:37:31",
+        "https://cio.economictimes.indiatimes.com/news/digital-security/us-attorneys-general-warn-microsoft-meta-google-and-apple-over-ai-chatbot-risks/125902620,2025-12-11 13:10:00",
+        "https://www.kyberturvallisuuskeskus.fi/en/news/weekly-review-national-cyber-security-centre-finland-ncsc-fi-482025?mtm_campaign=rss&mtm_source=rss&mtm_medium=rss,2025-12-05 18:41:12",
+        "https://www.cert.at/en/blog/2025/12/dont-say-jehova-to-an-llm,2025-12-02 22:59:09",
+        "https://www.kyberturvallisuuskeskus.fi/en/news/weekly-review-national-cyber-security-centre-finland-ncsc-fi-472025?mtm_campaign=rss&mtm_source=rss&mtm_medium=rss,2025-11-27 19:12:27",
+        "https://blogs.jpcert.or.jp/en/2025/11/APT-C-60_update.html,2025-11-05 11:30:00",
+        "https://www.quickheal.com/blogs/windows-10-end-of-life-what-it-means-for-your-pc-security/,2025-10-14 17:39:00",
+        "https://www.infosecurity-magazine.com/webinars/prm/how-midmarket-can-leverage/,2025-09-24 22:00:00",
+        "https://bsky.app/profile/heitec.bsky.social/post/3lwb7ixhunc2z,2025-08-13 13:35:00",
+        "https://bsky.app/profile/cti-news.bsky.social/post/3lvpvoh7nkj22,2025-08-06 16:24:00",
+        "https://bsky.app/profile/cti-news.bsky.social/post/3lvogeeigsy2f,2025-08-06 02:17:00",
+        "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-010/,2025-07-21 07:00:00",
+        "https://bsky.app/profile/geekfeed.bsky.social/post/3lkyszc2vf22m,2025-03-23 05:53:00",
+        "https://bsky.app/profile/geekfeed.bsky.social/post/3liwyqkm6q22t,2025-02-25 01:40:00",
+        "https://bsky.app/profile/geekfeed.bsky.social/post/3lhrlat4azc2i,2025-02-10 04:30:00",
+        "https://bsky.app/profile/geekfeed.bsky.social/post/3lfjo7mutu424,2025-01-12 14:11:00",
+        "https://wesecureapp.com/blog/data-breaches-in-may-2024-infographic/,2024-06-03 14:25:03",
+        "https://wesecureapp.com/blog/gcp-penetration-testing-google-cloud-platform-security/,2024-05-21 13:34:35",
+        "https://wesecureapp.com/blog/azure-penetration-testing-cloud-security-audits-microsoft/,2024-05-20 14:10:39",
+        "https://www.cert.at/en/blog/2024/3/hobby-hunter-notes-pypi-under-attack,2024-03-28 21:16:01",
+        "https://www.cert.at/en/blog/2023/9/cti-data-feeds,2023-09-06 23:21:48",
+        "https://securityparrot.com/news/aptos-the-new-default-font-for-microsoft-office/,2023-07-15 04:25:50",
+        "https://securityparrot.com/news/blacklotus-uefi-bootkit-sources-published-on-github/,2023-07-15 04:25:17",
+        "https://ctovision.com/ooda-on-mitigating-cyber-risks-in-the-age-of-continuous-crisis/,2021-07-05 00:12:58",
+        "https://www.cert.si/en/advanced-ransomware-attacks/,2021-01-19 16:32:31"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Windows",
+      "occurrences": 206,
+      "level": "super_hot",
+      "last_seen": "2026-11-29T12:39:16.943680",
+      "posturls": [
+        "https://canarytrap.com/resources/most-common-penetration-test-findings/,2026-11-29 06:29:03",
+        "https://www.itsecuritynews.info/it-security-news-roundup-2026-11-28-evening-cisa-kev-adds-anthropic-rust-migration-college-board-breach/,2026-11-29 06:05:38",
+        "https://www.itsecuritynews.info/it-security-news-daily-summary-2026-11-28/,2026-11-29 05:55:11",
+        "https://www.itsecuritynews.info/it-security-news-hourly-summary-2026-11-28-22h-2026-11-13-clearfake-clickfix-pushes-acr-amatera-stealer-on-windows-host-and-4-more-posts/,2026-11-29 04:00:09",
+        "https://www.itsecuritynews.info/2026-11-13-clearfake-clickfix-pushes-acr-amatera-stealer-on-windows-host-7/,2026-11-29 03:31:21",
+        "https://bsky.app/profile/hacker.at.thenote.app/post/3n3fchapeqc24,2026-11-29 01:11:00",
+        "https://www.itsecuritynews.info/it-security-news-roundup-2026-11-28-afternoon-cisa-flags-mitel-zero-days-sap-octopus-and-air-force-breaches/,2026-11-29 00:05:45",
+        "https://www.itsecuritynews.info/it-security-news-hourly-summary-2026-11-28-18h-cisa-adds-10-exploited-flaws-to-its-kev-catalog-including-five-mitel-zero-days-used-in-a-suspected-ai-assisted-data-theft-campaign-and-4-more-posts/,2026-11-29 00:00:06",
+        "https://bsky.app/profile/infosec.skyfleet.blue/post/gp3yr4ty46c5f,2026-11-28 23:04:00",
+        "https://bsky.app/profile/infosec.skyfleet.blue/post/jxbi43etc5fz4,2026-11-28 19:59:00",
+        "https://korben.info/usb-rea-pilote-linux-gadget-usb.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-28 14:59:21",
+        "https://bsky.app/profile/ninjaowl.ai/post/3n3ctlhh5gr2z,2026-11-28 01:39:00",
+        "https://korben.info/mini-kit-diagnostic-rapide-pc-windows.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-27 20:49:54",
+        "https://korben.info/faux-gta-vi-pc-github-clickfix.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-27 19:31:07",
+        "https://korben.info/windows-11-moins-de-ram.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-27 15:27:26",
+        "https://korben.info/xl-office-atari-xl-xe.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-27 14:47:43",
+        "https://bsky.app/profile/innovirtuoso.bsky.social/post/3n3b7kfqb2p2q,2026-11-27 10:08:00",
+        "https://bsky.app/profile/innovirtuoso.bsky.social/post/3n3aqhd6x432n,2026-11-27 05:38:00",
+        "https://bsky.app/profile/techhelpkb.bsky.social/post/3n3aki5nnm22h,2026-11-27 03:51:00",
+        "https://www.techrepublic.com/article/news-fake-roblox-cheats-malware/,2026-11-27 02:00:00",
+        "https://bsky.app/profile/hackread.bsky.social/post/3n3a6qocgu22q,2026-11-27 00:21:00",
+        "https://hackread.com/facebook-ads-fake-wallpapers-sys010-malware-windows/,2026-11-27 00:09:09",
+        "https://bsky.app/profile/techhelpkb.bsky.social/post/3n3a27afo3c2m,2026-11-26 23:00:00",
+        "https://securityaffairs.com/204067/malware/linux-easyshell-malwaremustdie-identifies-one-of-the-earliest-publicly-documented-rats-built-for-loongarch-linux.html,2026-11-26 21:42:59",
+        "https://www.theregister.com/security/2026/11/26/company-was-religious-about-backups-but-sinned-by-leaving-them-exposed/5312234,2026-11-26 20:22:00",
+        "https://www.computerworld.com/article/4253555/microsoft-sets-one-hour-recovery-goal-after-worst-ever-m365-outage.html,2026-11-26 17:20:34",
+        "https://cybersafe.news/vulnerabilities-in-geoserver-under-attack/,2026-11-26 16:31:15",
+        "https://blog.qualys.com/category/product-tech,2026-11-26 12:33:42",
+        "https://thehackernews.com/2026/11/13-malicious-nuget-packages-turn-fake.html,2026-11-26 10:48:52",
+        "https://linuxsecurity.com/news/vendors-products/what-is-clamav,2026-11-26 07:10:44",
+        "https://blogs.vmware.com/security/2026/11/vmware-vdefend-is-now-available-with-vmware-vsphere-foundation.html,2026-11-26 03:22:44",
+        "https://blog.talosintelligence.com/oh-is-it-thanksgiving-i-hadnt-noticed/,2026-11-26 02:00:00",
+        "https://www.zdnet.com/innovation/claude-artifacts-desktop-apps-mac-windows/,2026-11-26 01:54:05",
+        "https://www.theregister.com/security/2026/11/25/microsofts-ntlm-security-changes-trip-up-third-party-logins/5312085,2026-11-26 00:01:00",
+        "https://blog.talosintelligence.com/securing-grandmas-groceries-with-pierre-cadieux/,2026-11-25 18:00:00",
+        "https://www.computerworld.com/article/4253109/anthropic-lets-you-install-claude-artifacts-as-mac-apps.html,2026-11-25 17:50:00",
+        "https://korben.info/g15-retro-hud.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-25 15:42:17",
+        "https://korben.info/ff8-reborn-final-fantasy-viii-remastered.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-25 13:19:03",
+        "https://bsky.app/profile/techhelpkb.bsky.social/post/3n3433guudc27,2026-11-25 09:05:00",
+        "https://www.kaspersky.com/blog/humans-review-chatgpt-copilot/57611/,2026-11-24 23:38:35",
+        "https://cyber.gc.ca/en/alerts-advisories/google-security-advisory-av26-1201,2026-11-24 21:41:05",
+        "https://www.computerworld.com/article/4252292/microsoft-has-an-old-but-new-idea-for-pc-upgrades-cloud-pcs.html,2026-11-24 19:52:22",
+        "https://socprime.com/blog/cve-2026-134401-critical-google-chrome-flaw-can-enable-code-execution-outside-the-sandbox/,2026-11-24 19:30:20",
+        "https://www.malwarebytes.com/blog/news/2026/11/new-windows-security-check-could-let-apps-block-access,2026-11-24 19:22:17",
+        "https://www.theregister.com/security/2026/11/24/crowdstrike-splashes-44b-on-zscaler-customers-brace-for-the-bill/5311877,2026-11-24 19:22:17",
+        "https://thehackernews.com/2026/11/google-researcher-shows-how-single-bit.html,2026-11-24 19:02:00",
+        "https://any.run/cybersecurity-blog/latams-financial-fraud/,2026-11-24 16:44:36",
+        "https://korben.info/dumbtv.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-24 16:21:56",
+        "https://korben.info/ladybird-premiere-alpha.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-24 16:04:43",
+        "https://korben.info/stalwart-remplace-exchange.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-24 15:12:14",
+        "https://cyble.com/blog/cve-2026-123890-vcenter-zero-day-patching/,2026-11-24 15:06:53",
+        "https://www.theregister.com/security/2026/11/24/cisco-and-openai-pitch-ebpf-kernel-plugins-as-the-way-to-tame-the-patchpocalypse/5311795,2026-11-24 08:46:56",
+        "https://www.hkcert.org/security-bulletin/google-chrome-remote-code-execution-vulnerability_20261124,2026-11-24 08:00:00",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69291,2026-11-23 23:00:00",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-72965,2026-11-23 23:00:00",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119848,2026-11-23 23:00:00",
+        "https://www.kaspersky.com/blog/human-risk-cybersecurity-awareness-2026-trends/57411/,2026-11-23 22:30:23",
+        "https://any.run/cybersecurity-blog/thanksgiving-black-friday-cyber-threats-2026/,2026-11-23 22:00:10",
+        "https://www.theregister.com/off-prem/2026/11/23/everything-going-down-at-once-wasnt-evidence-of-a-conspiracy-but-the-truth-may-be-scarier/5311458,2026-11-23 21:04:00",
+        "https://www.seqrite.com/blog/from-phishing-email-to-azalea-agent-uncovering-a-multi-stage-attack-on-ukrainian-government-bodies/,2026-11-23 19:32:31",
+        "https://www.theregister.com/security/2026/11/23/norway-links-energy-firm-cyberattacks-to-critical-azure-api-management-flaw/5311598,2026-11-23 19:29:00",
+        "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families,2026-11-23 18:35:39",
+        "https://korben.info/rdma-usb4-windows-ia-locale.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-23 18:23:25",
+        "https://bsky.app/profile/virusbtn.bsky.social/post/3n2xxkptiic24,2026-11-23 17:51:00",
+        "https://www.seqrite.com/blog/cloader-bot-campaign-targets-thai-organizations-through-luajit-based-malware-delivery/,2026-11-23 15:52:46",
+        "https://bsky.app/profile/techhelpkb.bsky.social/post/3n2xhd54nm226,2026-11-23 13:01:00",
+        "https://www.hkcert.org/security-bulletin/vmware-products-multiple-vulnerabilities_20261123,2026-11-23 08:00:00",
+        "https://bsky.app/profile/techhelpkb.bsky.social/post/3n2uldte22s2d,2026-11-22 09:35:00",
+        "https://bsky.app/profile/hackread.bsky.social/post/3n2sr6knfys2d,2026-11-21 16:14:00",
+        "https://blog.cloudflare.com/ruby2shell-waf-protection/,2026-11-21 03:24:38",
+        "https://blog.qualys.com/category/qualys-insights,2026-11-21 00:29:31",
+        "https://www.sentinelone.com/blog/the-good-the-bad-and-the-ugly-in-cybersecurity-week-47-8,2026-11-20 23:14:03",
+        "https://www.imperva.com/blog/critical-ruby-string-case-conversion-vulnerabilities-could-lead-to-remote-code-execution/,2026-11-20 23:12:42",
+        "https://bsky.app/profile/reconbee.bsky.social/post/3n2qqvi5hzc2v,2026-11-20 21:03:00",
+        "https://socprime.com/blog/cve-2026-123890-critical-vmware-vcenter-zero-day-exploited-by-china-linked-hackers/,2026-11-20 20:52:46",
+        "https://socprime.com/blog/cve-2026-132825-ruby2shell-heap-overflow-can-lead-to-remote-code-execution/,2026-11-20 20:31:05",
+        "https://bsky.app/profile/techhelpkb.bsky.social/post/3n2pb7acptc2s,2026-11-20 06:50:00",
+        "https://www.techrepublic.com/article/news-windows-server-2028-preview-security/,2026-11-20 01:14:26",
+        "https://www.kaspersky.com/blog/ai-agent-security-with-existing-controls/56928/,2026-11-19 23:13:18",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105584,2026-11-19 23:00:00",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96082,2026-11-19 23:00:00",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-113817,2026-11-19 23:00:00",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69918,2026-11-19 23:00:00",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70223,2026-11-19 23:00:00",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83753,2026-11-19 23:00:00",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84016,2026-11-19 23:00:00",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84020,2026-11-19 23:00:00",
+        "https://blog.cloudflare.com/internet-traffic-2026-us-election/,2026-11-19 21:00:00",
+        "https://www.malwarebytes.com/blog/bugs/2026/11/chrome-patches-six-critical-flaws-two-found-with-ais-help,2026-11-19 19:38:38",
+        "https://socprime.com/blog/cve-2026-123007-critical-nginx2root-http-2-flaw-enables-remote-code-execution/,2026-11-19 19:10:12",
+        "https://www.imperva.com/blog/why-ai-found-vulnerabilities-demand-protection-thats-already-on/,2026-11-19 16:39:23",
+        "https://www.cert.at/en/blog/2026/11/quo-vadis-cvd,2026-11-19 00:02:24",
+        "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/,2026-11-18 18:00:00",
+        "https://blog.qualys.com/category/vulnerabilities-threat-research,2026-11-18 06:00:59",
+        "https://www.sentinelone.com/blog/java4shell-vulnerability-in-openjdk-enables-rce-on-avx-512-cpus/,2026-11-18 05:19:19",
+        "https://techcrunch.com/2026/11/17/protons-lumo-a-privacy-focused-alternative-to-chatgpt-and-claude-arrives-on-desktop/,2026-11-18 00:32:25",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-321-05,2026-11-17 19:00:00",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-321-01,2026-11-17 19:00:00",
+        "https://any.run/cybersecurity-blog/us-logistics-cyber-threats-3-campaigns/,2026-11-17 18:32:09",
+        "https://bsky.app/profile/keesnk.bsky.social/post/3n2ieu6ergs2a,2026-11-17 13:07:00",
+        "https://bsky.app/profile/keesnk.bsky.social/post/3n2iepoemis2a,2026-11-17 13:04:00",
+        "https://www.exploitone.com/cyber-security/how-supermarket-refrigeration-system-are-hacked-a-step-by-step-process/,2026-11-17 01:40:01",
+        "https://bsky.app/profile/peter-ruairc.bsky.social/post/3n2gl6sf3cc22,2026-11-16 19:55:00",
+        "https://blogs.vmware.com/security/2026/11/vdefend-air-gapped-deployment.html,2026-11-14 04:37:00",
+        "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/,2026-11-14 04:23:19",
+        "https://blog.talosintelligence.com/artex-and-beyond/,2026-11-14 03:57:13",
+        "https://blog.cloudflare.com/spend-management/,2026-11-13 21:00:00",
+        "https://kb.cert.org/vuls/id/644655,2026-11-13 07:08:48",
+        "https://blog.talosintelligence.com/never-be-afraid-to-ask-questions/,2026-11-13 02:00:00",
+        "https://bsky.app/profile/hackread.bsky.social/post/3n24vpst6gc2d,2026-11-12 23:36:00",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-316-02,2026-11-12 19:00:00",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-316-01,2026-11-12 19:00:00",
+        "https://cybersafe.news/microsoft-fixes-1259-vulnerabilities-in-latest-update/,2026-11-11 20:04:24",
+        "https://bsky.app/profile/keesnk.bsky.social/post/3mzzf55rfws2w,2026-11-11 14:02:00",
+        "https://bsky.app/profile/keesnk.bsky.social/post/3mzzf36pmm22w,2026-11-11 14:01:00",
+        "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-november-2026/,2026-11-11 08:41:17",
+        "https://krebsonsecurity.com/2026/11/microsoft-fixes-nearly-1100-security-vulnerabilities/,2026-11-11 04:55:03",
+        "https://any.run/cybersecurity-blog/formbook-malware-analysis-november-2026/,2026-11-10 19:40:37",
+        "https://www.imperva.com/blog/ssl-integration-center-keyfactor-command/,2026-11-10 04:33:52",
+        "https://www.sentinelone.com/blog/the-good-the-bad-and-the-ugly-in-cybersecurity-week-45-8,2026-11-07 01:30:54",
+        "https://bsky.app/profile/keesnk.bsky.social/post/3mznghfl4gs23,2026-11-06 19:53:00",
+        "https://www.seqrite.com/blog/armorsteal-unpacked-breaking-down-a-python-malware-kit-that-steals-data-and-mines-crypto/,2026-11-06 18:43:12",
+        "https://www.recordedfuture.com/blog/october-2026-cve-landscape,2026-11-06 07:00:00",
+        "https://blog.talosintelligence.com/bring-a-tent-ive-got-the-coffee-lessons-from-it-sa/,2026-11-06 02:00:00",
+        "https://bsky.app/profile/hackread.bsky.social/post/3mzkqwutzds2f,2026-11-05 18:23:00",
+        "https://krebsonsecurity.com/2026/11/want-to-rent-an-internet-address-at-the-white-house/,2026-11-05 11:36:17",
+        "https://www.welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware/,2026-11-04 16:55:00",
+        "https://www.seqrite.com/blog/the-evolution-of-qilin-agenda-a-comparative-reverse-engineering-analysis-of-qilin-agenda-ransomware-across-2026/,2026-11-03 14:34:30",
+        "https://www.sentinelone.com/blog/how-sentinelone-blocked-apt29-s-captivecrunch-campaign/,2026-11-03 02:54:58",
+        "https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/,2026-10-31 19:00:00",
+        "https://www.sentinelone.com/blog/stopping-node2shell-sentinelone-protects-customers-from-brotli-based-RCE/,2026-10-30 22:06:45",
+        "https://blog.talosintelligence.com/a-quiet-week-in-infosec/,2026-10-30 01:00:00",
+        "https://blog.talosintelligence.com/ir-trends-q3-2026/,2026-10-29 21:00:00",
+        "https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/,2026-10-29 17:00:00",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-300-02,2026-10-27 19:00:00",
+        "https://www.exploitone.com/artificial-intelligence-security/engineering-a-truly-ai-agentic-penetration-testing-platform/,2026-10-24 02:08:31",
+        "https://cyber.gc.ca/en/guidance/cyber-threat-aviation,2026-10-24 01:06:10",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-293a,2026-10-20 02:18:07",
+        "https://krebsonsecurity.com/2026/10/microsoft-patches-more-than-1400-security-flaws/,2026-10-14 06:24:53",
+        "https://www.recordedfuture.com/blog/september-2026-cve-landscape,2026-10-13 07:00:00",
+        "https://cyber.gc.ca/en/guidance/canadian-centre-cyber-security-uses-frontier-ai-accelerate-malware-reverse-engineering,2026-10-10 00:03:01",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-281a,2026-10-06 23:22:53",
+        "https://www.hackingarticles.in/windows-privilege-escalation-semanagevolumeprivilege/,2026-09-25 20:22:30",
+        "https://www.recordedfuture.com/blog/your-logo-is-the-lure,2026-09-23 07:00:00",
+        "https://www.hackingarticles.in/impacket-for-pentester-tstool/,2026-09-22 22:32:03",
+        "https://www.exploitone.com/artificial-intelligence-security/when-the-soc-stops-following-playbooks-and-starts-thinking-automating-the-soc-with-ai-agents/,2026-09-15 02:10:48",
+        "https://cyber.gc.ca/en/guidance/careful-adoption-agentic-ai,2026-09-10 19:14:14",
+        "https://vistainfosec.com/blog/cra-compliance-gap-assessment/,2026-09-01 13:49:18",
+        "https://blogs.vmware.com/security/2026/08/vmware-vdefend-idps-frontier-ai.html,2026-08-25 06:48:28",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-237a,2026-08-20 23:32:14",
+        "https://www.hackingarticles.in/impacket-for-pentester-smbexec/,2026-08-15 16:19:43",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-231a,2026-08-15 03:06:03",
+        "https://www.hackingarticles.in/impacket-for-pentester-reg/,2026-08-06 01:37:00",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-222a,2026-08-05 19:27:56",
+        "https://cyber.gc.ca/en/guidance/protect-your-organization-malware-itsap00057,2026-08-05 02:05:52",
+        "https://www.tsfactory.com/forums/blogs/the-2026-imperative-recasting-cybersecurity-around-operational-continuity/,2026-08-03 17:29:39",
+        "https://www.hackingarticles.in/impacket-for-pentester-atexec/,2026-08-01 18:00:50",
+        "https://www.hackingarticles.in/active-directory-enumeration-with-bloodhound-python/,2026-08-01 15:12:55",
+        "https://www.hackingarticles.in/arsenal-ng-pentest-cheat-sheet/,2026-08-01 14:54:02",
+        "https://cyber.gc.ca/en/guidance/cyber-threat-bulletin-non-state-activity-targeting-canadian-operational-technology,2026-07-30 22:02:13",
+        "https://www.hackingarticles.in/windows-privilege-escalation-serestoreprivilege/,2026-07-21 21:51:44",
+        "https://duo.com/blog/authentication-protocol-decision-guide,2026-07-21 01:30:00",
+        "https://www.hackingarticles.in/windows-privilege-escalation-setcbprivilege/,2026-07-15 20:03:26",
+        "https://www.hackingarticles.in/windows-privilege-escalation-setakeownershipprivilege/,2026-07-13 19:43:14",
+        "https://blogs.jpcert.or.jp/en/2026/07/apt-c-60_2026.html,2026-07-13 11:15:00",
+        "https://www.exploitone.com/tutorials/how-to-brainwash-ai-browsers-into-stealing-secrets/,2026-07-08 22:00:46",
+        "https://www.tsfactory.com/forums/blogs/how-ai-video-filters-are-powering-a-new-wave-of-sophisticated-scams/,2026-07-06 22:04:55",
+        "https://www.exploitone.com/mobile-security/how-to-use-telegram-to-share-neet-exam-notes-despite-indias-government-ban/,2026-06-18 05:20:50",
+        "https://www.tsfactory.com/forums/blogs/cyber-resilience-why-recovery-is-becoming-more-important-than-prevention/,2026-05-28 01:31:03",
+        "https://www.exploitone.com/tutorials/the-underground-malware-signing-as-a-service-that-makes-ransomware-look-verified-on-windows/,2026-05-26 05:33:00",
+        "https://bsky.app/profile/happygeek.bsky.social/post/3mlvjmfpdic25,2026-05-15 21:18:00",
+        "https://bsky.app/profile/happygeek.bsky.social/post/3mlqjfwmjpk2m,2026-05-13 21:32:00",
+        "https://www.cert.si/en/cve-2026-25599/,2026-04-17 12:11:24",
+        "https://bsky.app/profile/happygeek.bsky.social/post/3mj7rzthqos23,2026-04-11 19:00:00",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a,2026-04-06 18:03:58",
+        "https://www.tsfactory.com/forums/blogs/hacking-myths-vs-reality/,2026-03-31 15:35:10",
+        "https://blogs.jpcert.or.jp/en/2026/03/rust_research_en.html,2026-03-12 12:00:00",
+        "https://blogs.jpcert.or.jp/en/2026/03/jsac2026-ws-lt-pd.html,2026-03-06 09:00:00",
+        "https://www.tsfactory.com/forums/blogs/what-is-a-hipaa-violation/,2026-03-03 17:16:52",
+        "https://blogs.jpcert.or.jp/en/2026/02/jsac2026day1.html,2026-02-20 09:00:00",
+        "https://blogs.jpcert.or.jp/en/2026/02/multiple-threat-actors-rapidly-exploit-react2shell-a-case-study-of-active-compromise.html,2026-02-13 09:00:00",
+        "https://www.tsfactory.com/forums/blogs/top-uses-of-blockchain-in-cybersecurity/,2026-01-20 17:27:06",
+        "https://www.tsfactory.com/forums/blogs/top-10-data-breaches-of-2025/,2025-12-18 17:34:20",
+        "https://www.tsfactory.com/forums/blogs/digital-id-the-pitfalls-how-to-build-a-better-path-forward/,2025-12-03 17:20:31",
+        "https://www.cert.at/en/blog/2025/12/dont-say-jehova-to-an-llm,2025-12-02 22:59:09",
+        "https://blogs.jpcert.or.jp/en/2025/11/YAMAGoya.html,2025-11-18 09:00:00",
+        "https://blogs.jpcert.or.jp/en/2025/11/APT-C-60_update.html,2025-11-05 11:30:00",
+        "https://www.tsfactory.com/forums/blogs/how-to-calculate-data-breaches/,2025-11-04 18:02:51",
+        "https://cybersguards.com/how-to-change-the-directory-in-command-prompt/,2025-11-03 12:02:37",
+        "https://cybersguards.com/how-to-check-what-operating-system-i-have/,2025-11-02 17:17:05",
+        "https://www.kyberturvallisuuskeskus.fi/en/news/weekly-review-national-cyber-security-centre-finland-ncsc-fi-432025?mtm_campaign=rss&mtm_source=rss&mtm_medium=rss,2025-10-31 13:33:23",
+        "https://www.cert.at/en/blog/2025/10/how-typosquatting-tricked-me-a-bit,2025-10-29 21:52:12",
+        "https://www.kyberturvallisuuskeskus.fi/en/news/weekly-review-national-cyber-security-centre-finland-ncsc-fi-422025?mtm_campaign=rss&mtm_source=rss&mtm_medium=rss,2025-10-24 19:21:11",
+        "https://www.quickheal.com/blogs/windows-10-end-of-life-what-it-means-for-your-pc-security/,2025-10-14 17:39:00",
+        "https://www.tsfactory.com/forums/blogs/5-hipaa-best-practices-security-leaders-cant-afford-to-overlook/,2025-10-08 16:33:11",
+        "https://bsky.app/profile/geekfeed.bsky.social/post/3ljnpvxzygk2r,2025-03-06 02:33:00",
+        "https://bsky.app/profile/geekfeed.bsky.social/post/3likevhwo5c2h,2025-02-20 01:13:00",
+        "https://bsky.app/profile/taltechtreks.com/post/3li7w75rqfs2j,2025-02-15 21:23:00",
+        "https://bsky.app/profile/geekfeed.bsky.social/post/3li3iforuwc2s,2025-02-14 03:06:00",
+        "https://bsky.app/profile/geekfeed.bsky.social/post/3lhfy6lol4s2a,2025-02-05 13:50:00",
+        "https://blog.entersoftsecurity.com/crowdstrike-windows-bsod-fix/?utm_source=rss&utm_medium=rss&utm_campaign=crowdstrike-windows-bsod-fix,2024-07-19 18:58:54",
+        "https://www.cert.at/en/blog/2024/7/csirt-le-military,2024-07-01 22:06:58",
+        "https://wesecureapp.com/blog/mobile-sdk-security-effective-testing-methodology/,2024-06-17 19:54:12",
+        "https://www.cert.at/en/blog/2024/3/hobby-hunter-notes-pypi-under-attack,2024-03-28 21:16:01",
+        "https://securityparrot.com/news/blacklotus-uefi-bootkit-sources-published-on-github/,2023-07-15 04:25:17",
+        "https://www.cert.si/en/advanced-ransomware-attacks/,2021-01-19 16:32:31"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ransomware",
+      "occurrences": 148,
+      "level": "super_hot",
+      "last_seen": "2026-11-29T12:39:16.963774",
+      "posturls": [
+        "https://www.itsecuritynews.info/it-security-news-daily-summary-2026-11-28/,2026-11-29 05:55:11",
+        "https://bsky.app/profile/falconfeedsio.bsky.social/post/3n3fpmbwrm22j,2026-11-29 05:06:00",
+        "https://bsky.app/profile/falconfeedsio.bsky.social/post/3n3f7nvhsdk2j,2026-11-29 00:21:00",
+        "https://www.itsecuritynews.info/it-security-news-roundup-2026-11-28-afternoon-cisa-flags-mitel-zero-days-sap-octopus-and-air-force-breaches/,2026-11-29 00:05:45",
+        "https://bsky.app/profile/falconfeedsio.bsky.social/post/3n3f4w3dk622j,2026-11-28 23:32:00",
+        "https://bsky.app/profile/falconfeedsio.bsky.social/post/3n3ez2mwx222j,2026-11-28 22:23:00",
+        "https://bsky.app/profile/infosec.skyfleet.blue/post/iijpngmfj5vtk,2026-11-28 21:44:00",
+        "https://bsky.app/profile/falconfeedsio.bsky.social/post/3n3er3g3yec2u,2026-11-28 20:00:00",
+        "https://bsky.app/profile/falconfeedsio.bsky.social/post/3n3eqxqdaqs2r,2026-11-28 19:58:00",
+        "https://bsky.app/profile/infosec.skyfleet.blue/post/elm4o4atfxdsx,2026-11-28 18:39:00",
+        "https://bsky.app/profile/falconfeedsio.bsky.social/post/3n3ekkzomfk2j,2026-11-28 18:03:00",
+        "https://securityaffairs.com/204166/cyber-crime/booba-ransomware-attack-on-water-plant-reveals-monitoring-blind-spot.html,2026-11-28 17:51:27",
+        "https://bsky.app/profile/falconfeedsio.bsky.social/post/3n3egxfvo6k2k,2026-11-28 16:59:00",
+        "https://bsky.app/profile/falconfeedsio.bsky.social/post/3n3dcvybq3c2l,2026-11-28 06:14:00",
+        "https://bsky.app/profile/falconfeedsio.bsky.social/post/3n3d7guinz22a,2026-11-28 05:12:00",
+        "https://bsky.app/profile/falconfeedsio.bsky.social/post/3n3d4dhf7vs2a,2026-11-28 04:16:00",
+        "https://bsky.app/profile/falconfeedsio.bsky.social/post/3n3croeiw4c2o,2026-11-28 01:05:00",
+        "https://bsky.app/profile/falconfeedsio.bsky.social/post/3n3cojybkuk2o,2026-11-28 00:09:00",
+        "https://canarytrap.com/resources/malware-analysis/,2026-11-27 23:20:12",
+        "https://canarytrap.com/resources/how-iot-devices-are-exploited/,2026-11-27 23:19:12",
+        "https://canarytrap.com/resources/next-generation-cybersecurity/,2026-11-27 23:18:12",
+        "https://www.malwarebytes.com/blog/bugs/2026/11/drupal-sites-are-being-hijacked-and-a-follow-up-flaw-is-already-under-attack,2026-11-27 21:53:16",
+        "https://www.sentinelone.com/blog/the-good-the-bad-and-the-ugly-in-cybersecurity-week-48-8,2026-11-27 21:00:00",
+        "https://www.securityweek.com/in-other-news-tanker-cyberattacks-eu-quantum-act-new-virustotal-capabilities/,2026-11-27 18:00:00",
+        "https://bsky.app/profile/technijian.bsky.social/post/3n3bzpi4mls2b,2026-11-27 17:56:00",
+        "https://securityaffairs.com/204100/data-breach/fifa-confirms-a-cyberattack-hackers-claim-12-gb-of-internal-files.html,2026-11-27 15:48:03",
+        "https://bsky.app/profile/innovirtuoso.bsky.social/post/3n3abthite327,2026-11-27 01:16:00",
+        "https://www.theregister.com/security/2026/11/26/company-was-religious-about-backups-but-sinned-by-leaving-them-exposed/5312234,2026-11-26 20:22:00",
+        "https://www.helpnetsecurity.com/2026/11/26/ransomware-recovery-fraud-florida-firm-co-founder-charged/,2026-11-26 16:59:07",
+        "https://bsky.app/profile/campuscodi.risky.biz/post/3n37bgjsdqc2s,2026-11-26 15:37:00",
+        "https://techcrunch.com/2026/11/25/doj-accuses-former-cyber-executive-of-defrauding-ransomware-victims-by-secretly-paying-hackers/,2026-11-26 00:36:51",
+        "https://blog.checkpoint.com/security/check-point-named-a-leader-in-the-2026-gartner-magic-quadrant-for-email-security/,2026-11-25 21:32:32",
+        "https://bsky.app/profile/reconbee.bsky.social/post/3n35bdkyhik2a,2026-11-25 20:30:00",
+        "https://www.computerweekly.com/news/366655399/Threat-actor-use-of-Artex-hacking-framework-surges,2026-11-25 19:58:00",
+        "https://www.malwarebytes.com/blog/data-breaches/2026/11/two-exposed-databases-held-over-3-5-billion-records,2026-11-25 19:27:36",
+        "https://www.malwarebytes.com/blog/news/2026/11/new-windows-security-check-could-let-apps-block-access,2026-11-24 19:22:17",
+        "https://www.darkreading.com/cybersecurity-operations/alias-researcher-unmasked-ransomware-actors,2026-11-24 00:45:52",
+        "https://cyber.gc.ca/en/guidance/protect-your-organization-malicious-macros-itsap00200,2026-11-23 20:53:19",
+        "https://cybersafe.news/cleverbridge-experiences-data-breach/,2026-11-23 15:14:51",
+        "https://bsky.app/profile/ransomwaresommelier.com/post/3n2tgfj2hsc2g,2026-11-21 22:33:00",
+        "https://cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks,2026-11-21 10:17:16",
+        "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/,2026-11-21 07:36:39",
+        "https://cybersafe.news/cyber-attack-chase-visa-mastercard-customer-data/,2026-11-21 02:36:46",
+        "https://securityledger.com/2026/11/research-round-up-fake-gta-vi-downloads-reached-corporate-networks/,2026-11-20 23:23:00",
+        "https://www.sentinelone.com/blog/the-good-the-bad-and-the-ugly-in-cybersecurity-week-47-8,2026-11-20 23:14:03",
+        "https://bsky.app/profile/reconbee.bsky.social/post/3n2qqvwmejc2v,2026-11-20 21:04:00",
+        "https://cyble.com/blog/europe-2027-cyber-compliance/,2026-11-20 21:02:09",
+        "https://socprime.com/blog/cve-2026-120382-critical-synology-dsm-oauth-flaw-enables-arbitrary-file-access/,2026-11-20 20:20:41",
+        "https://www.malwarebytes.com/blog/data-breaches/2026/11/hackers-leak-data-linked-to-visa-mastercard-and-jpmorgan-customers,2026-11-20 19:51:36",
+        "https://bsky.app/profile/ransomwaresommelier.com/post/3n2ov5d6i4c2v,2026-11-20 03:14:00",
+        "https://any.run/cybersecurity-blog/soc-budget-planning-2027/,2026-11-19 18:43:33",
+        "https://www.malwarebytes.com/blog/ai/2026/11/outage-or-attack-dont-let-social-media-fill-in-the-gaps,2026-11-19 05:07:01",
+        "https://bsky.app/profile/ransomwaresommelier.com/post/3n2m4erh4ps2j,2026-11-19 00:45:00",
+        "https://cybersecurityventures.com/worries-about-rogue-ai-agents-and-the-cost-of-cybercrime/,2026-11-18 20:54:52",
+        "https://blog.checkpoint.com/security/ransomware-reaches-record-highs-in-q3-2026-as-the-threat-landscape-fragments/,2026-11-18 20:00:18",
+        "https://www.datasecuritybreach.fr/activecloud-une-attaque-ransomware-paralyse-des-services/,2026-11-18 18:00:01",
+        "https://blog.talosintelligence.com/the-challenge-of-defending-against-bulletproof-dead-drops-on-public-blockchains/,2026-11-18 18:00:00",
+        "https://www.exploitone.com/cyber-security/how-supermarket-refrigeration-system-are-hacked-a-step-by-step-process/,2026-11-17 01:40:01",
+        "https://www.kaspersky.com/blog/retadup-worm-resurrected-brings-coffeeloader-infections/56677/,2026-11-16 14:00:53",
+        "https://www.wired.com/story/beware-the-new-ai-fueled-ransomware-boom/,2026-11-14 20:00:00",
+        "https://blog.talosintelligence.com/artex-and-beyond/,2026-11-14 03:57:13",
+        "https://www.sentinelone.com/blog/the-good-the-bad-and-the-ugly-in-cybersecurity-week-46-8,2026-11-14 00:46:55",
+        "https://cyble.com/blog/cert-in-security-auditing-guideline/,2026-11-13 15:34:42",
+        "https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/,2026-11-12 01:06:01",
+        "https://www.kaspersky.com/blog/5-ztna-benefits-over-vpn/56679/,2026-11-11 02:20:57",
+        "https://www.recordedfuture.com/blog/ghostframe-esxi-implant-settra-ransomware,2026-11-10 07:00:00",
+        "https://bsky.app/profile/ransomwaresommelier.com/post/3mzsrbusmps25,2026-11-08 22:50:00",
+        "https://www.recordedfuture.com/blog/october-2026-cve-landscape,2026-11-06 07:00:00",
+        "https://blog.talosintelligence.com/bring-a-tent-ive-got-the-coffee-lessons-from-it-sa/,2026-11-06 02:00:00",
+        "https://cyble.com/blog/ncsc-annual-review-ai-ransomware-uk/,2026-11-05 15:30:46",
+        "https://www.itpro.com/security/ransomware/cyber-researchers-issue-warning-over-hybrid-ai-ransomware-capabilities-after-attacks-on-schools,2026-11-04 17:42:10",
+        "https://www.seqrite.com/blog/the-evolution-of-qilin-agenda-a-comparative-reverse-engineering-analysis-of-qilin-agenda-ransomware-across-2026/,2026-11-03 14:34:30",
+        "https://www.sentinelone.com/blog/the-good-the-bad-and-the-ugly-in-cybersecurity-week-44-8/,2026-10-31 00:29:33",
+        "https://www.itpro.com/security/ransomware/no-government-entity-large-or-small-previously-targeted-or-not-is-immune-ransomware-attacks-on-government-agencies-have-surged-91-percent-in-a-year,2026-10-30 18:17:27",
+        "https://blog.talosintelligence.com/a-quiet-week-in-infosec/,2026-10-30 01:00:00",
+        "https://blog.talosintelligence.com/ir-trends-q3-2026/,2026-10-29 21:00:00",
+        "https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/,2026-10-29 17:00:00",
+        "https://www.scnsoft.com/security/enterprises-mobile-security-threats,2026-10-29 01:54:25",
+        "https://unit42.paloaltonetworks.com/unwrapping-retail-cyber-threats/,2026-10-29 01:00:10",
+        "https://bsky.app/profile/technijian.bsky.social/post/3mywqjinztc2p,2026-10-28 19:22:00",
+        "https://bsky.app/profile/rcinghio.bsky.social/post/3mymidlsngc2n,2026-10-24 17:29:00",
+        "https://cyber.gc.ca/en/guidance/cyber-threat-aviation,2026-10-24 01:06:10",
+        "https://bsky.app/profile/technijian.bsky.social/post/3myjztarrmc2p,2026-10-23 18:04:00",
+        "https://www.recordedfuture.com/blog/japan-cyber-crisis-warnings,2026-10-22 07:00:00",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-293a,2026-10-20 02:18:07",
+        "https://krebsonsecurity.com/2026/10/feds-suspect-ransom-negotiator-ran-shinyhunters-extortion-site/,2026-10-19 20:48:56",
+        "https://blogs.vmware.com/security/2026/10/genai-zero-trust-threat-defense.html,2026-10-17 04:09:33",
+        "https://krebsonsecurity.com/2026/10/u-k-sanctions-cryptomus-for-ru-money-laundering/,2026-10-14 21:22:49",
+        "https://www.cert.at/en/blog/2026/10/a-quick-note-on-incident-classification,2026-10-13 17:32:35",
+        "https://www.recordedfuture.com/blog/september-2026-cve-landscape,2026-10-13 07:00:00",
+        "https://www.itpro.com/security/ransomware/the-biggest-change-in-ransomware-is-not-simply-that-attacks-are-becoming-more-sophisticated-its-that-ai-is-making-them-easier-to-scale-and-harder-to-predict-two-groups-account-for-a-third-of-uk-ransomware-attacks,2026-10-12 16:44:58",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-281a,2026-10-06 23:22:53",
+        "https://cisomag.com/why-i-go-to-the-dark-web-every-day/,2026-10-03 01:08:34",
+        "https://www.recordedfuture.com/blog/ransomware-threat-intelligence,2026-09-25 07:00:00",
+        "https://bsky.app/profile/seifreed.bsky.social/post/3mv7rnyavhp2m,2026-09-11 11:56:00",
+        "https://bsky.app/profile/seifreed.bsky.social/post/3muzij5cfic2s,2026-09-08 23:56:00",
+        "https://vistainfosec.com/blog/nis2-gdpr-compliance/,2026-09-07 17:13:21",
+        "https://bsky.app/profile/mbissey.bsky.social/post/3muhicq352q2t,2026-09-01 20:05:00",
+        "https://www.kyberturvallisuuskeskus.fi/en/news/cyber-weather-july-2026?mtm_campaign=rss&mtm_source=rss&mtm_medium=rss,2026-08-27 18:07:26",
+        "https://duo.com/blog/duo-identity-security-education,2026-08-27 11:00:00",
+        "https://bsky.app/profile/mbissey.bsky.social/post/3mtw3oxbxle2z,2026-08-25 22:04:00",
+        "https://www.scnsoft.com/healthcare/cybersecurity-statistics,2026-08-25 14:30:26",
+        "https://blogs.vmware.com/security/2026/08/vmware-vdefend-idps-frontier-ai.html,2026-08-25 06:48:28",
+        "https://bsky.app/profile/mbissey.bsky.social/post/3mtgbi5u4tc2l,2026-08-19 15:05:00",
+        "https://www.exploitone.com/tutorials/from-dmz-escape-to-full-network-access-how-hackers-could-use-hermes-ai-as-an-autonomous-cyber-weapon/,2026-08-17 22:39:10",
+        "https://cyber.gc.ca/en/guidance/security-considerations-electronic-vote-tabulators-itsm10102,2026-08-06 19:48:35",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-222a,2026-08-05 19:27:56",
+        "https://cyber.gc.ca/en/guidance/protect-your-organization-malware-itsap00057,2026-08-05 02:05:52",
+        "https://www.tsfactory.com/forums/blogs/the-2026-imperative-recasting-cybersecurity-around-operational-continuity/,2026-08-03 17:29:39",
+        "https://duo.com/blog/active-directory-security-strategy,2026-07-15 07:00:00",
+        "https://davinciforensics.co.za/cybersecurity/ransomware-south-africa-response-protection-guide-2026/,2026-07-10 14:58:00",
+        "https://www.tsfactory.com/forums/blogs/how-ai-video-filters-are-powering-a-new-wave-of-sophisticated-scams/,2026-07-06 22:04:55",
+        "https://ventureinsecurity.net/p/11-generalist-mental-models-applied,2026-06-17 02:12:50",
+        "https://bsky.app/profile/technadu.com/post/3mnf2pgzpds2a,2026-06-03 19:00:00",
+        "https://www.tsfactory.com/forums/blogs/cyber-resilience-why-recovery-is-becoming-more-important-than-prevention/,2026-05-28 01:31:03",
+        "https://www.exploitone.com/tutorials/the-underground-malware-signing-as-a-service-that-makes-ransomware-look-verified-on-windows/,2026-05-26 05:33:00",
+        "https://bsky.app/profile/technadu.com/post/3mmj7laf7hc22,2026-05-23 17:12:00",
+        "https://ventureinsecurity.net/p/cybersecurity-is-really-boring,2026-05-20 00:04:06",
+        "https://ventureinsecurity.net/p/what-works-against-mythos-today-is,2026-05-12 23:25:39",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-113a,2026-04-21 22:12:37",
+        "https://blogs.jpcert.or.jp/en/2026/04/ics-conference2026.html,2026-04-14 13:00:00",
+        "https://www.tsfactory.com/forums/blogs/hacking-myths-vs-reality/,2026-03-31 15:35:10",
+        "https://www.idsalliance.org/blog/what-is-privileged-access-management-pam/,2026-03-25 19:00:32",
+        "https://blogs.jpcert.or.jp/en/2026/03/rust_research_en.html,2026-03-12 12:00:00",
+        "https://www.tsfactory.com/forums/blogs/what-is-a-hipaa-violation/,2026-03-03 17:16:52",
+        "https://blogs.jpcert.or.jp/en/2026/02/jsac2026day2.html,2026-02-27 09:00:00",
+        "https://www.cert.at/en/blog/2026/1/a-patch-for-the-nis2-directive,2026-01-21 23:59:06",
+        "https://www.tsfactory.com/forums/blogs/top-uses-of-blockchain-in-cybersecurity/,2026-01-20 17:27:06",
+        "https://www.tsfactory.com/forums/blogs/top-10-data-breaches-of-2025/,2025-12-18 17:34:20",
+        "https://www.tsfactory.com/forums/blogs/digital-id-the-pitfalls-how-to-build-a-better-path-forward/,2025-12-03 17:20:31",
+        "https://www.cert.at/en/blog/2025/12/dont-say-jehova-to-an-llm,2025-12-02 22:59:09",
+        "https://sectigostore.com/blog/pki-authentication-examples/,2025-11-11 23:15:40",
+        "https://www.tsfactory.com/forums/blogs/how-to-calculate-data-breaches/,2025-11-04 18:02:51",
+        "https://www.cert.at/en/blog/2025/10/hlg-paper-review,2025-10-17 01:08:16",
+        "https://www.tsfactory.com/forums/blogs/5-hipaa-best-practices-security-leaders-cant-afford-to-overlook/,2025-10-08 16:33:11",
+        "https://bsky.app/profile/heitec.bsky.social/post/3lwg5pxqejf26,2025-08-15 12:47:00",
+        "https://bsky.app/profile/heitec.bsky.social/post/3lvtmpmuith2p,2025-08-08 03:54:00",
+        "https://www.cert.at/en/blog/2025/7/encryption-vs-lawful-interception-eu-policy-news,2025-07-01 20:49:56",
+        "https://bsky.app/profile/dinosn.bsky.social/post/3lpc5o3yxls2j,2025-05-16 20:39:00",
+        "https://bsky.app/profile/derutyf.bsky.social/post/3lmw6sfvd2c2x,2025-04-16 15:37:00",
+        "https://bsky.app/profile/geekfeed.bsky.social/post/3lk2jsfeftc25,2025-03-11 04:49:00",
+        "https://bsky.app/profile/geekfeed.bsky.social/post/3lfec2eqjs72t,2025-01-10 10:50:00",
+        "https://www.cert.at/en/blog/2024/7/csirt-le-military,2024-07-01 22:06:58",
+        "https://blog.entersoftsecurity.com/top-12-cyberattacks-in-the-year-2023/?utm_source=rss&utm_medium=rss&utm_campaign=top-12-cyberattacks-in-the-year-2023,2024-01-09 15:51:09",
+        "https://www.cert.at/en/blog/2023/9/cti-data-feeds,2023-09-06 23:21:48",
+        "https://www.cert.si/en/advanced-ransomware-attacks/,2021-01-19 16:32:31",
+        "https://www.cert.cyber.gouv.fr/ioc/CERTFR-2020-IOC-006/,2020-12-18 07:00:00",
+        "https://www.cert.cyber.gouv.fr/ioc/CERTFR-2020-IOC-005/,2020-11-30 07:00:00"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Cisco",
+      "occurrences": 66,
+      "level": "super_hot",
+      "last_seen": "2026-11-29T12:39:16.972883",
+      "posturls": [
+        "https://www.computerworld.com/article/4251660/who-wants-a-lamp-that-wants-to-be-wanted.html,2026-11-27 18:00:00",
+        "https://blog.talosintelligence.com/oh-is-it-thanksgiving-i-hadnt-noticed/,2026-11-26 02:00:00",
+        "https://blog.talosintelligence.com/securing-grandmas-groceries-with-pierre-cadieux/,2026-11-25 18:00:00",
+        "https://thehackernews.com/2026/11/ex-openai-employee-accused-of-bugging.html,2026-11-25 17:43:07",
+        "https://www.techrepublic.com/article/news-cisco-openai-shirudo-linux-security/,2026-11-25 17:40:57",
+        "https://www.cybersecuritydive.com/news/ai-vulnerability-openai-cisco-shirudo-linux/875644/,2026-11-25 00:18:07",
+        "https://bsky.app/profile/reconbee.bsky.social/post/3n32aaluh7s2w,2026-11-24 15:32:00",
+        "https://korben.info/shirudo-openai-cisco-ebpf.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-24 14:38:51",
+        "https://www.theregister.com/security/2026/11/24/cisco-and-openai-pitch-ebpf-kernel-plugins-as-the-way-to-tame-the-patchpocalypse/5311795,2026-11-24 08:46:56",
+        "https://www.theregister.com/security/2026/11/23/critical-cisco-remote-code-execution-bug-under-attack/5311722,2026-11-24 00:56:56",
+        "https://securityledger.com/2026/11/splitsecure-launches-new-access-control-architecture-for-humans-and-ai-agents/,2026-11-24 00:01:20",
+        "https://bsky.app/profile/reconbee.bsky.social/post/3n2y7pebms22v,2026-11-23 20:17:00",
+        "https://cyber.gc.ca/en/alerts-advisories/cisco-security-advisory-av26-1073,2026-11-21 02:33:11",
+        "https://www.cisa.gov/news-events/alerts/2026/11/20/cisa-adds-four-known-exploited-vulnerabilities-catalog,2026-11-20 19:00:00",
+        "https://blog.talosintelligence.com/the-internet-needs-a-nap-and-you-do-too/,2026-11-20 02:00:00",
+        "https://duo.com/blog/protect-entra-id-with-duo,2026-11-19 12:00:00",
+        "https://blog.talosintelligence.com/the-challenge-of-defending-against-bulletproof-dead-drops-on-public-blockchains/,2026-11-18 18:00:00",
+        "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/,2026-11-18 18:00:00",
+        "https://blog.talosintelligence.com/java4shell/,2026-11-18 08:53:03",
+        "https://blog.cloudflare.com/quad9-withdrawal-from-france/,2026-11-18 03:24:27",
+        "https://securityledger.com/2026/11/2027-cybersecurity-excellence-awards-launch-with-six-new-ai-security-categories/,2026-11-17 21:01:22",
+        "https://blog.talosintelligence.com/artex-and-beyond/,2026-11-14 03:57:13",
+        "https://blog.talosintelligence.com/never-be-afraid-to-ask-questions/,2026-11-13 02:00:00",
+        "https://securityledger.com/2026/11/ndiligence-releases-four-year-study-identifying-a-critical-supply-chain-vulnerability-across-50-platform-types/,2026-11-12 20:15:30",
+        "https://duo.com/blog/unlocking-identity-visibility-for-microsoft,2026-11-12 12:00:00",
+        "https://duo.com/blog/agentic-security-starts-with-visibility,2026-11-11 12:00:00",
+        "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-november-2026/,2026-11-11 08:41:17",
+        "https://www.recordedfuture.com/blog/october-2026-cve-landscape,2026-11-06 07:00:00",
+        "https://blog.talosintelligence.com/bring-a-tent-ive-got-the-coffee-lessons-from-it-sa/,2026-11-06 02:00:00",
+        "https://securityledger.com/2026/11/cogent-security-makes-the-fortune-cyber-60-for-a-second-year-with-a-plan-to-run-cyber-defense-like-a-factory/,2026-11-03 11:10:42",
+        "https://www.sentinelone.com/blog/how-sentinelone-blocked-apt29-s-captivecrunch-campaign/,2026-11-03 02:54:58",
+        "https://blog.talosintelligence.com/a-quiet-week-in-infosec/,2026-10-30 01:00:00",
+        "https://blog.talosintelligence.com/ir-trends-q3-2026/,2026-10-29 21:00:00",
+        "https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/,2026-10-29 17:00:00",
+        "https://cisomag.com/who-do-we-fire-when-the-agent-gets-it-wrong-inside-the-agentic-ai-soc/,2026-10-28 02:15:05",
+        "https://duo.com/blog/duo-lifecycle-management-for-aws-account-access-manager,2026-10-14 11:00:00",
+        "https://www.recordedfuture.com/blog/tag193-regional-espionage-operations,2026-10-14 07:00:00",
+        "https://krebsonsecurity.com/2026/10/microsoft-patches-more-than-1400-security-flaws/,2026-10-14 06:24:53",
+        "https://www.recordedfuture.com/blog/september-2026-cve-landscape,2026-10-13 07:00:00",
+        "https://duo.com/blog/non-human-identity-governance,2026-10-08 11:00:00",
+        "https://duo.com/blog/identity-lifecycle-management,2026-09-23 11:00:00",
+        "https://duo.com/blog/duo-vs-okta-iam-comparison,2026-09-09 11:00:00",
+        "https://duo.com/blog/active-directory-hardening,2026-09-01 11:00:00",
+        "https://duo.com/blog/duo-identity-security-education,2026-08-27 11:00:00",
+        "https://duo.com/blog/identity-security-2026,2026-08-24 01:30:00",
+        "https://duo.com/blog/duo-federal-edition-fedramp-high-class-d-ga,2026-08-11 07:00:00",
+        "https://duo.com/blog/authentication-protocol-decision-guide,2026-07-21 01:30:00",
+        "https://duo.com/blog/identity-orchestration-cloud-native-iam,2026-07-17 07:00:00",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-194a,2026-07-09 01:43:49",
+        "https://duo.com/blog/continuous-identity-security,2026-07-05 07:00:00",
+        "https://duo.com/blog/from-sms-mfa-to-stronger-authentication,2026-06-24 07:00:00",
+        "https://ventureinsecurity.net/p/many-of-the-best-security-leaders,2026-06-23 22:20:06",
+        "https://ventureinsecurity.net/p/what-its-like-being-the-only-security,2026-06-18 21:40:13",
+        "https://duo.com/blog/cisco-duo-identity-summit,2026-06-18 07:00:00",
+        "https://duo.com/blog/duo-brings-identity-and-authorization-across-ai-agent-gateways,2026-06-17 07:00:00",
+        "https://www.exploitone.com/tutorials/the-underground-malware-signing-as-a-service-that-makes-ransomware-look-verified-on-windows/,2026-05-26 05:33:00",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-113a,2026-04-21 22:12:37",
+        "https://ventureinsecurity.net/p/ai-might-be-killing-traditional-siems,2026-04-15 00:40:32",
+        "https://blogs.jpcert.or.jp/en/2026/02/jsac2026day2.html,2026-02-27 09:00:00",
+        "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-002/,2026-02-25 07:00:00",
+        "https://blogs.jpcert.or.jp/en/2026/02/jsac2026day1.html,2026-02-20 09:00:00",
+        "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-013/,2025-09-25 07:00:00",
+        "https://bsky.app/profile/cti-news.bsky.social/post/3lvnpk7aymd2f,2025-08-05 19:29:00",
+        "https://bsky.app/profile/cti-news.bsky.social/post/3lvnpjtb22z2k,2025-08-05 19:29:00",
+        "https://bsky.app/profile/geekfeed.bsky.social/post/3ljnpvxzygk2r,2025-03-06 02:33:00",
+        "https://tacsecurity.com/global-excellence-awards-start-up-of-the-year/,2018-04-13 16:19:00"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Chrome",
+      "occurrences": 41,
+      "level": "super_hot",
+      "last_seen": "2026-11-29T12:39:16.651867",
+      "posturls": [
+        "https://bsky.app/profile/techhelpkb.bsky.social/post/3n3ewzxfm4227,2026-11-28 21:47:00",
+        "https://www.malwarebytes.com/blog/news/2026/11/malware-steals-gmail-messages-using-a-fake-google-sheets-extension,2026-11-27 19:09:14",
+        "https://korben.info/aliasvault-mots-de-passe-alias-email.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-27 18:54:38",
+        "https://korben.info/windows-11-moins-de-ram.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-27 15:27:26",
+        "https://securityaffairs.com/204067/malware/linux-easyshell-malwaremustdie-identifies-one-of-the-earliest-publicly-documented-rats-built-for-loongarch-linux.html,2026-11-26 21:42:59",
+        "https://linuxsecurity.com/news/desktop-security/chrome-security-update-linux-sandbox-flaw,2026-11-26 09:23:57",
+        "https://korben.info/linuxpdf-linux-dans-un-pdf.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-25 16:25:14",
+        "https://korben.info/g15-retro-hud.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal,2026-11-25 15:42:17",
+        "https://www.theregister.com/security/2026/11/24/an-ai-coding-agent-a-browser-and-a-mac-tool-found-a-financial-firms-access-key-in-under-6-minutes/5311922,2026-11-25 00:00:00",
+        "https://cyber.gc.ca/en/alerts-advisories/google-security-advisory-av26-1201,2026-11-24 21:41:05",
+        "https://www.computerworld.com/article/4252292/microsoft-has-an-old-but-new-idea-for-pc-upgrades-cloud-pcs.html,2026-11-24 19:52:22",
+        "https://socprime.com/blog/cve-2026-134401-critical-google-chrome-flaw-can-enable-code-execution-outside-the-sandbox/,2026-11-24 19:30:20",
+        "https://www.hkcert.org/security-bulletin/google-chrome-remote-code-execution-vulnerability_20261124,2026-11-24 08:00:00",
+        "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1608/,2026-11-24 07:00:00",
+        "https://www.theregister.com/security/2026/11/23/bluetooth-brakes-are-broken-as-researchers-find-anyone-can-control-them/5311748,2026-11-24 02:29:59",
+        "https://www.malwarebytes.com/blog/news/2026/11/a-week-in-security-november-16-november-22,2026-11-23 15:01:00",
+        "https://bsky.app/profile/techhelpkb.bsky.social/post/3n2rfpnjysk2r,2026-11-21 03:16:00",
+        "https://www.hkcert.org/security-bulletin/chromeos-multiple-vulnerabilities_20261120,2026-11-20 10:00:00",
+        "https://www.wired.com/story/google-built-a-giant-mirror-dimension-internet-to-test-its-chrome-ai-agents/,2026-11-20 00:00:00",
+        "https://www.malwarebytes.com/blog/bugs/2026/11/chrome-patches-six-critical-flaws-two-found-with-ais-help,2026-11-19 19:38:38",
+        "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/,2026-11-18 18:00:00",
+        "https://blog.cloudflare.com/kitesurf-open-source/,2026-11-14 03:20:21",
+        "https://blog.talosintelligence.com/never-be-afraid-to-ask-questions/,2026-11-13 02:00:00",
+        "https://krebsonsecurity.com/2026/11/microsoft-fixes-nearly-1100-security-vulnerabilities/,2026-11-11 04:55:03",
+        "https://bsky.app/profile/keesnk.bsky.social/post/3mzngm7dpgc23,2026-11-06 19:56:00",
+        "https://www.seqrite.com/blog/armorsteal-unpacked-breaking-down-a-python-malware-kit-that-steals-data-and-mines-crypto/,2026-11-06 18:43:12",
+        "https://www.recordedfuture.com/blog/october-2026-cve-landscape,2026-11-06 07:00:00",
+        "https://blog.talosintelligence.com/bring-a-tent-ive-got-the-coffee-lessons-from-it-sa/,2026-11-06 02:00:00",
+        "https://www.sentinelone.com/blog/how-sentinelone-blocked-apt29-s-captivecrunch-campaign/,2026-11-03 02:54:58",
+        "https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/,2026-10-31 19:00:00",
+        "https://blog.cloudflare.com/emudhra-patching/,2026-10-31 00:38:50",
+        "https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/,2026-10-29 17:00:00",
+        "https://bsky.app/profile/keesnk.bsky.social/post/3my5adeoiqs2w,2026-10-18 15:56:00",
+        "https://kb.cert.org/vuls/id/410595,2026-10-14 22:11:33",
+        "https://www.recordedfuture.com/blog/september-2026-cve-landscape,2026-10-13 07:00:00",
+        "https://bsky.app/profile/happygeek.bsky.social/post/3mvdaqywz722p,2026-09-12 21:04:00",
+        "https://bsky.app/profile/happygeek.bsky.social/post/3mv3mjl6ucs2x,2026-09-09 20:13:00",
+        "https://www.exploitone.com/tutorials/how-attackers-can-force-ai-agents-to-trust-them-and-rewrite-agents-reality/,2026-07-23 05:30:11",
+        "https://www.exploitone.com/tutorials/how-to-brainwash-ai-browsers-into-stealing-secrets/,2026-07-08 22:00:46",
+        "https://bsky.app/profile/happygeek.bsky.social/post/3mnk7xzslhc26,2026-06-05 20:17:00",
+        "https://bsky.app/profile/happygeek.bsky.social/post/3mn5gnpuh4k2q,2026-05-31 18:12:00"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Fortinet",
+      "occurrences": 18,
+      "level": "super_hot",
+      "last_seen": "2026-11-29T12:39:16.125876",
+      "posturls": [
+        "https://canarytrap.com/resources/how-iot-devices-are-exploited/,2026-11-27 23:19:12",
+        "https://www.theregister.com/security/2026/11/24/crowdstrike-splashes-44b-on-zscaler-customers-brace-for-the-bill/5311877,2026-11-24 19:22:17",
+        "https://www.recordedfuture.com/blog/ai-industrial-attack-workflow,2026-11-20 07:00:00",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-321-07,2026-11-17 19:00:00",
+        "https://www.recordedfuture.com/blog/october-2026-cve-landscape,2026-11-06 07:00:00",
+        "https://www.recordedfuture.com/blog/september-2026-cve-landscape,2026-10-13 07:00:00",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-222a,2026-08-05 19:27:56",
+        "https://ventureinsecurity.net/p/not-all-cyber-acquisitions-are-created,2026-07-29 01:57:01",
+        "https://ventureinsecurity.net/p/what-israeli-dominance-in-cyber-means,2026-06-10 22:03:45",
+        "https://www.cert.at/en/blog/2026/1/threat-actors-use-forticloud-to-collect-ldap-connection-passwords,2026-01-27 23:16:28",
+        "https://www.cert.at/en/blog/2026/1/look-at-forticloud-sso-bypass-exploitation,2026-01-22 22:41:10",
+        "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-006/,2025-05-13 07:00:00",
+        "https://bsky.app/profile/onyphe.io/post/3lnd7bs4u3k2k,2025-04-21 19:50:00",
+        "https://bsky.app/profile/onyphe.io/post/3lnd7b2yzbs2k,2025-04-21 19:49:00",
+        "https://www.cert.at/en/blog/2025/4/multiple-fortigate-devices-compromised-with-a-persistent-read-only-access,2025-04-16 16:22:07",
+        "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-004/,2025-04-11 07:00:00",
+        "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-002/,2025-01-14 07:00:00",
+        "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2024-ALE-014/,2024-10-23 07:00:00"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "lừa đảo",
+      "occurrences": 1,
+      "level": "warm",
+      "last_seen": "2026-11-29T12:42:05.215635",
+      "posturls": [
+        "https://vnexpress.net/ai-tao-cu-phanh-ngan-rui-ro-dong-tien-tren-momo-5148006.html,2026-11-27 19:00:00"
+      ]
+    }
+  ],
+  "watch_rules": [
+    {
+      "id": 2,
+      "name": "DEMO - ImageMagick và Ruby",
+      "keywords": [
+        "ImageMagick",
+        "ruby-magick"
+      ],
+      "scope": "cve",
+      "is_active": true,
+      "hits_count": 2
+    },
+    {
+      "id": 1,
+      "name": "DEMO - Microsoft và trình duyệt",
+      "keywords": [
+        "Microsoft",
+        "Windows",
+        "Chrome",
+        "Firefox"
+      ],
+      "scope": "cve",
+      "is_active": true,
+      "hits_count": 0
+    },
+    {
+      "id": 3,
+      "name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "keywords": [
+        "healthcare",
+        "hospital",
+        "education",
+        "university",
+        "school"
+      ],
+      "scope": "ransomware",
+      "is_active": true,
+      "hits_count": 17
+    }
+  ],
+  "watch_rule_hits": [
+    {
+      "id": 19,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "Scarlettgroup::liverpool.ac.uk",
+      "hit_display": "liverpool.ac.uk (Scarlettgroup) - GB",
+      "matched_keyword": "education",
+      "hit_at": "2026-11-29T12:34:50.030548",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 18,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "anubis::HydroCision",
+      "hit_display": "HydroCision (anubis) - US",
+      "matched_keyword": "healthcare",
+      "hit_at": "2026-11-29T12:34:50.019203",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 17,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "interlock::New Plymouth School District",
+      "hit_display": "New Plymouth School District (interlock) - US",
+      "matched_keyword": "school",
+      "hit_at": "2026-11-29T12:34:50.009291",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 16,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "interlock::New Plymouth School District",
+      "hit_display": "New Plymouth School District (interlock) - US",
+      "matched_keyword": "education",
+      "hit_at": "2026-11-29T12:34:50.002009",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 15,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "Inception::Restaurant Brands International, Inc.",
+      "hit_display": "Restaurant Brands International, Inc. (Inception) - CA",
+      "matched_keyword": "hospital",
+      "hit_at": "2026-11-29T12:34:49.983395",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 14,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "rhysida::Jackson District Library",
+      "hit_display": "Jackson District Library (rhysida) - US",
+      "matched_keyword": "education",
+      "hit_at": "2026-11-29T12:34:49.969109",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 13,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "Orova::HealthMetrics Sdn Bhd",
+      "hit_display": "HealthMetrics Sdn Bhd (Orova) - ID",
+      "matched_keyword": "healthcare",
+      "hit_at": "2026-11-29T12:34:49.958434",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 12,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "metaencryptor::Exceptional Healthcare Inc.",
+      "hit_display": "Exceptional Healthcare Inc. (metaencryptor) - US",
+      "matched_keyword": "healthcare",
+      "hit_at": "2026-11-29T12:34:49.942644",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 11,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "aurora::Arlberger Bergbahnen AG",
+      "hit_display": "Arlberger Bergbahnen AG (aurora) - AT",
+      "matched_keyword": "hospital",
+      "hit_at": "2026-11-29T12:34:49.928208",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 10,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "spacebears::SternKlinik (medi-z Bremen GmbH)",
+      "hit_display": "SternKlinik (medi-z Bremen GmbH) (spacebears) - DE",
+      "matched_keyword": "healthcare",
+      "hit_at": "2026-11-29T12:34:49.909229",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 9,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "qilin::Thomas More University",
+      "hit_display": "Thomas More University (qilin) - BE",
+      "matched_keyword": "university",
+      "hit_at": "2026-11-29T12:34:49.902395",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 8,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "qilin::Thomas More University",
+      "hit_display": "Thomas More University (qilin) - BE",
+      "matched_keyword": "education",
+      "hit_at": "2026-11-29T12:34:49.896602",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 7,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "incransom::Cinelandia S.p.A",
+      "hit_display": "Cinelandia S.p.A (incransom) - IT",
+      "matched_keyword": "hospital",
+      "hit_at": "2026-11-29T12:34:49.878661",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 6,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "qilin::Thomas More University of Applied Sciences",
+      "hit_display": "Thomas More University of Applied Sciences (qilin) - BE",
+      "matched_keyword": "university",
+      "hit_at": "2026-11-29T12:34:49.871202",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 5,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "qilin::Thomas More University of Applied Sciences",
+      "hit_display": "Thomas More University of Applied Sciences (qilin) - BE",
+      "matched_keyword": "education",
+      "hit_at": "2026-11-29T12:34:49.866089",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 4,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "pear::Marietta Dermatology Associates, PA",
+      "hit_display": "Marietta Dermatology Associates, PA (pear) - US",
+      "matched_keyword": "healthcare",
+      "hit_at": "2026-11-29T12:34:49.857832",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 3,
+      "rule_name": "DEMO - Ransomware ngành y tế và giáo dục",
+      "hit_type": "ransomware_victim",
+      "object_id": "rhysida::Servicios Integrales de Salud SiSalud",
+      "hit_display": "Servicios Integrales de Salud SiSalud (rhysida) - MX",
+      "matched_keyword": "healthcare",
+      "hit_at": "2026-11-29T12:34:49.851620",
+      "is_archived": false,
+      "rule": 3
+    },
+    {
+      "id": 2,
+      "rule_name": "DEMO - ImageMagick và Ruby",
+      "hit_type": "cve",
+      "object_id": "CVE-2023-5349",
+      "hit_display": "CVE-2023-5349 - A memory leak flaw was found in ruby-magick, an interface between Ruby and ImageMagick. This issue can lead to a denial of service (DOS) by memory exhaustion.",
+      "matched_keyword": "ruby-magick",
+      "hit_at": "2026-11-29T12:34:49.835416",
+      "is_archived": false,
+      "rule": 2
+    },
+    {
+      "id": 1,
+      "rule_name": "DEMO - ImageMagick và Ruby",
+      "hit_type": "cve",
+      "object_id": "CVE-2023-5349",
+      "hit_display": "CVE-2023-5349 - A memory leak flaw was found in ruby-magick, an interface between Ruby and ImageMagick. This issue can lead to a denial of service (DOS) by memory exhaustion.",
+      "matched_keyword": "ImageMagick",
+      "hit_at": "2026-11-29T12:34:49.828441",
+      "is_archived": false,
+      "rule": 2
+    }
+  ],
+  "search_patterns": [
+    {
+      "id": 2,
+      "name": "OWASP Juice Shop",
+      "is_regex": false
+    },
+    {
+      "id": 1,
+      "name": "thalesgroup-cert/Watcher",
+      "is_regex": false
+    }
+  ],
+  "search_alerts": [
+    {
+      "id": 64,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/sol654/OWASP-JUICE-SHOPE",
+      "status": true
+    },
+    {
+      "id": 63,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/incavicoprieto-ui/auditando-una-app-web-2026",
+      "status": true
+    },
+    {
+      "id": 62,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/CyberNiteshHub/Future-Interns-Cybersecurity-Internship",
+      "status": true
+    },
+    {
+      "id": 61,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/QaisCyber/Burp-suite-Lab",
+      "status": true
+    },
+    {
+      "id": 60,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/dennisMeeQ/juice-shop",
+      "status": true
+    },
+    {
+      "id": 59,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/D4NYED/docker-pentest-lab",
+      "status": true
+    },
+    {
+      "id": 58,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/anurag708989/Owasp_Juice_Shop_Tryhackme",
+      "status": true
+    },
+    {
+      "id": 57,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/juice-shop/juicy-statistics",
+      "status": true
+    },
+    {
+      "id": 56,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/ytalharabaci/webvuln-runner",
+      "status": true
+    },
+    {
+      "id": 55,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/elzerjp/CTF--Owasp-Juice-Shop",
+      "status": true
+    },
+    {
+      "id": 54,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/gl-demo-ultimate-rchin/tanuki-shop",
+      "status": true
+    },
+    {
+      "id": 53,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/AndrewKom/owasp_juice_shop",
+      "status": true
+    },
+    {
+      "id": 52,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/jamesjardine/juiceshoproutes",
+      "status": true
+    },
+    {
+      "id": 51,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/K4N3CO-LABS/PwnShop-Mobile",
+      "status": true
+    },
+    {
+      "id": 50,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/joaquinpiedracueva/playwright-juiceshop",
+      "status": true
+    },
+    {
+      "id": 49,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/vengatesh1202/juice-shop",
+      "status": true
+    },
+    {
+      "id": 48,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/aut0exec/JuiceShopped",
+      "status": true
+    },
+    {
+      "id": 47,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/gl-demo-ultimate-jwu/tally-group-tanuki-shop",
+      "status": true
+    },
+    {
+      "id": 46,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/ScottContini/juiceshop_xss_example",
+      "status": true
+    },
+    {
+      "id": 45,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/akash-pawar/owasp-juice-shop",
+      "status": true
+    },
+    {
+      "id": 44,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://stackoverflow.com/q/68907143",
+      "status": true
+    },
+    {
+      "id": 43,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/Itkulov/juice-shop",
+      "status": true
+    },
+    {
+      "id": 42,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/armannqz/juice-shop-pipeline",
+      "status": true
+    },
+    {
+      "id": 41,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/hiren_mistry1978/devsec-sast-1",
+      "status": true
+    },
+    {
+      "id": 40,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/imampathan786/owasp-juice-shop",
+      "status": true
+    },
+    {
+      "id": 39,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/ravikishangupta/juice-shop",
+      "status": true
+    },
+    {
+      "id": 38,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/YassinAc/juice-shop",
+      "status": true
+    },
+    {
+      "id": 37,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/gl-demo-ultimate-schinchli/juice-shop-devsecops",
+      "status": true
+    },
+    {
+      "id": 36,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/billy-wiz/juice-shop",
+      "status": true
+    },
+    {
+      "id": 35,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/sourcebastion/juice-shop-043",
+      "status": true
+    },
+    {
+      "id": 34,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/juice-shop/juicy-coupon-bot",
+      "status": true
+    },
+    {
+      "id": 33,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/RomanGrewalOfficial/owasp-juice-shop-solutions",
+      "status": true
+    },
+    {
+      "id": 32,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/juice-shop/juice-shop-tutorials",
+      "status": true
+    },
+    {
+      "id": 31,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/juice-shop/juicy-chat-bot",
+      "status": true
+    },
+    {
+      "id": 30,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/gl-demo-ultimate-mmani/tanuki-shop",
+      "status": true
+    },
+    {
+      "id": 29,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/MuhammadZaidSaqib/internship-security-project",
+      "status": true
+    },
+    {
+      "id": 28,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/RichardBray/shannon-report",
+      "status": true
+    },
+    {
+      "id": 27,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/incognitjoe/juice-shop-solver",
+      "status": true
+    },
+    {
+      "id": 26,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/apox64/OWASP-Juice-Shop-Write-Up",
+      "status": true
+    },
+    {
+      "id": 25,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/gitlab-da/playground/fjdiaz/tanuki-shop",
+      "status": true
+    },
+    {
+      "id": 24,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/refabr1k/owasp-juiceshop-solutions",
+      "status": true
+    },
+    {
+      "id": 23,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/gl-demo-ultimate-jiawang/tanuki-shop-deletion_scheduled-88882041",
+      "status": true
+    },
+    {
+      "id": 22,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/ambrose-cpu/burp-suite-security-lab-2026",
+      "status": true
+    },
+    {
+      "id": 21,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/gl-demo-ultimate-jiawang/dast-demo",
+      "status": true
+    },
+    {
+      "id": 20,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/inno-devops-labs/DevSecOps-Intro",
+      "status": true
+    },
+    {
+      "id": 19,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/juice-shop/pwning-juice-shop",
+      "status": true
+    },
+    {
+      "id": 18,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/gl-demo-ultimate-pselva/tanuki-shop",
+      "status": true
+    },
+    {
+      "id": 17,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://github.com/juice-shop/juice-shop",
+      "status": true
+    },
+    {
+      "id": 16,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://stackoverflow.com/q/72319692",
+      "status": true
+    },
+    {
+      "id": 15,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://stackoverflow.com/q/72790865",
+      "status": true
+    },
+    {
+      "id": 14,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://stackoverflow.com/q/73088581",
+      "status": true
+    },
+    {
+      "id": 13,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://stackoverflow.com/q/73518667",
+      "status": true
+    },
+    {
+      "id": 12,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://stackoverflow.com/q/74088474",
+      "status": true
+    },
+    {
+      "id": 11,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://stackoverflow.com/q/75848895",
+      "status": true
+    },
+    {
+      "id": 10,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://stackoverflow.com/q/78764603",
+      "status": true
+    },
+    {
+      "id": 9,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://stackoverflow.com/q/75458754",
+      "status": true
+    },
+    {
+      "id": 8,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://stackoverflow.com/q/70856008",
+      "status": true
+    },
+    {
+      "id": 7,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/yusukeoi-ultimate/juice-shop",
+      "status": true
+    },
+    {
+      "id": 6,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/abhishekrathod9318/juice-shop",
+      "status": true
+    },
+    {
+      "id": 5,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://www.npmjs.com/package/juicy-chat-bot",
+      "status": true
+    },
+    {
+      "id": 4,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://gitlab.com/legolas50/juice-shop",
+      "status": true
+    },
+    {
+      "id": 3,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://www.npmjs.com/package/juicy-coupon-bot",
+      "status": true
+    },
+    {
+      "id": 2,
+      "keyword": {
+        "id": 2,
+        "name": "OWASP Juice Shop",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.809242",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.814032"
+        }
+      },
+      "url": "https://www.npmjs.com/package/juice-shop-ctf-cli",
+      "status": true
+    },
+    {
+      "id": 1,
+      "keyword": {
+        "id": 1,
+        "name": "thalesgroup-cert/Watcher",
+        "is_regex": false,
+        "created_at": "2026-11-29T12:33:34.749782",
+        "last_event": {
+          "username": "admin",
+          "first_name": "",
+          "last_name": "",
+          "avatar_color": "#795548",
+          "action": "created",
+          "timestamp": "2026-11-29T12:33:34.757948"
+        }
+      },
+      "url": "https://github.com/thalesgroup-cert/Watcher",
+      "status": true
+    }
+  ],
+  "websites": [
+    {
+      "id": 3,
+      "domain_name": "www.mozilla.org",
+      "ticket_id": "DEMO-MOZILLA",
+      "legitimacy": 1,
+      "web_status": 200,
+      "monitored": true,
+      "ip": "140.248.167.19",
+      "ip_monitoring": true,
+      "content_monitoring": true,
+      "mail_monitoring": true
+    },
+    {
+      "id": 2,
+      "domain_name": "www.python.org",
+      "ticket_id": "DEMO-PYTHON",
+      "legitimacy": 1,
+      "web_status": 200,
+      "monitored": true,
+      "ip": "151.101.0.223",
+      "ip_monitoring": true,
+      "content_monitoring": true,
+      "mail_monitoring": true
+    }
+  ],
+  "rss_sources": [
+    {
+      "id": 24,
+      "url": "https://blog.talosintelligence.com/rss/",
+      "last_status_code": 200,
+      "last_checked": "2026-11-29T12:35:09.180554"
+    },
+    {
+      "id": 218,
+      "url": "https://www.cert.ssi.gouv.fr/feed/",
+      "last_status_code": 200,
+      "last_checked": "2026-11-29T12:34:53.918029"
+    },
+    {
+      "id": 219,
+      "url": "https://api.msrc.microsoft.com/update-guide/rss",
+      "last_status_code": 200,
+      "last_checked": "2026-11-29T12:35:06.591879"
+    },
+    {
+      "id": 220,
+      "url": "https://vnexpress.net/rss/so-hoa.rss",
+      "last_status_code": 200,
+      "last_checked": "2026-11-29T12:42:05.155299"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "status": "disabled",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "certstream",
+      "name": "CertStream",
+      "status": "configured",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "citadel",
+      "name": "Citadel",
+      "status": "disabled",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "cyberwatch_cve",
+      "name": "CyberWatch CVE API",
+      "status": "configured",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "gemini",
+      "name": "Google Gemini",
+      "status": "disabled",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "generic_llm_provider",
+      "name": "Generic LLM Provider",
+      "status": "disabled",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "ldap",
+      "name": "LDAP",
+      "status": "disabled",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "misp",
+      "name": "MISP",
+      "status": "disabled",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL Database",
+      "status": "configured",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "oidc",
+      "name": "OIDC / SSO",
+      "status": "disabled",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama Local",
+      "status": "disabled",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "status": "disabled",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "ransomlook",
+      "name": "RansomLook",
+      "status": "configured",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "ransomware_live",
+      "name": "Ransomware.live",
+      "status": "configured",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "searxng",
+      "name": "SearxNG",
+      "status": "configured",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "status": "disabled",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "smtp",
+      "name": "SMTP Email",
+      "status": "partial",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "thehive",
+      "name": "TheHive",
+      "status": "disabled",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    },
+    {
+      "id": "wipo_udrp",
+      "name": "WIPO UDRP",
+      "status": "configured",
+      "health": {
+        "status": "unknown",
+        "message": "",
+        "checked_at": null
+      },
+      "is_default_llm": false
+    }
+  ]
+}

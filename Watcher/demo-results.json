@@ -1,0 +1,522 @@
+{
+  "reference_domains": [
+    "vnexpress.net",
+    "viettel.com.vn",
+    "fpt.com.vn",
+    "vng.com.vn",
+    "google.com",
+    "microsoft.com",
+    "apple.com",
+    "github.com"
+  ],
+  "detections": {
+    "example.com": {
+      "count": 123,
+      "samples": [
+        {
+          "id": 146,
+          "domain_name": "exumple.com",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "example.com",
+          "technical_details": {
+            "fuzzer": "vowel-swap",
+            "corporate_dns": "example.com",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:17:05.621214",
+            "dns_twisted_id": 146
+          }
+        },
+        {
+          "id": 145,
+          "domain_name": "exampli.com",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "example.com",
+          "technical_details": {
+            "fuzzer": "vowel-swap",
+            "corporate_dns": "example.com",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:17:05.608073",
+            "dns_twisted_id": 145
+          }
+        },
+        {
+          "id": 144,
+          "domain_name": "ixample.com",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "example.com",
+          "technical_details": {
+            "fuzzer": "vowel-swap",
+            "corporate_dns": "example.com",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:17:05.594120",
+            "dns_twisted_id": 144
+          }
+        },
+        {
+          "id": 143,
+          "domain_name": "examplo.com",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "example.com",
+          "technical_details": {
+            "fuzzer": "vowel-swap",
+            "corporate_dns": "example.com",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:17:05.580766",
+            "dns_twisted_id": 143
+          }
+        },
+        {
+          "id": 142,
+          "domain_name": "examplecom.com",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "example.com",
+          "technical_details": {
+            "fuzzer": "various",
+            "corporate_dns": "example.com",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:17:05.561280",
+            "dns_twisted_id": 142
+          }
+        },
+        {
+          "id": 141,
+          "domain_name": "xeample.com",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "example.com",
+          "technical_details": {
+            "fuzzer": "transposition",
+            "corporate_dns": "example.com",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:17:05.551194",
+            "dns_twisted_id": 141
+          }
+        },
+        {
+          "id": 140,
+          "domain_name": "exampel.com",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "example.com",
+          "technical_details": {
+            "fuzzer": "transposition",
+            "corporate_dns": "example.com",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:17:05.541003",
+            "dns_twisted_id": 140
+          }
+        },
+        {
+          "id": 139,
+          "domain_name": "examlpe.com",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "example.com",
+          "technical_details": {
+            "fuzzer": "transposition",
+            "corporate_dns": "example.com",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:17:05.529537",
+            "dns_twisted_id": 139
+          }
+        }
+      ]
+    },
+    "fpt.com.vn": {
+      "count": 35,
+      "samples": [
+        {
+          "id": 193,
+          "domain_name": "fpt.vn",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "fpt.com.vn",
+          "technical_details": {
+            "fuzzer": "various",
+            "corporate_dns": "fpt.com.vn",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:18:02.225697",
+            "dns_twisted_id": 193
+          }
+        },
+        {
+          "id": 192,
+          "domain_name": "ftp.com.vn",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "fpt.com.vn",
+          "technical_details": {
+            "fuzzer": "transposition",
+            "corporate_dns": "fpt.com.vn",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:18:02.216485",
+            "dns_twisted_id": 192
+          }
+        },
+        {
+          "id": 191,
+          "domain_name": "fpt.net",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "fpt.com.vn",
+          "technical_details": {
+            "fuzzer": "tld-swap",
+            "corporate_dns": "fpt.com.vn",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:18:02.208416",
+            "dns_twisted_id": 191
+          }
+        },
+        {
+          "id": 190,
+          "domain_name": "fpt.cn",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "fpt.com.vn",
+          "technical_details": {
+            "fuzzer": "tld-swap",
+            "corporate_dns": "fpt.com.vn",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:18:02.197863",
+            "dns_twisted_id": 190
+          }
+        },
+        {
+          "id": 189,
+          "domain_name": "fpt.cc",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "fpt.com.vn",
+          "technical_details": {
+            "fuzzer": "tld-swap",
+            "corporate_dns": "fpt.com.vn",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:18:02.189710",
+            "dns_twisted_id": 189
+          }
+        },
+        {
+          "id": 188,
+          "domain_name": "fpt.fr",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "fpt.com.vn",
+          "technical_details": {
+            "fuzzer": "tld-swap",
+            "corporate_dns": "fpt.com.vn",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:18:02.180034",
+            "dns_twisted_id": 188
+          }
+        },
+        {
+          "id": 187,
+          "domain_name": "fpt.uk",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "fpt.com.vn",
+          "technical_details": {
+            "fuzzer": "tld-swap",
+            "corporate_dns": "fpt.com.vn",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:18:02.172542",
+            "dns_twisted_id": 187
+          }
+        },
+        {
+          "id": 186,
+          "domain_name": "fpt.eu",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "fpt.com.vn",
+          "technical_details": {
+            "fuzzer": "tld-swap",
+            "corporate_dns": "fpt.com.vn",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:18:02.164515",
+            "dns_twisted_id": 186
+          }
+        }
+      ]
+    },
+    "github.com": {
+      "count": 173,
+      "samples": [
+        {
+          "id": 408,
+          "domain_name": "gethub.com",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "github.com",
+          "technical_details": {
+            "fuzzer": "vowel-swap",
+            "corporate_dns": "github.com",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:19:37.199309",
+            "dns_twisted_id": 408
+          }
+        },
+        {
+          "id": 407,
+          "domain_name": "githab.com",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "github.com",
+          "technical_details": {
+            "fuzzer": "vowel-swap",
+            "corporate_dns": "github.com",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:19:37.188767",
+            "dns_twisted_id": 407
+          }
+        },
+        {
+          "id": 406,
+          "domain_name": "githob.com",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "github.com",
+          "technical_details": {
+            "fuzzer": "vowel-swap",
+            "corporate_dns": "github.com",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:19:37.178418",
+            "dns_twisted_id": 406
+          }
+        },
+        {
+          "id": 405,
+          "domain_name": "githubcom.com",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "github.com",
+          "technical_details": {
+            "fuzzer": "various",
+            "corporate_dns": "github.com",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:19:37.166459",
+            "dns_twisted_id": 405
+          }
+        },
+        {
+          "id": 404,
+          "domain_name": "igthub.com",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "github.com",
+          "technical_details": {
+            "fuzzer": "transposition",
+            "corporate_dns": "github.com",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:19:37.157503",
+            "dns_twisted_id": 404
+          }
+        },
+        {
+          "id": 403,
+          "domain_name": "gtihub.com",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "github.com",
+          "technical_details": {
+            "fuzzer": "transposition",
+            "corporate_dns": "github.com",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:19:37.147122",
+            "dns_twisted_id": 403
+          }
+        },
+        {
+          "id": 402,
+          "domain_name": "githbu.com",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "github.com",
+          "technical_details": {
+            "fuzzer": "transposition",
+            "corporate_dns": "github.com",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:19:37.120866",
+            "dns_twisted_id": 402
+          }
+        },
+        {
+          "id": 401,
+          "domain_name": "gihtub.com",
+          "source": "dnstwist",
+          "status": "pending",
+          "corporate_dns": "github.com",
+          "technical_details": {
+            "fuzzer": "transposition",
+            "corporate_dns": "github.com",
+            "corporate_keyword": null,
+            "issuer": null,
+            "san_list": null,
+            "provider": null,
+            "cname_target": null,
+            "http_status_code": null,
+            "last_checked_at": null,
+            "detected_at": "2026-11-29T11:19:37.105983",
+            "dns_twisted_id": 401
+          }
+        }
+      ]
+    }
+  },
+  "website_monitoring": [
+    {
+      "id": 1,
+      "domain_name": "example.net",
+      "ticket_id": "DEMO-EXAMPLE",
+      "monitored": true,
+      "web_status": 200,
+      "ip": "104.20.21.8",
+      "ip_monitoring": true,
+      "mail_monitoring": true,
+      "content_monitoring": true
+    }
+  ]
+}

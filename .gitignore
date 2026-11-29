@@ -1,0 +1,20 @@
+# Local tools and private configuration
+.agents/
+.codex/
+.aws/
+.env
+.env.*
+!.env.example
+!.env.vm.example
+ADMIN-CREDENTIALS.local
+**/ADMIN-CREDENTIALS.local
+
+# Dependencies, caches and runtime data
+**/node_modules/
+**/__pycache__/
+**/.venv/
+**/db_watcher/
+*.sqlite3
+*.sql
+*.sql.gz
+*.log
