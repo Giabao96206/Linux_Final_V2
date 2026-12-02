@@ -1,3 +1,4 @@
+import ClusterWorkers from '../common/ClusterWorkers';
 import { uiText } from '../../i18n';
 import React, { Component, Fragment } from 'react';
 import WatchRules from './WatchRules';
@@ -11,11 +12,11 @@ import { LAYOUT_PRESETS } from '../../config/layoutPresets';
 
 const DEFAULT_LAYOUT = [
     { i: 'stats',     x: 0, y: 0,  w: 12, h: 4,  minW: 6, minH: 4 },
-    { i: 'monitored', x: 0, y: 4,  w: 6,  h: 11, minW: 4, minH: 5 },
-    { i: 'watchrules',x: 6, y: 4,  w: 6,  h: 11, minW: 4, minH: 5 },
-    { i: 'sources',   x: 0, y: 15, w: 6,  h: 11, minW: 4, minH: 5 },
-    { i: 'banned',    x: 6, y: 15, w: 6,  h: 11, minW: 4, minH: 5 },
-    { i: 'archived',  x: 0, y: 26, w: 12, h: 12, minW: 4, minH: 6 },
+    { i: 'monitored', x: 0, y: 4,  w: 6,  h: 18, minW: 4, minH: 18 },
+    { i: 'watchrules',x: 6, y: 4,  w: 6,  h: 12, minW: 4, minH: 12 },
+    { i: 'sources',   x: 0, y: 19, w: 6,  h: 18, minW: 4, minH: 18 },
+    { i: 'banned',    x: 6, y: 15, w: 6,  h: 12, minW: 4, minH: 12 },
+    { i: 'archived',  x: 0, y: 26, w: 12, h: 12, minW: 4, minH: 12 },
 ];
 
 const DEFAULT_ACTIVE = ['stats', 'monitored', 'watchrules', 'sources', 'banned', 'archived'];
@@ -38,7 +39,7 @@ class CyberWatchDashboard extends Component {
                 icon: 'track_changes',
                 tooltip: uiText("Manage keywords tracked across all RSS feed articles"),
                 children: (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <MonitoredKeywordsPanel />
                     </div>
                 ),
@@ -48,7 +49,7 @@ class CyberWatchDashboard extends Component {
                 icon: 'visibility',
                 tooltip: uiText("Configure rules to match CVEs and ransomware events"),
                 children: (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <WatchRules />
                     </div>
                 ),
@@ -58,7 +59,7 @@ class CyberWatchDashboard extends Component {
                 icon: 'rss_feed',
                 tooltip: uiText("Manage RSS feed sources monitored for threats"),
                 children: (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <SourcesPanel />
                     </div>
                 ),
@@ -68,7 +69,7 @@ class CyberWatchDashboard extends Component {
                 icon: 'block',
                 tooltip: uiText("Words excluded from trending detection"),
                 children: (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <BannedWordsPanel />
                     </div>
                 ),
@@ -78,7 +79,7 @@ class CyberWatchDashboard extends Component {
                 icon: 'inventory',
                 tooltip: uiText("CVE alerts and ransomware victims that have been archived"),
                 children: (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <ArchivedAlerts />
                     </div>
                 ),
@@ -89,6 +90,7 @@ class CyberWatchDashboard extends Component {
     render() {
         return (
             <Fragment>
+                <ClusterWorkers />
                 <PanelGrid
                     panels={this.buildPanels()}
                     defaultLayout={DEFAULT_LAYOUT}

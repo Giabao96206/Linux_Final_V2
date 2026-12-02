@@ -43,10 +43,19 @@ class SourceViewSet(viewsets.ModelViewSet):
     def continuous_status(self, request):
         from .models import CollectorState, RSSDiscoverySite
         from .continuous import enabled
+        from .cluster import enabled as cluster_enabled
         import threading
+        workers = [t.name for t in threading.enumerate() if t.name in ('rss-continuous', 'dns-continuous') and t.is_alive()]
+        if cluster_enabled():
+            from datetime import timedelta
+            from django.utils import timezone
+            from .models import ClusterWorker
+            from .cluster import EXCLUDED_OWNERS
+            workers = list(ClusterWorker.objects.filter(enabled=True, last_seen__gte=timezone.now() - timedelta(seconds=90)).exclude(owner__in=EXCLUDED_OWNERS).values_list('name', flat=True))
         return Response({
-            'enabled': enabled(),
-            'workers': [t.name for t in threading.enumerate() if t.name in ('rss-continuous', 'dns-continuous') and t.is_alive()],
+            'enabled': enabled() or cluster_enabled(),
+            'cluster': cluster_enabled(),
+            'workers': workers,
             'collectors': list(CollectorState.objects.values('name', 'phase', 'cycles', 'heartbeat', 'last_completed', 'stats', 'error')),
             'rss_sources': Source.objects.count(),
             'discovered_sources': Source.objects.exclude(discovered_from='').count(),
@@ -57,6 +66,9 @@ class SourceViewSet(viewsets.ModelViewSet):
     def refresh_rss(self, request):
         if not request.user.has_perm('threats_watcher.add_source'):
             return Response({'detail': 'Permission denied.'}, status=403)
+        from .cluster import enabled as cluster_enabled, request_rss_scan
+        if cluster_enabled():
+            return Response(request_rss_scan(), status=202)
         from .rss_scan import start_scan, QueueFull
         try:
             return Response(start_scan(), status=202)
@@ -152,6 +164,9 @@ class MonitoredKeywordViewSet(BulkCreateMixin, BulkActionMixin, viewsets.ModelVi
         keyword = self.get_object()
         if not request.user.has_perm('threats_watcher.change_monitoredkeyword'):
             return Response({'detail': 'Permission denied.'}, status=403)
+        from .cluster import enabled as cluster_enabled, request_rss_scan
+        if cluster_enabled():
+            return Response(request_rss_scan(keyword.pk), status=202)
         from .rss_scan import start_scan, QueueFull
         try:
             return Response(start_scan(keyword.pk), status=202)
@@ -162,6 +177,9 @@ class MonitoredKeywordViewSet(BulkCreateMixin, BulkActionMixin, viewsets.ModelVi
     def scan_all(self, request):
         if not request.user.has_perm('threats_watcher.change_monitoredkeyword'):
             return Response({'detail': 'Permission denied.'}, status=403)
+        from .cluster import enabled as cluster_enabled, request_rss_scan
+        if cluster_enabled():
+            return Response(request_rss_scan(), status=202)
         from .rss_scan import start_scan, QueueFull
         try:
             return Response(start_scan(), status=202)
@@ -170,6 +188,9 @@ class MonitoredKeywordViewSet(BulkCreateMixin, BulkActionMixin, viewsets.ModelVi
 
     @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated], url_path='scan-status')
     def scan_status(self, request):
+        from .cluster import enabled as cluster_enabled, rss_statuses
+        if cluster_enabled():
+            return Response(rss_statuses())
         from .rss_scan import get_scans
         return Response(get_scans())
 

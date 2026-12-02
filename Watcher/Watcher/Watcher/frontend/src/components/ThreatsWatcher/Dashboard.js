@@ -23,12 +23,12 @@ import { setIsPasswordChanged } from '../../actions/auth';
 const DEFAULT_LAYOUT = [
     { i: 'stats',   x: 0, y: 0,  w: 12, h: 10, minW: 6, minH: 3,  moved: false, static: false },
     { i: 'cloud',   x: 0, y: 10, w: 6,  h: 10, minW: 3, minH: 5,  moved: false, static: false },
-    { i: 'words',   x: 6, y: 10, w: 6,  h: 10, minW: 3, minH: 5,  moved: false, static: false },
-    { i: 'sources', x: 0, y: 20, w: 12, h: 11, minW: 6, minH: 5,  moved: false, static: false },
+    { i: 'words',   x: 6, y: 10, w: 6,  h: 12, minW: 3, minH: 12,  moved: false, static: false },
+    { i: 'sources', x: 0, y: 20, w: 12, h: 12, minW: 6, minH: 12,  moved: false, static: false },
     { i: 'chart',   x: 0, y: 31, w: 12, h: 8,  minW: 6, minH: 4,  moved: false, static: false },
     { i: 'map',     x: 0, y: 39, w: 6,  h: 10, minW: 3, minH: 6,  moved: false, static: false },
-    { i: 'victims', x: 6, y: 39, w: 6,  h: 10, minW: 3, minH: 5,  moved: false, static: false },
-    { i: 'cve',     x: 0, y: 49, w: 12, h: 12, minW: 4, minH: 5,  moved: false, static: false },
+    { i: 'victims', x: 6, y: 39, w: 6,  h: 12, minW: 3, minH: 12,  moved: false, static: false },
+    { i: 'cve',     x: 0, y: 49, w: 12, h: 12, minW: 4, minH: 12,  moved: false, static: false },
 ];
 
 const DEFAULT_ACTIVE = ['stats', 'cloud', 'words', 'map', 'victims', 'cve', 'sources', 'chart'];
@@ -145,7 +145,7 @@ class Dashboard extends Component {
                 icon: 'list',
                 tooltip: 'Sortable list of trending words - filter by country, reliability, or monitored status',
                 children: (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <WordList
                             setPostUrls={this.setPostUrls}
                             selectedWord={this.state.selectedWord}
@@ -164,7 +164,7 @@ class Dashboard extends Component {
                 icon: 'link',
                 tooltip: 'Source articles and word summary for the selected keyword',
                 children: word ? (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <ResizableContainer
                             leftComponent={<WordSummary word={word} />}
                             rightComponent={<PostUrls postUrls={postUrls} word={word} />}
@@ -224,7 +224,7 @@ class Dashboard extends Component {
                 icon: 'lock',
                 tooltip: 'Recent ransomware victim organizations tracked from public leak sites',
                 children: (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <RansomwareVictims
                             filterCountry={selectedMapCountry}
                             onCountrySelect={this.handleCountrySelect}
@@ -239,7 +239,7 @@ class Dashboard extends Component {
                 icon: 'bug_report',
                 tooltip: 'Recent CVE vulnerabilities with matches to watch rules and all tracked CVEs',
                 children: (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <CVEVulnerabilities />
                     </div>
                 ),

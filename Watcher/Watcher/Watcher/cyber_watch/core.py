@@ -24,6 +24,9 @@ def start_scheduler():
         - Fetch ransomware data every 30 minutes.
         - Fetch RansomLook data every 30 minutes.
     """
+    from threats_watcher.cluster import enabled as cluster_enabled
+    if cluster_enabled():
+        return
     scheduler = BackgroundScheduler(timezone=str(tzlocal.get_localzone()))
     scheduler.add_job(fetch_latest_cves, 'interval', minutes=30, id='fetch_latest_cves',
         max_instances=1,
@@ -159,7 +162,16 @@ def _check_watch_rules_for_victim(victim):
         logger.error(f"Error checking watch rules for ransomware victim: {e}")
 
 
-def fetch_latest_cves():
+class _WorkerDocument:
+    def __init__(self, data):
+        self.data = data
+    def raise_for_status(self):
+        pass
+    def json(self):
+        return self.data
+
+
+def fetch_latest_cves(documents=None):
     """
     Fetch latest CVEs from cve.circl.lu API and store new ones in database.
     Automatically matches against active WatchRules and records hits.
@@ -167,10 +179,11 @@ def fetch_latest_cves():
     :return: None
     """
     try:
-        close_old_connections()
+        if documents is None:
+            close_old_connections()
         logger.info("CRON TASK : Fetch latest CVEs from cve.circl.lu")
 
-        resp = requests.get(get_cyberwatch_cve_config()['cve_api_url'], timeout=15)
+        resp = requests.get(get_cyberwatch_cve_config()['cve_api_url'], timeout=15) if documents is None else _WorkerDocument(documents['cves'])
         resp.raise_for_status()
         data = resp.json()
 
@@ -313,20 +326,23 @@ def fetch_latest_cves():
         logger.error(f"CVE API request error: {e}")
     except Exception as e:
         logger.error(f"CVE fetch error: {e}")
+        if documents is not None:
+            raise ValueError("invalid_intelligence_result") from e
 
 
-def fetch_ransomware_data():
+def fetch_ransomware_data(documents=None):
     """
     Fetch ransomware groups and recent victims from ransomware.live API.
     Automatically matches against active WatchRules and records hits.
 
     :return: None
     """
-    close_old_connections()
+    if documents is None:
+        close_old_connections()
     logger.info("CRON TASK : Fetch ransomware groups and victims from ransomware.live")
     
     try:
-        resp = requests.get(get_ransomware_live_config()['groups_url'], timeout=20)
+        resp = requests.get(get_ransomware_live_config()['groups_url'], timeout=20) if documents is None else _WorkerDocument(documents['groups'])
         resp.raise_for_status()
         
         group_count = 0
@@ -353,9 +369,11 @@ def fetch_ransomware_data():
         logger.error(f"Ransomware groups API request error: {e}")
     except Exception as e:
         logger.error(f"Ransomware groups fetch error: {e}")
+        if documents is not None:
+            raise ValueError("invalid_intelligence_result") from e
 
     try:
-        resp = requests.get(get_ransomware_live_config()['victims_url'], timeout=20)
+        resp = requests.get(get_ransomware_live_config()['victims_url'], timeout=20) if documents is None else _WorkerDocument(documents['victims'])
         resp.raise_for_status()
 
         new_count = 0
@@ -417,9 +435,11 @@ def fetch_ransomware_data():
         logger.error(f"Ransomware victims API request error: {e}")
     except Exception as e:
         logger.error(f"Ransomware victims fetch error: {e}")
+        if documents is not None:
+            raise ValueError("invalid_intelligence_result") from e
 
 
-def fetch_ransomlook_data():
+def fetch_ransomlook_data(documents=None):
     """
     Fetch ransomware data from RansomLook API.
     Includes groups, recent victims, and threat actors.
@@ -427,11 +447,12 @@ def fetch_ransomlook_data():
 
     :return: None
     """
-    close_old_connections()
+    if documents is None:
+        close_old_connections()
     logger.info("CRON TASK : Fetch ransomware data from ransomlook.io")
 
     try:
-        resp = requests.get(get_ransomlook_config()['groups_url'], timeout=20)
+        resp = requests.get(get_ransomlook_config()['groups_url'], timeout=20) if documents is None else _WorkerDocument(documents['groups'])
         resp.raise_for_status()
 
         group_count = 0
@@ -470,9 +491,11 @@ def fetch_ransomlook_data():
         logger.error(f"RansomLook groups API request error: {e}")
     except Exception as e:
         logger.error(f"RansomLook groups fetch error: {e}")
+        if documents is not None:
+            raise ValueError("invalid_intelligence_result") from e
 
     try:
-        resp = requests.get(get_ransomlook_config()['recent_url'], timeout=20)
+        resp = requests.get(get_ransomlook_config()['recent_url'], timeout=20) if documents is None else _WorkerDocument(documents['recent'])
         resp.raise_for_status()
 
         victim_count = 0
@@ -534,9 +557,11 @@ def fetch_ransomlook_data():
         logger.error(f"RansomLook victims API request error: {e}")
     except Exception as e:
         logger.error(f"RansomLook victims fetch error: {e}")
+        if documents is not None:
+            raise ValueError("invalid_intelligence_result") from e
 
     try:
-        resp = requests.get(get_ransomlook_config()['actors_url'], timeout=20)
+        resp = requests.get(get_ransomlook_config()['actors_url'], timeout=20) if documents is None else _WorkerDocument(documents['actors'])
         resp.raise_for_status()
 
         actor_count = 0
@@ -564,6 +589,8 @@ def fetch_ransomlook_data():
         logger.error(f"RansomLook actors API request error: {e}")
     except Exception as e:
         logger.error(f"RansomLook actors fetch error: {e}")
+        if documents is not None:
+            raise ValueError("invalid_intelligence_result") from e
 
 
 def send_cyber_watch_notifications(content):

@@ -365,7 +365,7 @@ export class KeyWords extends Component {
                                     </div>
 
                                     {showExamples && (
-                                        <div className="mb-3" style={{ maxHeight: '400px', overflowY: 'auto', border: '1px solid #dee2e6', borderRadius: '4px', padding: '10px' }}>
+                                        <div className="mb-3" style={{ maxHeight: 'clamp(420px, 65vh, 800px)', overflowY: 'auto', border: '1px solid #dee2e6', borderRadius: '4px', padding: '10px' }}>
                                             {Object.entries(REGEX_PATTERNS).map(([category, patterns], catIdx) => (
                                                 <div key={catIdx} className="mb-3">
                                                     <h6 className="mb-2">
@@ -530,7 +530,7 @@ export class KeyWords extends Component {
                                     </div>
 
                                     {showExamples && (
-                                        <div className="mb-3" style={{ maxHeight: '400px', overflowY: 'auto', border: '1px solid #dee2e6', borderRadius: '4px', padding: '10px' }}>
+                                        <div className="mb-3" style={{ maxHeight: 'clamp(420px, 65vh, 800px)', overflowY: 'auto', border: '1px solid #dee2e6', borderRadius: '4px', padding: '10px' }}>
                                             {Object.entries(REGEX_PATTERNS).map(([category, patterns], catIdx) => (
                                                 <div key={catIdx} className="mb-3">
                                                     <h6 className="mb-2">

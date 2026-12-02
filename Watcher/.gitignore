@@ -335,6 +335,10 @@ Watcher/Watcher/static/
 .env.*
 !.env.example
 !.env.vm.example
+!.env.worker.example
 ADMIN-CREDENTIALS.local
 *.sql
 *.sql.gz
+
+# Private per-machine worker enrollment files
+.worker-secrets/

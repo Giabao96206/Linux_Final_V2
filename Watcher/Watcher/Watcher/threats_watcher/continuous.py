@@ -103,6 +103,9 @@ def start():
     global _started
     if not enabled():
         return
+    from .cluster import enabled as cluster_enabled
+    if cluster_enabled():
+        return  # HTTP workers claim all recurring tasks from the central database.
     with _lock:
         if _started:
             return

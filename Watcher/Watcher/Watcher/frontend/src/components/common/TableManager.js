@@ -1,3 +1,4 @@
+import './readableTables.css';
 import { uiText, formatText } from '../../i18n';
 import React, { Component } from 'react';
 import { Form, Button, Modal, Container, Row, Col } from 'react-bootstrap';
@@ -177,6 +178,7 @@ class TableManager extends Component {
         if (this._onPrefsReady) {
             window.removeEventListener('watcher:prefs:ready', this._onPrefsReady);
         }
+        cancelAnimationFrame(this.measureFrame);
         this._adaptivePanelEl = null;
     }
 
@@ -196,7 +198,9 @@ class TableManager extends Component {
 
         if (prevState.itemsPerPage !== this.state.itemsPerPage ||
             prevState.currentPage !== this.state.currentPage ||
-            prevState.filteredData !== this.state.filteredData) {
+            prevState.filteredData !== this.state.filteredData ||
+            prevState.showFilters !== this.state.showFilters) {
+            this.scheduleMeasurement();
             setTimeout(() => {
                 this.updateContainerHeight();
             }, 0);
@@ -345,7 +349,8 @@ class TableManager extends Component {
         const infoRect  = infoEl.getBoundingClientRect();
 
         // Total space from bottom of info bar to bottom of card
-        let available = panelRect.bottom - infoRect.bottom;
+        const bodyScroll = infoEl.closest('[data-watcher-panel-body]')?.scrollTop || 0;
+        let available = panelRect.bottom - infoRect.bottom - bodyScroll;
 
         // Subtract the mb-2 gap between info bar and table
         available -= 8;
@@ -366,16 +371,19 @@ class TableManager extends Component {
         return available;
     };
 
+    scheduleMeasurement = () => {
+        cancelAnimationFrame(this.measureFrame);
+        this.measureFrame = requestAnimationFrame(() => {
+            if (this.mounted) this.handlePanelResize();
+        });
+    };
+
     _computeAdaptiveItemsPerPage = () => {
         const available = this._computeAvailableTableSpace();
         if (available === null) return null;
-        if (available <= 0) return 1;
-
-        const panelEl = this._adaptivePanelEl;
-        const firstRow = panelEl.querySelector('tbody tr');
-        const rowHeight = firstRow ? firstRow.getBoundingClientRect().height : 50;
-
-        return Math.max(1, Math.floor(available / rowHeight));
+        // Stable page sizes: changing article text/row height must not resize a grid.
+        const estimate = Math.floor(Math.max(available, 360) / TableManager.TABLE_ROW_HEIGHT_PX);
+        return [...TableManager.PAGE_SIZES].reverse().find(size => size <= estimate) || 5;
     };
 
     handlePanelResize = () => {
@@ -400,6 +408,8 @@ class TableManager extends Component {
 
             this.resizeObserver = new ResizeObserver(this.handlePanelResize);
             this.resizeObserver.observe(panelEl);
+            this.resizeObserver.observe(this.containerRef.current);
+
 
             requestAnimationFrame(() => {
                 if (!this.mounted) return;
@@ -604,7 +614,11 @@ class TableManager extends Component {
         // getTableContainerStyle) - it never overrides the row count itself.
         if (!this.state.autofitEnabled) return;
         if (best !== this.state.itemsPerPage) {
-            this.setState({ itemsPerPage: best });
+            this.setState(prev => ({
+                itemsPerPage: best,
+                currentPage: Math.min(Math.max(1, Math.ceil((prev.filteredData?.length || 0) / best)),
+                    Math.floor(((prev.currentPage - 1) * prev.itemsPerPage) / best) + 1),
+            }));
         }
     };
 
@@ -1096,25 +1110,27 @@ class TableManager extends Component {
     getTableContainerStyle = () => {
         const paginatedData = this.getPaginatedData();
         const available = this._computeAvailableTableSpace();
-        // Bound the table area to whatever space the panel actually has and let it
-        // scroll internally, instead of clipping extra rows with no way to reach them.
-        // Floor it to one row so a heavily shrunk panel stays scrollable rather than
-        // letting the table overflow past the panel's own clipped boundary.
+        // available measures body rows; include the header inside the scroll box.
+        const headerHeight = this.theadRef.current?.getBoundingClientRect().height || 44;
         const maxHeight = available !== null
-            ? `${Math.max(available, TableManager.TABLE_ROW_HEIGHT_PX)}px`
-            : undefined;
+            ? `${Math.max(available, 360) + headerHeight}px`
+            : 'min(65vh, 760px)';
 
         if (paginatedData.length === 0) {
             return {
                 height: 'auto',
                 minHeight: '100px',
                 maxHeight,
+                flexShrink: 0,
+                scrollbarGutter: 'stable',
                 overflowY: 'auto'
             };
         }
         return {
             height: 'auto',
             maxHeight,
+            flexShrink: 0,
+            scrollbarGutter: 'stable',
             overflowY: 'auto',
             transition: 'height 0.3s ease'
         };

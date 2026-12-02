@@ -12,9 +12,9 @@ import { LAYOUT_PRESETS } from '../../config/layoutPresets';
 
 const DEFAULT_LAYOUT = [
     { i: 'stats',    x: 0, y: 0,  w: 12, h: 8,  minW: 6, minH: 3  },
-    { i: 'alerts',   x: 0, y: 8,  w: 8,  h: 11, minW: 4, minH: 5  },
-    { i: 'patterns', x: 8, y: 8,  w: 4,  h: 11, minW: 3, minH: 5  },
-    { i: 'archived', x: 0, y: 19, w: 12, h: 9,  minW: 6, minH: 5  },
+    { i: 'alerts',   x: 0, y: 8,  w: 8,  h: 12, minW: 4, minH: 12  },
+    { i: 'patterns', x: 8, y: 8,  w: 4,  h: 12, minW: 3, minH: 12  },
+    { i: 'archived', x: 0, y: 19, w: 12, h: 12,  minW: 6, minH: 12  },
 ];
 
 const DEFAULT_ACTIVE = ['stats', 'alerts', 'patterns', 'archived'];
@@ -202,7 +202,7 @@ class Dashboard extends Component {
                 icon: 'notifications',
                 tooltip: uiText("Active data leak alerts matching your monitored search patterns"),
                 children: (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <Alerts
                             globalFilters={globalFilters}
                             filteredData={dataToPass}
@@ -215,7 +215,7 @@ class Dashboard extends Component {
                 icon: 'search',
                 tooltip: uiText("Keywords and patterns used to detect data leaks on the web"),
                 children: (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <SearchPatterns
                             globalFilters={globalFilters}
                             filteredData={dataToPass}
@@ -228,7 +228,7 @@ class Dashboard extends Component {
                 icon: 'archive',
                 tooltip: uiText("Resolved or dismissed data leak alerts kept for audit purposes"),
                 children: (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <ArchivedAlerts
                             globalFilters={globalFilters}
                             filteredData={dataToPass}

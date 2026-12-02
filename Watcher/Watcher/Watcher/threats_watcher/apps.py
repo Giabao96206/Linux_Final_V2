@@ -15,6 +15,10 @@ class ThreatsWatcherConfig(AppConfig):
                 return
             def enqueue():
                 import logging
+                from .cluster import enabled as cluster_enabled, seed_tasks
+                if cluster_enabled():
+                    seed_tasks(force=True)
+                    return
                 from .rss_scan import start_scan, QueueFull
                 try:
                     start_scan(instance.pk)

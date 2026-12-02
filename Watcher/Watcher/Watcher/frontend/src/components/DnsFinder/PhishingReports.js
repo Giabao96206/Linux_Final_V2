@@ -70,7 +70,7 @@ function PhishingReports({ auth }) {
                 </select>
             </div>
             {error && <div className="alert alert-danger" role="alert">{error}</div>}
-            <div className="table-responsive" style={{ maxHeight: 380 }}>
+            <div className="table-responsive watcher-readable-table" style={{ maxHeight: 'clamp(420px, 65vh, 800px)' }}>
                 <table className="table table-striped table-hover"><thead><tr>
                     <th>{uiText('Domain')}</th><th>{uiText('Source')}</th><th>{uiText('Status')}</th><th>{uiText('Last seen')}</th><th>{uiText('Notes')}</th>
                 </tr></thead><tbody>

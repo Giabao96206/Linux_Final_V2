@@ -21,6 +21,7 @@ import GridLayout, { WidthProvider } from 'react-grid-layout/legacy';
 import 'react-grid-layout/css/styles.css';
 import 'react-resizable/css/styles.css';
 import preferencesService from '../../services/preferencesService';
+import { normalizePanelLayout } from './panelSizing';
 
 const AutoWidthGrid = WidthProvider(GridLayout);
 const DRAG_HANDLE = 'pg-drag-handle';
@@ -72,7 +73,7 @@ class PanelGrid extends Component {
         const preMinH        = preferencesService.get(this._lsKey('preMinH'), {});
         const activeSavedId  = preferencesService.get(this._lsKey('activeSavedId'), null);
         this.setState({
-            layout,
+            layout: normalizePanelLayout(layout, this.props.defaultLayout, minimized),
             activePanels:    new Set(active),
             manuallyResized: new Set(resized),
             activePresetId,
@@ -87,7 +88,7 @@ class PanelGrid extends Component {
         super(props);
         this.state = {
             activePanels:    new Set(this._lsRead('active', props.defaultActive)),
-            layout:          this._lsRead('layout', props.defaultLayout),
+            layout:          normalizePanelLayout(this._lsRead('layout', props.defaultLayout), props.defaultLayout, this._lsRead('minimized', [])),
             manuallyResized: new Set(this._lsRead('resized', [])),
             minimizedPanels: new Set(this._lsRead('minimized', [])),
             preMinH:         this._lsRead('preMinH', {}),
@@ -222,7 +223,7 @@ class PanelGrid extends Component {
             const saved = savedLayouts.find(s => s.id === activeSavedId);
             if (saved) {
                 const next        = new Set(saved.active);
-                const freshLayout = saved.layout.map(p => ({ ...p }));
+                const freshLayout = normalizePanelLayout(saved.layout.map(p => ({ ...p })), this.props.defaultLayout);
                 this.setState({
                     activePanels:    next,
                     layout:          freshLayout,
@@ -246,7 +247,7 @@ class PanelGrid extends Component {
         const resetLayout = preset ? preset.layout : this.props.defaultLayout;
         const resetActive = preset ? preset.active : this.props.defaultActive;
         const next        = new Set(resetActive);
-        const freshLayout = resetLayout.map(p => ({ ...p }));
+        const freshLayout = normalizePanelLayout(resetLayout.map(p => ({ ...p })), this.props.defaultLayout);
         this.setState({
             activePanels:    next,
             layout:          freshLayout,
@@ -262,12 +263,18 @@ class PanelGrid extends Component {
     };
 
     onLayoutChange = (changed) => {
-        const merged = this.state.layout.map(existing => {
-            const updated = changed.find(l => l.i === existing.i);
-            return updated ? { ...existing, ...updated } : existing;
+        let didChange = false;
+        this.setState(prev => {
+            const merged = normalizePanelLayout(prev.layout.map(existing => {
+                const updated = changed.find(l => l.i === existing.i);
+                return updated ? { ...existing, ...updated } : existing;
+            }), this.props.defaultLayout, [...prev.minimizedPanels]);
+            if (JSON.stringify(merged) === JSON.stringify(prev.layout)) return null;
+            didChange = true;
+            return { layout: merged };
+        }, () => {
+            if (didChange) this._lsWrite('layout', this.state.layout);
         });
-        this.setState({ layout: merged });
-        this._lsWrite('layout', merged);
     };
 
     onResizeStop = (layout, oldItem, newItem) => {
@@ -396,7 +403,7 @@ class PanelGrid extends Component {
         const { label, icon, tooltip, children } = panelDef;
         const isMinimized = this.state.minimizedPanels.has(key);
         return (
-            <div key={key} style={{ overflow: 'hidden', borderRadius: 6 }}>
+            <div key={key} data-watcher-panel-key={key} data-watcher-grid={this.props.storageKey} style={{ overflow: 'hidden', borderRadius: 6 }}>
                 <div className="card h-100 shadow-sm" style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
                     <div
                         className={`${DRAG_HANDLE} card-header d-flex align-items-center justify-content-between py-2 px-3`}
@@ -442,7 +449,7 @@ class PanelGrid extends Component {
                         </div>
                     </div>
                     {!isMinimized && (
-                        <div style={{ flex: 1, minHeight: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                        <div data-watcher-panel-body style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden', display: 'flex', flexDirection: 'column' }}>
                             {children}
                         </div>
                     )}

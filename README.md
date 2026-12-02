@@ -4,6 +4,7 @@ Bản triển khai Watcher trên máy ảo Ubuntu, bổ sung giao diện Việt�
 
 ## Tài liệu
 
+- [Năm máy cùng quét qua Tailscale — cài worker bằng Git và secret riêng](Watcher/HUONG_DAN_CLUSTER_5_MAY.md)
 - [Hướng dẫn sử dụng chi tiết — 25 mục](Watcher/HUONG_DAN_SU_DUNG_WATCHER.md)
 - [Cài đặt, vận hành máy ảo và cấu hình OpenAI](Watcher/RUN-VM.md)
 - [Tài liệu dự án gốc](Watcher/README.md)
@@ -11,6 +12,7 @@ Bản triển khai Watcher trên máy ảo Ubuntu, bổ sung giao diện Việt�
 
 ## Các phần đã bổ sung
 
+- Hàng đợi worker dùng chung qua API: mọi máy thu thập RSS, tìm tên miền nghi giả mạo; lưu dữ liệu tập trung và hiển thị trạng thái từng máy.
 - Lựa chọn Tiếng Việt, English và Việt–Anh cho giao diện chính.
 - Nút **Quét ngay** cho từng tên miền, trạng thái chạy nền và nút xem kết quả.
 - Liên tục tìm nguồn RSS mới qua tìm kiếm/liên kết RSS, lưu nguồn gốc và thu thập bài; xong lượt là chạy tiếp.

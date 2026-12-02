@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 import axios from 'axios';
 import { uiText } from '../../i18n';
 
+
 const PHASES = {
     phishing_feeds: 'Importing phishing feeds', discovering_sources: 'Discovering new RSS sources',
     collecting_articles: 'Collecting RSS articles', cycle_completed: 'Starting next cycle',
@@ -38,7 +39,7 @@ function ContinuousStatus({ auth, compact = false }) {
                 {uiText(data.enabled && data.workers?.length ? 'Running continuously' : 'Not running')}
             </span>
             <div className="text-muted mt-1">{uiText('RSS sources')}: {data.rss_sources} · {uiText('Automatically discovered')}: {data.discovered_sources} · {uiText('Discovery pages')}: {data.discovery_sites}</div>
-            {(data.collectors || []).filter(c => ['rss', 'dns'].includes(c.name)).map(c => <div className="mt-1" key={c.name}>
+            {(data.cluster ? [] : data.collectors || []).filter(c => ['rss', 'dns'].includes(c.name)).map(c => <div className="mt-1" key={c.name}>
                 <span className="badge bg-primary me-2">{c.name.toUpperCase()}</span>
                 {uiText(PHASES[c.phase] || c.phase)} · {uiText('Completed cycles')}: {c.cycles}
                 {c.stats?.domain && <span> · {c.stats.domain}</span>}

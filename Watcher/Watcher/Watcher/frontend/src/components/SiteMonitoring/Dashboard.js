@@ -10,7 +10,7 @@ import { LAYOUT_PRESETS } from '../../config/layoutPresets';
 
 const DEFAULT_LAYOUT = [
     { i: 'stats', x: 0, y: 0,  w: 12, h: 9,  minW: 6, minH: 3 },
-    { i: 'sites', x: 0, y: 9,  w: 12, h: 11, minW: 5, minH: 6 },
+    { i: 'sites', x: 0, y: 9,  w: 12, h: 14, minW: 5, minH: 14 },
 ];
 
 const DEFAULT_ACTIVE = ['stats', 'sites'];
@@ -206,7 +206,7 @@ class Dashboard extends Component {
                 label: uiText("Suspicious Websites Monitored"),
                 icon: 'link',
                 children: (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <TableManager
                             data={sites}
                             filterConfig={filterConfig}

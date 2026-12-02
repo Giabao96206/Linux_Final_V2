@@ -119,7 +119,9 @@ Lựa chọn được nhớ trên trình duyệt. Nội dung bài viết gốc v
 5. Kiểm tra phân trang. Có thể đổi **Số mục mỗi trang → 50** để xem nhiều dòng.
 6. Nhấn **Ctrl+F5** nếu trình duyệt còn giữ bản giao diện cũ.
 
-Chế độ **Tự điều chỉnh** có thể chỉ hiện vài dòng tùy kích thước bảng. Dữ liệu còn lại nằm ở các trang tiếp theo.
+Các khung bảng có chiều cao tối thiểu đủ đọc nhiều dòng. Bố cục đã lưu quá thấp được nâng lên mức tối thiểu khi tải trang; sau đó vị trí và chiều cao khung giữ ổn định khi dữ liệu tự cập nhật. Nội dung dài được cuộn bên trong, không tự kéo giãn toàn bộ bố cục. Tiêu đề cột được giữ ở đầu vùng cuộn.
+
+Chế độ **Tự điều chỉnh** chọn số dòng theo khoảng trống thực tế. Bạn có thể chọn 10, 25 hoặc 50 mục mỗi trang và cuộn trong bảng để xem thêm; cũng có thể kéo góc dưới bên phải khung để tăng chiều cao.
 
 ## 4. Chọn đúng chức năng theo nhu cầu
 

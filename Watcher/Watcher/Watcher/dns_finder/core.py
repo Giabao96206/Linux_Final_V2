@@ -483,9 +483,20 @@ def check_dnstwist(dns_monitored):
     if not isinstance(domains, list):
         raise ValueError('dnstwist did not return a domain list')
 
+    return save_dnstwist_results(dns_monitored, domains)
+
+
+def save_dnstwist_results(dns_monitored, domains):
+    from django.db import transaction
+    if not isinstance(domains, list) or len(domains) > 20000:
+        raise ValueError('invalid_domain_result')
     alerts_list = []
     for entry in domains:
-        domain_name = clean_wildcard_domain(entry['domain'])
+        if not isinstance(entry, dict) or not isinstance(entry.get('domain'), str):
+            continue
+        domain_name = clean_wildcard_domain(entry['domain']).lower().strip('.')
+        if len(domain_name) > 100 or not re.fullmatch(r'[a-z0-9-]+(?:\.[a-z0-9-]+)+', domain_name):
+            continue
         has_dns = any(
             entry.get(key) and entry[key] != ['!ServFail']
             for key in ('dns_a', 'dns_aaaa', 'dns_mx', 'dns_ns')

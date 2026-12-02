@@ -283,3 +283,34 @@ class RSSDiscoverySite(models.Model):
     checked_at = models.DateTimeField(null=True, blank=True)
     feeds_found = models.PositiveIntegerField(default=0)
     last_error = models.CharField(max_length=100, blank=True)
+
+
+class ClusterWorker(models.Model):
+    name = models.CharField(max_length=80, unique=True)
+    owner = models.CharField(max_length=120, blank=True)
+    tailscale_ip = models.GenericIPAddressField(null=True, blank=True)
+    secret_hash = models.CharField(max_length=64, unique=True)
+    enabled = models.BooleanField(default=True)
+    is_local = models.BooleanField(default=False)
+    last_seen = models.DateTimeField(null=True, blank=True)
+    last_kind = models.CharField(max_length=40, blank=True)
+    current_task = models.PositiveBigIntegerField(null=True, blank=True)
+    completed = models.PositiveIntegerField(default=0)
+    failures = models.PositiveIntegerField(default=0)
+    info = models.JSONField(default=dict)
+
+
+class ClusterTask(models.Model):
+    key = models.CharField(max_length=64, unique=True)
+    kind = models.CharField(max_length=40, db_index=True)
+    payload = models.JSONField(default=dict)
+    state = models.CharField(max_length=20, default='queued', db_index=True)
+    worker = models.ForeignKey(ClusterWorker, null=True, blank=True, on_delete=models.SET_NULL)
+    lease_token = models.CharField(max_length=32, blank=True)
+    lease_until = models.DateTimeField(null=True, blank=True)
+    available_at = models.DateTimeField(default=timezone.now, db_index=True)
+    last_claimed = models.DateTimeField(null=True, blank=True)
+    last_completed = models.DateTimeField(null=True, blank=True)
+    completed = models.PositiveIntegerField(default=0)
+    failures = models.PositiveIntegerField(default=0)
+    summary = models.JSONField(default=dict)

@@ -1,0 +1,27 @@
+name: watcher-worker
+services:
+  worker:
+    image: ghcr.io/thalesgroup-cert/watcher:latest
+    restart: unless-stopped
+    env_file: ${WATCHER_WORKER_ENV:-.env.worker}
+    environment:
+      WATCHER_SEARX_URL: http://searxng:8080/search
+      PYTHONUNBUFFERED: '1'
+    command: [python, /app/cluster_worker.py]
+    volumes:
+      - ./cluster_worker.py:/app/cluster_worker.py:ro
+    depends_on:
+      - searxng
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - ./Searx/searx:/etc/searxng:rw
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}

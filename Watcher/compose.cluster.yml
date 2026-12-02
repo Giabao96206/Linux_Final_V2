@@ -1,0 +1,23 @@
+# Run together with compose.vm.yml on the central machine only.
+services:
+  watcher:
+    environment:
+      WATCHER_CLUSTER: '1'
+    volumes:
+      - ./Watcher/Watcher/cyber_watch:/app/Watcher/cyber_watch:ro
+  worker_local:
+    image: ghcr.io/thalesgroup-cert/watcher:latest
+    restart: unless-stopped
+    env_file: .env.worker-central
+    environment:
+      WATCHER_SEARX_URL: http://searxng:8080/search
+      PYTHONUNBUFFERED: '1'
+    command: [python, /app/cluster_worker.py]
+    volumes:
+      - ./cluster_worker.py:/app/cluster_worker.py:ro
+    depends_on:
+      - watcher
+      - searxng
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}

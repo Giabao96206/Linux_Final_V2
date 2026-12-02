@@ -405,7 +405,7 @@ export class Alerts extends Component {
                         {renderItemsInfo()}
                         {renderBulkBar()}
 
-                        <div style={{ maxHeight: '400px', overflowX: 'auto' }}>
+                        <div style={{ maxHeight: 'clamp(420px, 65vh, 800px)', overflowX: 'auto' }}>
                             <table className="table table-striped table-hover">
                                 <thead ref={theadRef}>
                                     <tr style={{ fontSize: "16px" }}>

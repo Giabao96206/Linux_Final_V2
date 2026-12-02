@@ -40,6 +40,10 @@ class DnsMonitoredViewSet(BulkCreateMixin, BulkActionMixin, viewsets.ModelViewSe
         if not request.user.has_perm(f'dns_finder.{required}_dnsmonitored'):
             return Response({'code': 'scan_permission_denied'}, status=status.HTTP_403_FORBIDDEN)
         domain = self.get_object()
+        from threats_watcher.cluster import enabled as cluster_enabled, enqueue
+        if cluster_enabled():
+            task = enqueue('dns_twist', domain.pk, {'domain_id': domain.pk, 'domain_name': domain.domain_name}, priority=request.method == 'POST')
+            return Response(_cluster_dns_snapshot(task), status=202 if request.method == 'POST' else 200)
         if request.method == 'GET':
             return Response(get_scan(domain.pk))
         try:
@@ -52,6 +56,10 @@ class DnsMonitoredViewSet(BulkCreateMixin, BulkActionMixin, viewsets.ModelViewSe
     def scan_statuses(self, request):
         if not request.user.has_perm('dns_finder.view_dnsmonitored'):
             return Response({'code': 'scan_permission_denied'}, status=status.HTTP_403_FORBIDDEN)
+        from threats_watcher.cluster import enabled as cluster_enabled
+        if cluster_enabled():
+            from threats_watcher.models import ClusterTask
+            return Response({'scans': [_cluster_dns_snapshot(t) for t in ClusterTask.objects.filter(kind='dns_twist')]})
         return Response({'scans': get_scans(DnsMonitored.objects.values_list('pk', flat=True))})
 
     def get_queryset(self):
@@ -215,3 +223,16 @@ class PhishingReportViewSet(viewsets.ModelViewSet):
         from django.db.models import Count
         return Response({'total': PhishingReport.objects.count(),
                          'sources': list(PhishingReport.objects.values('source_name').annotate(total=Count('id')))})
+
+
+def _cluster_dns_snapshot(task):
+    if task.state == 'running': state = 'running'
+    elif task.last_completed and (not task.last_claimed or task.last_completed >= task.last_claimed): state = 'completed'
+    elif task.failures: state = 'failed'
+    else: state = 'queued'
+    return {'scan_id': task.lease_token or str(task.pk), 'domain_id': task.payload.get('domain_id'),
+            'domain_name': task.payload.get('domain_name'), 'state': state,
+            'requested_at': task.last_claimed.isoformat() if task.last_claimed else None,
+            'finished_at': task.last_completed.isoformat() if task.last_completed else None,
+            'new_alerts': task.summary.get('new_alerts'), 'total_alerts': task.summary.get('total_alerts'),
+            'error': 'scan_failed' if state == 'failed' else None}

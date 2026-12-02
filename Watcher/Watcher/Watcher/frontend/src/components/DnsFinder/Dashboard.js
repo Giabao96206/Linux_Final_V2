@@ -1,3 +1,4 @@
+import ClusterWorkers from '../common/ClusterWorkers';
 import { uiText } from '../../i18n';
 import React, {Component, Fragment} from 'react';
 import { connect } from 'react-redux';
@@ -13,9 +14,9 @@ import { LAYOUT_PRESETS } from '../../config/layoutPresets';
 
 const DEFAULT_LAYOUT = [
     { i: 'stats',    x: 0, y: 0,  w: 12, h: 8,  minW: 6, minH: 3 },
-    { i: 'threats',  x: 0, y: 8,  w: 12, h: 11, minW: 6, minH: 6 },
-    { i: 'dns',      x: 0, y: 22, w: 6,  h: 11, minW: 3, minH: 5 },
-    { i: 'keywords', x: 6, y: 22, w: 6,  h: 11, minW: 3, minH: 5 },
+    { i: 'threats',  x: 0, y: 8,  w: 12, h: 14, minW: 6, minH: 14 },
+    { i: 'dns',      x: 0, y: 22, w: 6,  h: 12, minW: 3, minH: 12 },
+    { i: 'keywords', x: 6, y: 22, w: 6,  h: 12, minW: 3, minH: 12 },
 ];
 
 const DEFAULT_ACTIVE = ['stats', 'threats', 'dns', 'keywords'];
@@ -280,7 +281,7 @@ class Dashboard extends Component {
                 icon: 'link',
                 tooltip: uiText("Dnstwist, Certificate Transparency Stream and Subdomain Takeover detections, unified"),
                 children: (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <TableManager
                             key={this.state.scanResultsVersion}
                             data={threatsMonitored}
@@ -312,7 +313,7 @@ class Dashboard extends Component {
                 icon: 'dns',
                 tooltip: uiText("Corporate domains watched for typosquatting, phishing variants, and subdomain takeover"),
                 children: (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <DnsMonitored globalFilters={globalFilters} onShowScanResults={this.showScanResults} />
                     </div>
                 ),
@@ -322,7 +323,7 @@ class Dashboard extends Component {
                 icon: 'search',
                 tooltip: uiText("Keywords used to detect suspicious domain registrations in CertStream"),
                 children: (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <KeywordMonitored globalFilters={globalFilters} />
                     </div>
                 ),
@@ -333,6 +334,7 @@ class Dashboard extends Component {
     render() {
         return (
             <Fragment>
+                <ClusterWorkers />
                 <PhishingReports />
                 <PanelGrid
                     ref={this.panelGrid}

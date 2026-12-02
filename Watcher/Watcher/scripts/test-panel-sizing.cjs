@@ -1,0 +1,22 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+(async () => {
+    const source = fs.readFileSync(path.join(__dirname, '../Watcher/frontend/src/components/common/panelSizing.js'), 'utf8');
+    const { normalizePanelLayout } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+    const defaults = [{ i: 'monitored', h: 18, minH: 18 }, { i: 'sources', h: 18, minH: 18 }];
+    const saved = [{ i: 'monitored', x: 0, y: 4, w: 6, h: 7, minH: 40 }, { i: 'sources', x: 6, y: 4, w: 6, h: 24, minH: 22 }];
+    const copy = JSON.stringify(saved);
+    const fixed = normalizePanelLayout(saved, defaults);
+    assert.equal(fixed[0].h, 18);
+    assert.equal(fixed[0].minH, 18);
+    assert.equal(fixed[1].h, 24);
+    assert.equal(fixed[1].minH, 18);
+    assert.equal(JSON.stringify(saved), copy);
+    for (let i = 0; i < 100; i++) assert.equal(normalizePanelLayout(fixed, defaults), fixed);
+    const minimized = [{ i: 'monitored', h: 1, minH: 1 }];
+    assert.equal(normalizePanelLayout(minimized, defaults, ['monitored']), minimized);
+    assert.equal(fixed[0].x, saved[0].x);
+    assert.equal(fixed[0].y, saved[0].y);
+    console.log('PASS: short saved layouts, invalid old minima, manual sizes, minimized panels, positions and 100 stable passes.');
+})().catch(err => { console.error(err); process.exitCode = 1; });

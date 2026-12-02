@@ -12,7 +12,7 @@ import {setIsPasswordChanged} from "../../actions/auth";
 
 const DEFAULT_LAYOUT = [
     { i: 'stats',   x: 0, y: 0, w: 12, h: 9,  minW: 6, minH: 3 },
-    { i: 'domains', x: 0, y: 3, w: 12, h: 11, minW: 5, minH: 6 },
+    { i: 'domains', x: 0, y: 3, w: 12, h: 12, minW: 5, minH: 12 },
 ];
 
 const DEFAULT_ACTIVE = ['stats', 'domains'];
@@ -82,7 +82,7 @@ class Dashboard extends Component {
                 label: uiText("Legitimate Domains"),
                 icon: 'domain',
                 children: (
-                    <div style={{ padding: '12px 16px', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '12px 16px', minHeight: '100%', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
                         <LegitimateDomains onDataFiltered={this.onDataFiltered} />
                     </div>
                 ),
