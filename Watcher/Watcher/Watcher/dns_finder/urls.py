@@ -3,9 +3,11 @@ from rest_framework import routers
 from .api import DnsMonitoredViewSet, DnsTwistedViewSet, AlertViewSet, MISPViewSet, KeywordMonitoredViewSet, \
     ThreatsMonitoredView
 
+from .api import PhishingReportViewSet
 from .core import start_scheduler
 
 router = routers.DefaultRouter()
+router.register('api/dns_finder/phishing-reports', PhishingReportViewSet, 'phishing-reports')
 router.register('api/dns_finder/dns_monitored', DnsMonitoredViewSet, 'dns_monitored')
 router.register('api/dns_finder/keyword_monitored', KeywordMonitoredViewSet, 'keyword_monitored')
 router.register('api/dns_finder/dns_twisted', DnsTwistedViewSet, 'dns_twisted')

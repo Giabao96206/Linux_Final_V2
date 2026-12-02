@@ -6,6 +6,7 @@ import ThreatsMonitored from "./ThreatsMonitored";
 import DnsMonitored from "./DnsMonitored";
 import KeywordMonitored from "./KeywordMonitored";
 import TableManager from '../common/TableManager';
+import PhishingReports from './PhishingReports';
 import DnsFinderStats from "./DnsFinderStats";
 import PanelGrid from '../common/PanelGrid';
 import { LAYOUT_PRESETS } from '../../config/layoutPresets';
@@ -60,9 +61,11 @@ class Dashboard extends Component {
 
     componentDidMount() {
         this.loadInitialData();
+        this.liveTimer = setInterval(() => this.props.getThreatsMonitored(1, 100).catch(() => {}), 10000);
     }
 
     componentWillUnmount() {
+        clearInterval(this.liveTimer);
         if (this.loadingTimer) {
             clearTimeout(this.loadingTimer);
         }
@@ -330,6 +333,7 @@ class Dashboard extends Component {
     render() {
         return (
             <Fragment>
+                <PhishingReports />
                 <PanelGrid
                     ref={this.panelGrid}
                     panels={this.buildPanels()}

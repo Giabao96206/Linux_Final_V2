@@ -323,6 +323,42 @@ Các ví dụ đang có:
 
 Nếu mới bắt đầu, hãy bấm **lừa đảo** để xem bài tiếng Việt từ VnExpress, hoặc bấm **Windows** để xem nhóm bài về Windows.
 
+### 9.1a. Tìm nguồn RSS và thu thập liên tục (cập nhật 02/12/2026)
+
+Bản máy ảo bật **Thu thập liên tục**: kết thúc công việc ở lượt hiện tại là bắt đầu lượt tiếp theo ngay, không chờ 30 phút. Dịch vụ và máy ảo phải đang chạy và có Internet.
+
+Mỗi vòng thực hiện:
+
+1. Nhập nguồn báo cáo tên miền phishing công khai, giữ tên nguồn và thời điểm ghi nhận.
+2. Tìm website qua SearxNG với các truy vấn tin bảo mật, RSS tiếng Việt/quốc tế và từ khóa đang theo dõi; truy vấn luân phiên qua từng lượt.
+3. Đọc các trang trong danh sách khám phá, lần theo liên kết RSS/Atom công khai. Danh sách trang khám phá được lưu trong MySQL và luân phiên để tiếp tục mở rộng.
+4. Kiểm tra RSS hợp lệ trước khi thêm vào **Nguồn dữ liệu**. Mỗi nguồn tự tìm lưu **Tìm thấy từ** và truy vấn tương ứng để đối chiếu nguồn gốc.
+5. Đọc bài RSS và ghép với từ khóa. Xong lượt sẽ quay lại bước 1 ngay.
+
+Bộ nguồn cố định chỉ hỗ trợ khởi đầu, không phải giới hạn của chức năng tìm nguồn mới. Hệ thống sử dụng nhiều nhà xuất bản nhưng không bảo đảm kết quả hoàn toàn khách quan hoặc bao phủ toàn bộ Internet; cần đọc nguồn gốc, so sánh các nguồn và nhận biết thiên lệch của công cụ tìm kiếm.
+
+- Mỗi lượt khám phá đọc tối đa 10 trang, kiểm tra tối đa 8 URL RSS mới; lượt sau tiếp tục với các trang khác. Chỉ lấy nguồn HTTP/HTTPS công khai, không theo chuyển hướng vào địa chỉ mạng riêng.
+- Tải song song tối đa 4 RSS, đọc tối đa 200 mục gần nhất mỗi feed; không tự tải toàn bộ lịch sử bài báo.
+- Từ khóa mới tự vào hàng đợi; vẫn có **Quét ngay** và **Quét tất cả từ khóa**. Một lượt thủ công đã chạy sẽ hoàn tất trước lượt liên tục đang chờ cùng hàng đợi.
+- Kết quả không đếm lại URL đã liên kết với cùng từ khóa. Một bài khớp hai từ khóa tính hai lượt khớp.
+- Bấm dòng từ khóa để mở danh sách bài gốc. **0 bài mới** có thể là không khớp hoặc bài đã được lưu.
+- Màn hình **Thu thập liên tục** hiện bước đang chạy, lượt đã hoàn tất, số nguồn đã lưu và số nguồn tự tìm được. Giao diện lấy trạng thái mới mỗi 5 giây.
+- Hệ thống chỉ chờ khi cần chờ tác vụ đang chạy, hàng đợi đầy, không có đối tượng hoặc gặp lỗi kết nối. Không có khoảng nghỉ cố định giữa hai lượt khỏe mạnh. Khi lỗi, có thời gian thử lại tăng dần tối đa 60 giây để tránh vòng lặp lỗi làm quá tải.
+- Quét RSS và tìm nguồn không cần OpenAI key. Tóm tắt AI được cấu hình riêng.
+
+### 9.1b. Tên miền bị nguồn công khai báo cáo phishing
+
+Vào **Theo dõi tên miền đáng ngờ**, xem bảng **Tên miền bị báo cáo phishing / giả mạo** phía trên các bảng cũ.
+
+- Nguồn nhập: OpenPhish Community và Phishing Army. Mỗi báo cáo lưu tên miền chính xác (không tự quy về tên miền cha), nguồn, bằng chứng URL nếu có, lần đầu/gần nhất ghi nhận và trạng thái đánh giá.
+- Báo cáo mới ở trạng thái **Nghi ngờ**, không tự kết luận đã xác nhận giả mạo. Có thể chuyển trạng thái sau khi xác minh; lần đồng bộ sau không ghi đè đánh giá/ghi chú của bạn.
+- Dùng bộ lọc tên miền, nguồn, trạng thái; dữ liệu phân trang tại máy chủ và tự cập nhật mỗi 5 giây.
+- Bấm **Thêm tên miền nghi giả mạo** để lưu báo cáo thủ công kèm ghi chú. Chức năng này khác **Thêm tên miền gốc** dùng cho tên miền chính thức cần bảo vệ.
+- Tên miền/URL nghi ngờ được hiển thị dạng văn bản, không tự mở và không tự truy cập website được báo cáo.
+- Nếu không còn thấy trong bản nguồn mới nhất, bản ghi vẫn được giữ làm lịch sử; việc biến mất không tự chứng minh đã an toàn.
+- OpenPhish Community công bố mỗi 12 giờ; chạy vòng lặp liên tục không làm nguồn bên ngoài có dữ liệu mới sớm hơn. Hệ thống gửi điều kiện ETag/Last-Modified và không nhập lại bản nguồn chưa thay đổi.
+- Các tên miền gốc cần bảo vệ cũng được quét dnstwist nối tiếp, hết danh sách quay lại đầu ngay. Nút **Quét ngay** dùng cùng hàng đợi để tránh chạy hai tác vụ trùng tên miền.
+
 ### 9.2. Hiểu mức độ xuất hiện
 
 | Mức hiển thị | Ý nghĩa theo số lần xuất hiện |
@@ -751,9 +787,9 @@ Lịch dưới đây được đối chiếu với mã nguồn của bản đang
 |---|---|
 | Tìm kiếm công khai qua Data Leak | Mỗi 5 phút |
 | Kiểm tra website | Mỗi 15 phút |
-| Thu thập tin RSS | Mỗi 30 phút |
+| Tìm nguồn RSS mới, thu thập RSS và báo cáo phishing | Liên tục, xong lượt chạy tiếp ngay |
 | Thu thập CVE/ransomware | Theo chu kỳ 30 phút |
-| Quét biến thể tên miền dnstwist theo lịch | Mỗi 2 giờ |
+| Quét biến thể tên miền dnstwist | Liên tục qua danh sách tên miền cần bảo vệ |
 | Tác vụ theo dõi chứng chỉ | Được khởi chạy theo lịch mỗi giờ |
 | Kiểm tra lại nguy cơ chiếm tên miền con | Mỗi 6 giờ |
 | Kiểm tra SSL cho các đối tượng được quản lý | Mỗi 6 giờ |

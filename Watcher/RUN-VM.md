@@ -295,3 +295,34 @@ cơ sở dữ liệu được ưu tiên hơn `.env.vm`; dùng nút đặt lại 
 Cấu hình này chưa được thử tạo nội dung với OpenAI khi chưa có key thật.
 
 Đã kiểm tra: giao diện, static assets, trang admin và API docs trả HTTP 200; đăng nhập/API xác thực thành công; SearxNG JSON trả kết quả; migrations đầy đủ. Dữ liệu ban đầu: 217 nguồn RSS, 104 từ loại trừ và 2 nhóm người dùng.
+
+
+## Tự cập nhật RSS và quét từ khóa (01/12/2026)
+
+Bản máy ảo đã gắn thêm thư mục `threats_watcher` từ mã nguồn vào container.
+RSS được quét sau khi khởi động khoảng 20 giây và mỗi 30 phút tiếp theo.
+Nguồn mới trong bộ nguồn có sẵn chỉ được lưu nếu kiểm tra trả RSS/Atom hợp lệ.
+Mỗi lượt tải song song 4 nguồn; nguồn lỗi không làm dừng nguồn khác.
+
+Vào **Theo dõi an ninh mạng → Từ khóa theo dõi**:
+
+1. Thêm từ khóa; hệ thống tự đưa vào hàng đợi sau khi lưu thành công.
+2. Bấm **Quét ngay** ở một dòng hoặc **Quét tất cả từ khóa** khi muốn chạy lại.
+3. Xem trạng thái, số bài khớp mới; bấm dòng từ khóa để mở danh sách bài.
+
+Trong **Nguồn dữ liệu**, nút **Cập nhật nguồn RSS và quét** bổ sung các nguồn
+còn thiếu rồi quét từ khóa. Không cần OpenAI key cho thu thập/tìm từ khóa RSS.
+
+Xem mục 9.1a trong `HUONG_DAN_SU_DUNG_WATCHER.md` để biết giới hạn,
+phân quyền và cách đọc số liệu. Các nút này không gọi chức năng quét tên miền.
+
+
+## Chế độ thu thập liên tục (02/12/2026)
+
+Cấu hình máy ảo khởi chạy web với `WATCHER_CONTINUOUS=1`. Hai bộ thu thập RSS/phishing và DNS chạy nền, xong lượt là chạy tiếp, thay cho lịch RSS 30 phút và dnstwist 2 giờ. Vẫn giữ các lịch riêng cho CVE, ransomware, báo cáo AI và kiểm tra tên miền con.
+
+Cần chạy `python manage.py migrate` trước khi áp dụng bản này vì có các bảng `CollectorState`, `RSSDiscoverySite`, `PhishingReport` và trường nguồn gốc RSS mới. Với quản trị/test, không đặt `WATCHER_CONTINUOUS=1`; biến chỉ được gắn vào lệnh khởi động web trong `compose.vm.yml`.
+
+Dữ liệu và trạng thái lượt đã hoàn tất lưu MySQL. Khởi động lại tự tiếp tục vòng lặp mới; tiến độ chi tiết tác vụ đang dở vẫn là dữ liệu tạm của tiến trình. Khi lỗi kết nối hệ thống chờ ngắn trước khi thử lại, không quay vòng CPU liên tục.
+
+Mở **Theo dõi tên miền đáng ngờ** để xem báo cáo công khai và thêm báo cáo thủ công. Xem mục 9.1a/9.1b trong hướng dẫn sử dụng để hiểu nguồn gốc, giới hạn và cách đối chiếu kết quả.

@@ -14,6 +14,8 @@ class Source(models.Model):
     Stores Source RSS Feed Url which will be used to find new words tendencies in **threats_watcher/apps.py** Algorithms.
     """
     url = models.URLField(max_length=750, unique=True)
+    discovered_from = models.URLField(max_length=750, blank=True)
+    discovery_query = models.CharField(max_length=200, blank=True)
     confident = models.IntegerField(default=1)
     country = models.CharField(
         max_length=100,
@@ -264,3 +266,20 @@ class WatcherConfiguration(models.Model):
     def get_cooldown(cls):
         obj, _ = cls.objects.get_or_create(pk=1)
         return obj.regenerate_cooldown_minutes
+
+class CollectorState(models.Model):
+    name = models.CharField(max_length=50, unique=True)
+    phase = models.CharField(max_length=100, default='starting')
+    cycles = models.PositiveIntegerField(default=0)
+    heartbeat = models.DateTimeField(default=timezone.now)
+    last_completed = models.DateTimeField(null=True, blank=True)
+    stats = models.JSONField(default=dict)
+    error = models.CharField(max_length=200, blank=True)
+
+
+class RSSDiscoverySite(models.Model):
+    url = models.URLField(max_length=750, unique=True)
+    query = models.CharField(max_length=200, blank=True)
+    checked_at = models.DateTimeField(null=True, blank=True)
+    feeds_found = models.PositiveIntegerField(default=0)
+    last_error = models.CharField(max_length=100, blank=True)

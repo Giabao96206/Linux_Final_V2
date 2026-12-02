@@ -18,6 +18,7 @@ logger = logging.getLogger('watcher.dns_finder')
 _executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix='dns-scan')
 _lock = threading.Lock()
 _jobs = {}
+_finished = {}
 ACTIVE_STATES = {'queued', 'running'}
 MAX_PENDING = 4
 MAX_HISTORY = 256
@@ -51,6 +52,10 @@ def _run_scan(domain_id, scan_id):
         _update(domain_id, scan_id, state='failed', error='scan_failed')
     finally:
         _update(domain_id, scan_id, finished_at=timezone.now().isoformat())
+        with _lock:
+            event = _finished.get(scan_id)
+            if event:
+                event.set()
         connections.close_all()
 
 
@@ -66,6 +71,7 @@ def start_scan(domain):
             if len(_jobs) < MAX_HISTORY:
                 break
             if _jobs[domain_id]['state'] not in ACTIVE_STATES:
+                _finished.pop(_jobs[domain_id]['scan_id'], None)
                 del _jobs[domain_id]
         job = {
             'scan_id': str(uuid.uuid4()),
@@ -80,6 +86,7 @@ def start_scan(domain):
             'error': None,
         }
         _jobs[domain.pk] = job
+        _finished[job['scan_id']] = threading.Event()
         try:
             _executor.submit(_run_scan, domain.pk, job['scan_id'])
         except Exception:
@@ -97,3 +104,11 @@ def get_scans(domain_ids):
     allowed = set(domain_ids)
     with _lock:
         return [dict(job) for domain_id, job in _jobs.items() if domain_id in allowed]
+
+
+def wait_scan(domain_id, scan_id):
+    with _lock:
+        event = _finished.get(scan_id)
+    if event:
+        event.wait()
+    return get_scan(domain_id)

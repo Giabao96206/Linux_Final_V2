@@ -251,3 +251,32 @@ class MISPSerializer(serializers.Serializer):
             'misp_event_uuid': get_misp_uuid(domain_identifier),
             'message': self._message
         }
+
+class PhishingReportSerializer(serializers.ModelSerializer):
+    class Meta:
+        from .models import PhishingReport
+        model = PhishingReport
+        fields = ['id', 'domain_name', 'reported_url', 'source_name', 'source_url',
+                  'status', 'notes', 'first_seen', 'last_seen', 'currently_listed']
+        read_only_fields = ['source_name', 'source_url', 'first_seen', 'last_seen', 'currently_listed']
+
+    def validate_domain_name(self, value):
+        from .phishing_feed import normalize_indicator
+        item = normalize_indicator(value)
+        if not item:
+            raise serializers.ValidationError('Invalid domain name.')
+        if self.instance and item[0] != self.instance.domain_name:
+            raise serializers.ValidationError('Keep the imported domain unchanged; edit its status or notes.')
+        return item[0]
+
+    def validate_reported_url(self, value):
+        if self.instance and value != self.instance.reported_url:
+            raise serializers.ValidationError('Keep the original report evidence unchanged.')
+        return value
+
+    def create(self, validated_data):
+        from .models import PhishingReport
+        domain = validated_data['domain_name']
+        if PhishingReport.objects.filter(source_name='Manual', domain_name=domain).exists():
+            raise serializers.ValidationError({'domain_name': 'This manual report already exists.'})
+        return PhishingReport.objects.create(source_name='Manual', **validated_data)

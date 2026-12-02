@@ -1,4 +1,4 @@
-import { uiText } from '../../i18n';
+import { uiText, formatText } from '../../i18n';
 import React, { Component, Fragment } from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
@@ -17,6 +17,8 @@ import TableManager from '../common/TableManager';
 import DateWithTooltip from '../common/DateWithTooltip';
 import { TimelineModal, LastEventCell, LastEventHeader } from '../Timeline/TimelineModal';
 
+
+import RssScanToolbar, { rssScanActive, rssScanLabel } from './RssScanToolbar';
 
 const LEVEL_VALUES = ['warm', 'hot', 'super_hot'];
 const LEVEL_FLAMES = { warm: '🔥', hot: '🔥🔥', super_hot: '🔥🔥🔥' };
@@ -54,7 +56,9 @@ class MonitoredKeywordsPanel extends Component {
     constructor(props) {
         super(props);
         this.addRef = React.createRef();
+        this.rssRef = React.createRef();
         this.state = {
+            scanJobs: [],
             showAddModal:      false,
             addName:           '',
             addLevel:          'warm',
@@ -186,6 +190,7 @@ class MonitoredKeywordsPanel extends Component {
         const { monitoredKeywords, auth } = this.props;
         const { isAuthenticated, user } = auth;
         const canAdd = isAuthenticated && !!user && (user.is_superuser || user.is_staff || (Array.isArray(user.permissions) && user.permissions.includes('threats_watcher.add_monitoredkeyword')));
+        const canScan = isAuthenticated && !!user && (user.is_superuser || (Array.isArray(user.permissions) && user.permissions.includes('threats_watcher.change_monitoredkeyword')));
         const canManage = isAuthenticated && !!user && (user.is_superuser || user.is_staff || (Array.isArray(user.permissions) && user.permissions.some(p => p === 'threats_watcher.change_monitoredkeyword' || p === 'threats_watcher.delete_monitoredkeyword')));
         const { showHelp, showAddModal, addName, addLevel, showEditModal, editName, editLevel,
                 showDeleteModal, selectedName, showSourcesModal, sourcesKeyword, sourcesPosturls,
@@ -223,6 +228,9 @@ class MonitoredKeywordsPanel extends Component {
                     )}
                 </div>
 
+                <RssScanToolbar ref={this.rssRef} auth={auth} canScan={canScan}
+                    onJobs={scanJobs => this.setState({ scanJobs })}
+                    onCompleted={this.props.getMonitoredKeywords} />
                 <TableManager
                     data={monitoredKeywords}
                     filterConfig={FILTER_CONFIG}
@@ -268,7 +276,14 @@ class MonitoredKeywordsPanel extends Component {
                                         ) : paginatedData.map(mk => (
                                             <tr key={mk.id} style={{ cursor: 'pointer' }} onClick={() => this.openSourcesModal(mk)} title={uiText("Click to see detected sources")}>
                                                 {canManage && <td className="align-middle">{renderSelectRow(mk)}</td>}
-                                                <td className="align-middle fw-semibold">{mk.name}</td>
+                                                <td className="align-middle fw-semibold">{mk.name}
+                                                    {(() => {
+                                                        const job = this.state.scanJobs.find(j => j.keyword_id === mk.id);
+                                                        return job && <div className={`small ${job.state === 'failed' ? 'text-danger' : 'text-muted'}`}>
+                                                            {rssScanLabel(job)}{job.state === 'completed' ? ` · ${formatText('{count} new articles', { count: job.new_articles })}` : ''}
+                                                        </div>;
+                                                    })()}
+                                                </td>
                                                 <td className="text-center align-middle">{this.renderLevelFlames(mk.level)}</td>
                                                 <td className="text-center align-middle"><span className="badge bg-secondary">{mk.occurrences}</span></td>
                                                 <td className="text-center align-middle">
@@ -279,6 +294,9 @@ class MonitoredKeywordsPanel extends Component {
                                                 <LastEventCell event={mk.last_event} />
                                                 {canManage && (
                                                     <td className="text-end align-middle" style={{ whiteSpace: 'nowrap' }} onClick={e => e.stopPropagation()}>
+                                                        {canScan && <button className="btn btn-primary btn-sm me-2"
+                                                            disabled={rssScanActive(this.state.scanJobs.find(j => j.keyword_id === mk.id))}
+                                                            onClick={() => this.rssRef.current?.scan(mk.id)}>{uiText('Scan now')}</button>}
                                                         <button className="btn btn-outline-warning btn-sm me-2" title={uiText("Edit")} onClick={() => this.openEditModal(mk)}>
                                                             <i className="material-icons" style={{fontSize: 17, lineHeight: 1.8, margin: -2.5}}>edit</i>
                                                         </button>

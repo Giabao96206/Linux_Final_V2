@@ -39,6 +39,30 @@ class SourceViewSet(viewsets.ModelViewSet):
             queryset = queryset.filter(country_code__iexact=country_code)
         return queryset
 
+    @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated], url_path='continuous-status')
+    def continuous_status(self, request):
+        from .models import CollectorState, RSSDiscoverySite
+        from .continuous import enabled
+        import threading
+        return Response({
+            'enabled': enabled(),
+            'workers': [t.name for t in threading.enumerate() if t.name in ('rss-continuous', 'dns-continuous') and t.is_alive()],
+            'collectors': list(CollectorState.objects.values('name', 'phase', 'cycles', 'heartbeat', 'last_completed', 'stats', 'error')),
+            'rss_sources': Source.objects.count(),
+            'discovered_sources': Source.objects.exclude(discovered_from='').count(),
+            'discovery_sites': RSSDiscoverySite.objects.count(),
+        })
+
+    @action(detail=False, methods=['post'], permission_classes=[permissions.IsAuthenticated], url_path='refresh-rss')
+    def refresh_rss(self, request):
+        if not request.user.has_perm('threats_watcher.add_source'):
+            return Response({'detail': 'Permission denied.'}, status=403)
+        from .rss_scan import start_scan, QueueFull
+        try:
+            return Response(start_scan(), status=202)
+        except QueueFull:
+            return Response({'detail': 'RSS scan queue is full. Try again later.'}, status=429)
+
     @action(detail=False, methods=['get'], permission_classes=[permissions.AllowAny], url_path='statistics')
     def get_statistics(self, request):
         """Return source and trendy-word statistics for Threats Watcher."""
@@ -122,6 +146,33 @@ class MonitoredKeywordViewSet(BulkCreateMixin, BulkActionMixin, viewsets.ModelVi
 
     def get_queryset(self):
         return MonitoredKeyword.objects.all().prefetch_related(_timeline_prefetch())
+
+    @action(detail=True, methods=['post'], permission_classes=[permissions.IsAuthenticated], url_path='scan-now')
+    def scan_now(self, request, pk=None):
+        keyword = self.get_object()
+        if not request.user.has_perm('threats_watcher.change_monitoredkeyword'):
+            return Response({'detail': 'Permission denied.'}, status=403)
+        from .rss_scan import start_scan, QueueFull
+        try:
+            return Response(start_scan(keyword.pk), status=202)
+        except QueueFull:
+            return Response({'detail': 'RSS scan queue is full. Try again later.'}, status=429)
+
+    @action(detail=False, methods=['post'], permission_classes=[permissions.IsAuthenticated], url_path='scan-all')
+    def scan_all(self, request):
+        if not request.user.has_perm('threats_watcher.change_monitoredkeyword'):
+            return Response({'detail': 'Permission denied.'}, status=403)
+        from .rss_scan import start_scan, QueueFull
+        try:
+            return Response(start_scan(), status=202)
+        except QueueFull:
+            return Response({'detail': 'RSS scan queue is full. Try again later.'}, status=429)
+
+    @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated], url_path='scan-status')
+    def scan_status(self, request):
+        from .rss_scan import get_scans
+        return Response(get_scans())
+
 
 
 class SummaryViewSet(viewsets.ModelViewSet):

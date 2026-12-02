@@ -186,3 +186,32 @@ class ThreatsMonitoredView(APIView):
         paginator = StandardResultsSetPagination()
         page = paginator.paginate_queryset(items, request, view=self)
         return paginator.get_paginated_response(page)
+
+
+class PhishingReportViewSet(viewsets.ModelViewSet):
+    from .serializers import PhishingReportSerializer
+    serializer_class = PhishingReportSerializer
+    permission_classes = [permissions.DjangoModelPermissions]
+    pagination_class = StandardResultsSetPagination
+    http_method_names = ['get', 'post', 'patch', 'head', 'options']
+
+    def get_queryset(self):
+        from .models import PhishingReport
+        queryset = PhishingReport.objects.all()
+        params = self.request.query_params
+        if params.get('search'):
+            queryset = queryset.filter(domain_name__icontains=params['search'][:253])
+        if params.get('source'):
+            queryset = queryset.filter(source_name=params['source'])
+        if params.get('status'):
+            queryset = queryset.filter(status=params['status'])
+        if params.get('listed') in ('true', 'false'):
+            queryset = queryset.filter(currently_listed=params['listed'] == 'true')
+        return queryset
+
+    @action(detail=False, methods=['get'])
+    def statistics(self, request):
+        from .models import PhishingReport
+        from django.db.models import Count
+        return Response({'total': PhishingReport.objects.count(),
+                         'sources': list(PhishingReport.objects.values('source_name').annotate(total=Count('id')))})

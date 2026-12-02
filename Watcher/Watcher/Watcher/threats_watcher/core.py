@@ -125,7 +125,7 @@ def start_scheduler():
     scheduler = BackgroundScheduler(timezone=str(tzlocal.get_localzone()))
 
     scheduler.add_job(main_watch, 'cron', day_of_week='mon-sun', minute='*/30', id='main_watch_job',
-                      max_instances=10, replace_existing=True)
+                      max_instances=1, replace_existing=True)
 
     scheduler.add_job(cleanup, 'cron', day_of_week='mon-sun', hour=8, minute=0, id='day_clean', replace_existing=True)
 
@@ -145,6 +145,13 @@ def start_scheduler():
                       max_instances=1, replace_existing=True
     )
     
+    from .continuous import enabled, start
+    if not enabled():
+        from .rss_scan import scheduled_scan
+        scheduler.add_job(scheduled_scan, 'interval', minutes=30,
+                          next_run_time=timezone.now() + timedelta(seconds=20),
+                          id='rss_keyword_scan', max_instances=1, coalesce=True)
+    start()
     scheduler.start()
 
 
@@ -269,14 +276,6 @@ def fetch_last_posts(nb_max_post):
             logger.error("Error fetching %s: %s", url, type(e).__name__)
             _update_source_status(url, 0)
 
-    # Fetch monitored keywords once for efficiency
-    monitored_keywords = list(MonitoredKeyword.objects.all())
-
-    # Pre-fetch seen posturl URLs per monitored keyword to avoid double-counting
-    mk_seen_urls: dict[int, set] = {}
-    for mk in monitored_keywords:
-        mk_seen_urls[mk.id] = set(mk.posturls.values_list('url', flat=True))
-
     for feed in feeds:
         count = 1
         for entry in feed.entries:
@@ -292,28 +291,6 @@ def fetch_last_posts(nb_max_post):
                 link = entry.get('link') or entry.get('guid') or entry.get('id') or None
                 title_raw = entry.get('title') or entry.get('summary') or entry.get('description') or (entry.get('guid') if isinstance(entry.get('guid'), str) else None) or link or ""
                 title_clean = re.sub(r'<[^>]+>', '', title_raw).replace(u'\xa0', u' ').strip()
-
-                # Check if any MonitoredKeyword appears in the post title/content (case-insensitive)
-                if monitored_keywords and title_clean:
-                    content_raw = entry.get('content', [{}])[0].get('value', '') if entry.get('content') else (entry.get('summary', '') or entry.get('description', '') or '')
-                    content_clean = re.sub(r'<[^>]+>', '', content_raw).strip()
-                    post_text = (title_clean + " " + content_clean).lower()
-                    for mk in monitored_keywords:
-                        if mk.name.lower() in post_text:
-                            # Only count a new occurrence if this article URL hasn't been
-                            # linked before (prevents inflated counts from repeated CRON runs).
-                            if link and link in mk_seen_urls.get(mk.id, set()):
-                                continue  # already counted for this article
-                            mk.occurrences += 1
-                            mk.last_seen = timezone.now()
-                            mk.update_level()
-                            mk.save()
-                            # Link the article PostUrl to this keyword for source tracking
-                            if link:
-                                post_obj, _ = PostUrl.objects.get_or_create(url=link, defaults={'created_at': dt if dt != "no-date" else timezone.now()})
-                                mk.posturls.add(post_obj)
-                                mk_seen_urls[mk.id].add(link)  # update local cache
-                            logger.info(f"MonitoredKeyword '{mk.name}' detected - occurrences: {mk.occurrences}, level: {mk.level}")
 
                 if link and title_clean:
                     tmp_posts[title_clean] = link

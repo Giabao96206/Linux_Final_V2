@@ -8,6 +8,8 @@ import TableManager from '../common/TableManager';
 import DateWithTooltip from '../common/DateWithTooltip';
 import { TimelineModal, LastEventCell, LastEventHeader } from '../Timeline/TimelineModal';
 
+import RssScanToolbar from './RssScanToolbar';
+
 const FILTER_CONFIG = [
     { key: 'search',  type: 'search', label: uiText("Search"),  placeholder: 'Search by URL or country...', width: 4 },
     { key: 'country', type: 'search', label: uiText("Country"), placeholder: 'Filter by country code...', width: 2 },
@@ -227,6 +229,10 @@ class SourcesPanel extends Component {
                     )}
                 </div>
 
+                <RssScanToolbar auth={auth}
+                    canScan={isAuthenticated && !!user && (user.is_superuser || user.permissions?.includes('threats_watcher.add_source'))}
+                    endpoint="/api/threats_watcher/source/refresh-rss/" label="Update RSS sources and scan"
+                    onCompleted={this.props.getSources} />
                 <div className="mb-3">
                     <div
                         className="d-flex align-items-center"
@@ -286,6 +292,10 @@ class SourcesPanel extends Component {
                                                     <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-decoration-none small">
                                                         {source.url}
                                                     </a>
+                                                    {source.discovered_from && <div className="small text-muted mt-1">
+                                                        {uiText('Discovered from')}: <a href={source.discovered_from} target="_blank" rel="noopener noreferrer">{source.discovered_from}</a>
+                                                        {source.discovery_query && <div>{source.discovery_query}</div>}
+                                                    </div>}
                                                 </td>
                                                 <td className="text-center align-middle">
                                                     {source.country_code

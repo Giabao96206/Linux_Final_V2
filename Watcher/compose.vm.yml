@@ -56,13 +56,14 @@ services:
     environment:
       NO_PROXY: localhost,127.0.0.1,db_watcher,searxng,certstream
       no_proxy: localhost,127.0.0.1,db_watcher,searxng,certstream
-    command: [python, manage.py, runserver, '0.0.0.0:9002', --noreload]
+    command: [sh, -c, 'WATCHER_CONTINUOUS=1 exec python manage.py runserver 0.0.0.0:9002 --noreload']
     ports:
       - "9002:9002"
     volumes:
       - model_cache:/root/.cache/huggingface
       - ./Watcher/Watcher/frontend/static/frontend:/app/Watcher/frontend/static/frontend:ro
       - ./Watcher/Watcher/frontend/static/frontend:/app/Watcher/static/frontend:ro
+      - ./Watcher/Watcher/threats_watcher:/app/Watcher/threats_watcher:ro
       - ./Watcher/Watcher/dns_finder:/app/Watcher/dns_finder:ro
     depends_on:
       db_watcher:

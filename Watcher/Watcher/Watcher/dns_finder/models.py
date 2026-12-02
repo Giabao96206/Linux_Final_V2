@@ -151,3 +151,20 @@ def handle_dns_twisted_deletion(sender, instance, **kwargs):
 def invalidate_monitored_cache_on_change(sender, **kwargs):
     from .core import invalidate_monitored_cache
     invalidate_monitored_cache()
+
+
+class PhishingReport(models.Model):
+    domain_name = models.CharField(max_length=253, db_index=True)
+    reported_url = models.URLField(max_length=1000, blank=True)
+    source_name = models.CharField(max_length=80)
+    source_url = models.URLField(max_length=750, blank=True)
+    status = models.CharField(max_length=20, choices=Alert.STATUS_CHOICES, default=Alert.STATUS_SUSPECTED)
+    notes = models.CharField(max_length=300, blank=True)
+    first_seen = models.DateTimeField(default=timezone.now)
+    last_seen = models.DateTimeField(default=timezone.now, db_index=True)
+    snapshot = models.CharField(max_length=36, blank=True)
+    currently_listed = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['-last_seen', '-id']
+        constraints = [models.UniqueConstraint(fields=['source_name', 'domain_name'], name='unique_phishing_source_domain')]

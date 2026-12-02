@@ -60,13 +60,17 @@ def start_scheduler():
         - Fire recheck_dangling_subdomains from Monday to Sunday: every 6 hours.
     """
     scheduler = BackgroundScheduler(timezone=str(tzlocal.get_localzone()))
-    scheduler.add_job(main_dns_twist, 'cron', day_of_week='mon-sun', hour='*/2', id='main_dns_twist',
-                      max_instances=10,
-                      replace_existing=True)
-    scheduler.add_job(main_certificate_transparency, 'cron', day_of_week='mon-sun', hour='*/1',
-                      id='main_certificate_transparency',
-                      max_instances=1,
-                      replace_existing=True)
+    from threats_watcher.continuous import enabled
+    if not enabled():
+        scheduler.add_job(main_dns_twist, 'cron', day_of_week='mon-sun', hour='*/2', id='main_dns_twist',
+                          max_instances=1, replace_existing=True)
+    if enabled():
+        # The client keeps its WebSocket connected and reconnects on errors itself.
+        scheduler.add_job(main_certificate_transparency, 'date', run_date=timezone.now(),
+                          id='main_certificate_transparency', max_instances=1, replace_existing=True)
+    else:
+        scheduler.add_job(main_certificate_transparency, 'cron', day_of_week='mon-sun', hour='*/1',
+                          id='main_certificate_transparency', max_instances=1, replace_existing=True)
     scheduler.add_job(recheck_dangling_subdomains, 'cron', day_of_week='mon-sun', hour='*/6',
                       id='recheck_dangling_subdomains',
                       max_instances=1,

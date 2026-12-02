@@ -13,6 +13,10 @@ Bản triển khai Watcher trên máy ảo Ubuntu, bổ sung giao diện Việt�
 
 - Lựa chọn Tiếng Việt, English và Việt–Anh cho giao diện chính.
 - Nút **Quét ngay** cho từng tên miền, trạng thái chạy nền và nút xem kết quả.
+- Liên tục tìm nguồn RSS mới qua tìm kiếm/liên kết RSS, lưu nguồn gốc và thu thập bài; xong lượt là chạy tiếp.
+- Liên tục nhập báo cáo phishing công khai, lưu MySQL, phân trang/lọc trên web và thêm tên miền nghi giả mạo thủ công.
+- Quét dnstwist nối tiếp liên tục cho các tên miền cần bảo vệ và vẫn hỗ trợ Quét ngay.
+- Nút **Quét ngay** theo từ khóa, quét tất cả và cập nhật RSS; tải song song 4 nguồn, tránh đếm lại bài đã lưu.
 - API hàng đợi quét có phân quyền, giới hạn lượt chờ và chống yêu cầu trùng.
 - Cấu hình Docker Compose riêng cho máy ảo và lưu dữ liệu MySQL trong volume.
 - Ví dụ RSS, CVE, ransomware, tìm kiếm công khai và giám sát website.

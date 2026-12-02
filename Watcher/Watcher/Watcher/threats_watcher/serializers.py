@@ -45,7 +45,8 @@ class SourceSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Source
-        fields = ['id', 'url', 'confident', 'country', 'country_code', 'last_status_code', 'last_checked', 'created_at', 'last_event']
+        fields = ['id', 'url', 'confident', 'country', 'country_code', 'last_status_code', 'last_checked', 'created_at', 'last_event', 'discovered_from', 'discovery_query']
+        read_only_fields = ['discovered_from', 'discovery_query']
 
 
 class TrendyWordSerializer(serializers.ModelSerializer):
