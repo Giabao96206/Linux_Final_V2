@@ -427,6 +427,21 @@ def scan_certificate_domain(message, domain, keywords):
     except Exception as e:
         logger.error(f"Dangling DNS tracking failed for {domain}: {str(e)}")
 
+    # Independent certificate observations belong to the suspected-domain view,
+    # never to a provider-confirmed phishing category.
+    try:
+        from .hunting import assess, save_candidates, hostname, brand
+        observed = hostname(domain) or ''
+        for _, protected in get_monitored()[0]:
+            if brand(protected).replace('-', '') not in observed.replace('-', ''):
+                continue
+            if assess(observed, protected, method='certificate'):
+                save_candidates(protected, [{'domain': observed}], method='certificate')
+    except (OperationalError, InterfaceError):
+        raise
+    except Exception:
+        logger.exception('Unable to store certificate discovery evidence')
+
     for keyword_id, keyword_name in keywords:
         if keyword_name.lower() in domain and not DnsTwisted.objects.filter(domain_name=domain) and \
                 not in_dns_monitored(domain):
@@ -488,9 +503,11 @@ def check_dnstwist(dns_monitored):
 
 def save_dnstwist_results(dns_monitored, domains):
     from django.db import transaction
+    from .hunting import legitimate
     if not isinstance(domains, list) or len(domains) > 20000:
         raise ValueError('invalid_domain_result')
     alerts_list = []
+    allowed = list(LegitimateDomain.objects.values_list('domain_name', flat=True)) + list(DnsMonitored.objects.values_list('domain_name', flat=True))
     for entry in domains:
         if not isinstance(entry, dict) or not isinstance(entry.get('domain'), str):
             continue
@@ -501,7 +518,7 @@ def save_dnstwist_results(dns_monitored, domains):
             entry.get(key) and entry[key] != ['!ServFail']
             for key in ('dns_a', 'dns_aaaa', 'dns_mx', 'dns_ns')
         )
-        if not has_dns or domain_name == dns_monitored.domain_name or is_legitimate_domain(domain_name):
+        if not has_dns or legitimate(domain_name, allowed):
             continue
         with transaction.atomic():
             detected, created = DnsTwisted.objects.get_or_create(
@@ -510,6 +527,13 @@ def save_dnstwist_results(dns_monitored, domains):
             )
             if created:
                 alerts_list.append(Alert.objects.create(dns_twisted=detected, source=Alert.SOURCE_DNSTWIST))
+            from .models import PhishingReport
+            report, report_created = PhishingReport.objects.get_or_create(
+                source_name='Watcher dnstwist', domain_name=domain_name,
+                defaults={'discovery_method':'dns','matched_domain':dns_monitored.domain_name,
+                          'confidence':60,'evidence':{'reasons':['registered_dnstwist_variant'],'fuzzer':str(entry.get('fuzzer',''))[:100]}})
+            if not report_created:
+                PhishingReport.objects.filter(pk=report.pk).update(last_seen=timezone.now())
 
     # Findings are saved even if an optional notification integration fails.
     try:

@@ -16,7 +16,7 @@ from urllib.parse import urljoin, urlsplit
 import feedparser
 import requests
 
-KINDS = ('rss_search', 'rss_discover', 'rss_fetch', 'dns_twist', 'phishing_feed', 'cve_fetch', 'ransomware_live', 'ransomlook')
+KINDS = ('rss_search', 'rss_discover', 'rss_fetch', 'dns_twist', 'phishing_feed', 'phishing_hunt', 'cve_fetch', 'ransomware_live', 'ransomlook')
 log = logging.getLogger('watcher.worker')
 STOP = threading.Event()
 
@@ -39,12 +39,12 @@ def public_get(url, headers=None):
     raise ValueError('too_many_redirects')
 
 
-def read_bytes(response, limit):
+def read_bytes(response, limit, total_seconds=45):
     started = time.monotonic()
     data = bytearray()
     for chunk in response.iter_content(16384):
         data.extend(chunk)
-        if len(data) > limit or time.monotonic() - started > 45:
+        if len(data) > limit or time.monotonic() - started > total_seconds:
             raise ValueError('response_limit')
     return bytes(data)
 
@@ -99,13 +99,39 @@ def execute(job):
         output = subprocess.check_output(['dnstwist', '--registered', '--format=json',
             '--tld=/app/Watcher/dns_finder/data/abused_tlds.dict', '--', p['domain_name']], timeout=900)
         return {'domains': json.loads(output)}
+    if kind == 'phishing_hunt':
+        from dns_finder.hunting import assess, queries, dns_candidates
+        import dns.resolver
+        protected=p['domain_name']; allow=p.get('known_legitimate',[])
+        query=queries(protected,p.get('slot',0)); urls=[]; search_error=''
+        try:
+            r=requests.get(os.environ.get('WATCHER_SEARX_URL','http://searxng:8080/search'),params={'q':query,'format':'json'},timeout=(5,25))
+            r.raise_for_status(); rows=r.json().get('results',[])
+            for row in rows[:20]:
+                if isinstance(row,dict) and isinstance(row.get('url'),str):
+                    urls.append({'url':row['url'][:1000],'title':str(row.get('title',''))[:500],'method':'search','query':query})
+        except (requests.RequestException,ValueError,AttributeError):search_error='search_unavailable'
+        urls += [{'url':'https://'+host,'method':'dns'} for host in dns_candidates(protected,p.get('slot',0))]
+        found=[];seen=set();checked=0
+        resolver=dns.resolver.Resolver();resolver.lifetime=2;resolver.timeout=1
+        for item in urls:
+            candidate=assess(item['url'],protected,allow,item['method'],item.get('title',''),item['url'])
+            if not candidate or candidate['domain'] in seen:continue
+            seen.add(candidate['domain']);checked+=1;addresses=[]
+            for record_type in ('A','AAAA'):
+                try:addresses += [str(answer) for answer in resolver.resolve(candidate['domain'],record_type,lifetime=2)]
+                except (dns.exception.DNSException,OSError):pass
+            if addresses and all(ipaddress.ip_address(ip).is_global for ip in addresses):
+                found.append(dict(item,domain=candidate['domain'],addresses=addresses[:10]))
+        return {'candidates':found,'checked_dns':checked,'search_error':search_error}
     if kind == 'phishing_feed':
         c = p.get('conditional', {}); headers = {}
         if c.get('etag'): headers['If-None-Match'] = c['etag']
         if c.get('last_modified'): headers['If-Modified-Since'] = c['last_modified']
+        headers['User-Agent']='Watcher-Threat-Monitor/2.0'
         with public_get(p['url'], headers=headers) as r:
             if r.status_code == 304: return {'not_modified': True}
-            r.raise_for_status(); body = read_bytes(r, 32 * 1024 * 1024)
+            r.raise_for_status(); body = read_bytes(r, 32 * 1024 * 1024, total_seconds=600 if p['name']=='Phishing.Database' else 180)
             text = body.decode('utf-8-sig', errors='replace')
             if hashlib.sha256(text.encode()).hexdigest() == c.get('digest'): return {'not_modified': True}
             return {'text': text, 'etag': r.headers.get('ETag', ''), 'last_modified': r.headers.get('Last-Modified', '')}
@@ -134,7 +160,7 @@ class Worker:
         self.secret = os.environ['WATCHER_WORKER_SECRET']
         self.session = requests.Session()
         self.session.headers.update({'Authorization': 'Worker ' + self.secret})
-        self.info = {'hostname': socket.gethostname(), 'platform': platform.system(), 'capabilities': list(KINDS)}
+        self.info = {'hostname': socket.gethostname(), 'platform': platform.system(), 'capabilities': list(KINDS), 'protocol': 2}
 
     def post(self, path, payload, timeout=90):
         r = self.session.post(self.base + '/api/cluster/' + path + '/', json=payload, timeout=(10, timeout))
@@ -178,16 +204,21 @@ class Worker:
             thread = threading.Thread(target=heartbeat, daemon=True) if leased else None
             if thread: thread.start()
             log.info('Running %s task %s (%s)', job['kind'], key[:10], 'central' if leased else 'offline cache')
-            result = None; error = ''
+            result = None; error = ''; retry_after = 0
             try:
                 try: result = execute(job)
-                except Exception as exc: error = type(exc).__name__
+                except Exception as exc:
+                    error = type(exc).__name__
+                    response=getattr(exc,'response',None)
+                    if response is not None and response.status_code in (429,503):
+                        from dns_finder.feed_catalog import retry_delay
+                        retry_after=retry_delay(response.headers.get('Retry-After'))
                 # The transaction commits to disk before any result is sent.
-                event = store.finish(key, job, result=result, error=error, collected_at=time.time())
+                event = store.finish(key, job, result=result, error=error, collected_at=time.time(), retry_after=retry_after)
                 if error:
                     log.warning('Failed %s (%s)', job['kind'], error)
                     if leased:
-                        try: self.post('complete', {'id':job['id'],'lease_token':job['lease_token'],'error':error})
+                        try: self.post('complete', {'id':job['id'],'lease_token':job['lease_token'],'error':error,'retry_after':retry_after})
                         except requests.RequestException: pass
                 elif event: log.info('Queued locally %s observation %s', job['kind'], event)
                 else:

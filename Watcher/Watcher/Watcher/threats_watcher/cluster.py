@@ -14,11 +14,23 @@ from django.db.models import Q, F
 from django.utils import timezone
 from .models import ClusterTask, ClusterWorker, Source, RSSDiscoverySite, MonitoredKeyword
 
-KINDS = ('rss_search', 'rss_discover', 'rss_fetch', 'dns_twist', 'phishing_feed', 'cve_fetch', 'ransomware_live', 'ransomlook')
+KINDS = ('rss_search', 'rss_discover', 'rss_fetch', 'dns_twist', 'phishing_feed', 'phishing_hunt', 'cve_fetch', 'ransomware_live', 'ransomlook')
 LEASE_SECONDS = 180
 EXCLUDED_OWNERS = {'hn090520112'}
 _lock = threading.Lock()
 _last_seed = 0.0
+
+
+def supported_kinds(worker):
+    legacy = [kind for kind in KINDS if kind != 'phishing_hunt']
+    return [kind for kind in worker.info.get('capabilities', legacy) if kind in KINDS]
+
+
+def collection_interval(task):
+    if task.kind == 'phishing_feed':
+        from dns_finder.feed_catalog import feed_interval
+        return feed_interval(task.payload['name'])
+    return 1800 if task.kind in KINDS[-3:] else 0
 
 
 def enabled():
@@ -61,12 +73,18 @@ def seed_tasks(force=False):
         domains = list(DnsMonitored.objects.only('pk', 'domain_name'))
         for domain in domains:
             enqueue('dns_twist', domain.pk, {'domain_id': domain.pk, 'domain_name': domain.domain_name})
+            for slot in range(4):
+                enqueue('phishing_hunt', f'{domain.pk}:{slot}', {'domain_id': domain.pk, 'domain_name': domain.domain_name, 'slot': slot, 'min_worker_protocol': 2})
         # Connected workers must stop using targets removed by the operator.
         ClusterTask.objects.filter(kind='rss_fetch').exclude(payload__source_id__in=[s.pk for s in sources]).delete()
         ClusterTask.objects.filter(kind='dns_twist').exclude(payload__domain_id__in=[d.pk for d in domains]).delete()
+        ClusterTask.objects.filter(kind='phishing_hunt').exclude(payload__domain_id__in=[d.pk for d in domains]).delete()
         ClusterTask.objects.filter(kind='rss_search').exclude(payload__query__in=terms).delete()
         for name, url in FEEDS:
-            enqueue('phishing_feed', name, {'name': name, 'url': url})
+            payload = {'name': name, 'url': url}
+            if name not in ('OpenPhish', 'Phishing Army'):
+                payload['min_worker_protocol'] = 2
+            enqueue('phishing_feed', name, payload)
         from connectors.core import get_cyberwatch_cve_config, get_ransomware_live_config, get_ransomlook_config
         enqueue('cve_fetch', 'public', {'urls': {'cves': get_cyberwatch_cve_config()['cve_api_url']}})
         enqueue('ransomware_live', 'public', {'urls': {k: v for k, v in ((key.replace('_url', ''), value) for key, value in get_ransomware_live_config().items()) if k in ('groups', 'victims')}})
@@ -86,8 +104,12 @@ def claim(worker):
             return None
         start = (KINDS.index(worker.last_kind) + 1) % len(KINDS) if worker.last_kind in KINDS else 0
         for kind in KINDS[start:] + KINDS[:start]:
+            if kind not in supported_kinds(worker):
+                continue
             ready = ClusterTask.objects.filter(kind=kind, available_at__lte=now).filter(
                 Q(state='queued') | Q(state='running', lease_until__lte=now))
+            if worker.info.get('protocol', 1) < 2:
+                ready = ready.filter(Q(payload__min_worker_protocol__isnull=True) | Q(payload__min_worker_protocol__lte=1))
             ready = ready.order_by(F('last_claimed').asc(nulls_first=True), 'id')
             kwargs = {'skip_locked': True} if connection.features.has_select_for_update_skip_locked else {}
             task = ready.select_for_update(**kwargs).first()
@@ -120,6 +142,10 @@ def job_payload(task):
         state = CollectorState.objects.filter(name='phishing:' + payload['name']).first()
         previous = (state.stats if state else {}) or {}
         payload['conditional'] = {k: previous.get(k, '') for k in ('etag', 'last_modified', 'digest')}
+    if task.kind == 'phishing_hunt':
+        from common.models import LegitimateDomain
+        from dns_finder.models import DnsMonitored
+        payload['known_legitimate'] = list(LegitimateDomain.objects.values_list('domain_name', flat=True)) + list(DnsMonitored.objects.values_list('domain_name', flat=True))
     return {'id': task.pk, 'kind': task.kind, 'lease_token': task.lease_token,
             'lease_seconds': LEASE_SECONDS, 'payload': payload}
 
@@ -133,7 +159,7 @@ def heartbeat(worker, task_id=None, token=None, info=None):
                                           lease_until__gt=now).update(lease_until=now + timedelta(seconds=LEASE_SECONDS)))
 
 
-def complete(worker, task_id, token, result=None, error=''):
+def complete(worker, task_id, token, result=None, error='', retry_after=0):
     with transaction.atomic():
         # Match claim/sync lock order while old and new worker versions coexist.
         worker = ClusterWorker.objects.select_for_update().get(pk=worker.pk)
@@ -144,13 +170,13 @@ def complete(worker, task_id, token, result=None, error=''):
         if error:
             summary = {'error': str(error)[:160]}
             task.failures += 1
-            task.available_at = timezone.now() + timedelta(seconds=min(60, 2 ** min(task.failures, 6)))
+            task.available_at = timezone.now() + timedelta(seconds=max(collection_interval(task), min(60, 2 ** min(task.failures, 6)), min(86400, max(0, int(retry_after)))))
             ClusterWorker.objects.filter(pk=worker.pk).update(failures=F('failures') + 1)
         else:
             summary = save_result(task, {} if result is None else result)
             task.completed += 1
             task.last_completed = timezone.now()
-            interval = 1800 if task.kind in ('cve_fetch', 'ransomware_live', 'ransomlook') else 0
+            interval = collection_interval(task)
             task.available_at = timezone.now() + timedelta(seconds=interval)
             task.failures = 0
             ClusterWorker.objects.filter(pk=worker.pk).update(completed=F('completed') + 1)
@@ -212,6 +238,15 @@ def save_result(task, result, insert_only=False):
         target = DnsMonitored.objects.filter(pk=payload['domain_id']).first()
         if not target: return {'skipped': 'domain_deleted'}
         return save_dnstwist_results(target, result.get('domains', []))
+    if task.kind == 'phishing_hunt':
+        from dns_finder.models import DnsMonitored
+        from dns_finder.hunting import save_candidates
+        target = DnsMonitored.objects.filter(pk=payload['domain_id'], domain_name=payload['domain_name']).first()
+        if not target: return {'skipped': 'domain_deleted'}
+        summary = save_candidates(target.domain_name, result.get('candidates', []))
+        summary['search_error'] = str(result.get('search_error', ''))[:100]
+        summary['checked_dns'] = max(0, min(1000, int(result.get('checked_dns', 0))))
+        return summary
     if task.kind == 'phishing_feed':
         from dns_finder.phishing_feed import save_reports
         prior = CollectorState.objects.filter(name='phishing:' + payload['name']).first()

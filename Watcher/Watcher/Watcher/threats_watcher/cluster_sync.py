@@ -13,7 +13,15 @@ from .models import ClusterObservation, ClusterTask, ClusterWorker, Source, RSSD
 def catalog(worker):
     cluster.seed_tasks()
     ClusterWorker.objects.filter(pk=worker.pk).update(last_seen=timezone.now())
-    return {'worker_id': worker.pk, 'jobs': list(ClusterTask.objects.values('id','kind','payload'))}
+    jobs=[]
+    from common.models import LegitimateDomain
+    from dns_finder.models import DnsMonitored
+    allow=list(LegitimateDomain.objects.values_list('domain_name',flat=True))+list(DnsMonitored.objects.values_list('domain_name',flat=True))
+    for task in ClusterTask.objects.filter(kind__in=cluster.supported_kinds(worker)).values('id','kind','payload'):
+        if task['payload'].get('min_worker_protocol',1)>worker.info.get('protocol',1):continue
+        if task['kind']=='phishing_hunt':task['payload']=dict(task['payload'],known_legitimate=allow)
+        jobs.append(task)
+    return {'worker_id': worker.pk, 'jobs': jobs}
 
 
 def resolve_job(job):
@@ -26,7 +34,7 @@ def resolve_job(job):
         if task.kind!=kind or any(p.get(k)!=v for k,v in task.payload.items()):
             raise ValueError('task_definition_changed')
         if kind=='rss_fetch' and not Source.objects.filter(pk=p['source_id'],url=p['url']).exists():return None
-        if kind=='dns_twist':
+        if kind in ('dns_twist','phishing_hunt'):
             from dns_finder.models import DnsMonitored
             if not DnsMonitored.objects.filter(pk=p['domain_id'],domain_name=p['domain_name']).exists():return None
         return task
@@ -50,8 +58,10 @@ def resolve_job(job):
 def historical_phishing(payload,result,collected):
     from dns_finder.models import PhishingReport
     from dns_finder.phishing_feed import normalize_indicator
+    from dns_finder.feed_catalog import decode_feed
     text=result.get('text','')
     if not isinstance(text,str) or len(text.encode())>32*1024*1024:raise ValueError('invalid_phishing_feed')
+    text=decode_feed(payload['name'],text)
     rows={}
     for line in text.splitlines():
         item=normalize_indicator(line)
@@ -97,7 +107,7 @@ def ingest(worker,data):
             # Only release this worker's matching lease, never another worker's.
             if task.worker_id==worker.pk and task.lease_token==data['job'].get('lease_token') and task.state=='running':
                 task.state='queued';task.lease_token='';task.lease_until=None
-                task.available_at=timezone.now()+timedelta(seconds=1800 if task.kind in cluster.KINDS[-3:] else 0)
+                task.available_at=timezone.now()+timedelta(seconds=cluster.collection_interval(task))
             task.completed+=1
             task.failures=0
             task.summary=summary

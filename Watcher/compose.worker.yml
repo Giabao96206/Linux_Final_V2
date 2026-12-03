@@ -7,10 +7,13 @@ services:
     environment:
       WATCHER_SEARX_URL: http://searxng:8080/search
       PYTHONUNBUFFERED: '1'
+      PYTHONPATH: /app/Watcher
     command: [python, /app/cluster_worker.py]
     volumes:
       - ./cluster_worker.py:/app/cluster_worker.py:ro
       - ./worker_store.py:/app/worker_store.py:ro
+      - ./Watcher/Watcher/dns_finder/feed_catalog.py:/app/Watcher/dns_finder/feed_catalog.py:ro
+      - ./Watcher/Watcher/dns_finder/hunting.py:/app/Watcher/dns_finder/hunting.py:ro
       - worker_state:/var/lib/watcher-worker
     depends_on:
       - searxng

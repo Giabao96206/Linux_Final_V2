@@ -28,9 +28,9 @@ function ClusterWorkers({ auth }) {
         <div className="table-responsive"><table className="table table-sm mb-0"><thead><tr>
             <th>{uiText('Machine')}</th><th>Tailscale IP</th><th>{uiText('Status')}</th><th>{uiText('Task')}</th><th>{uiText('Completed')}</th><th>{uiText('Local queue (last reported)')}</th>
         </tr></thead><tbody>{data.workers.map(w => <tr key={w.name}>
-            <td>{w.name} {w.is_local && <span className="badge bg-primary">{uiText('Central + worker')}</span>}<div className="small text-muted">{w.owner}</div></td>
+            <td>{w.name} {w.is_local && <span className="badge bg-primary">{uiText('Central + worker')}</span>}<div className="small text-muted">{w.owner}</div>{w.online && w.protocol<2 && <div className="small text-warning">{uiText('Update worker to enable independent hunting')}</div>}</td>
             <td>{w.tailscale_ip}</td><td><span className={`badge ${!w.enabled ? 'bg-secondary' : w.online ? 'bg-success' : 'bg-warning text-dark'}`}>{uiText(!w.enabled ? 'Disabled' : w.online ? 'Online' : 'Not connected')}</span></td>
-            <td>{w.online ? w.kind || uiText('Waiting for a task') : '—'}</td><td>{w.completed.toLocaleString()}</td><td>{w.local_queue?.pending_results ?? '—'} {uiText('results to sync')}{w.local_queue?.rejected_results > 0 && <div className="small text-warning">{w.local_queue.rejected_results} {uiText('retained for review')}</div>}</td>
+            <td>{w.online ? w.kind==='phishing_hunt' ? uiText('Hunting suspected impersonation domains') : w.kind || uiText('Waiting for a task') : '—'}</td><td>{w.completed.toLocaleString()}</td><td>{w.local_queue?.pending_results ?? '—'} {uiText('results to sync')}{w.local_queue?.rejected_results > 0 && <div className="small text-warning">{w.local_queue.rejected_results} {uiText('retained for review')}</div>}</td>
         </tr>)}</tbody></table></div>
     </div>;
 }

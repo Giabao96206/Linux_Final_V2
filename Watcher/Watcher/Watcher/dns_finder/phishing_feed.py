@@ -10,11 +10,9 @@ from django.utils import timezone
 from threats_watcher.discovery import public_get, read_limited
 from threats_watcher.models import CollectorState
 from .models import PhishingReport
+from .feed_catalog import FEED_CATALOG, BY_NAME, decode_feed, retry_delay
 
-FEEDS = (
-    ('OpenPhish', 'https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt'),
-    ('Phishing Army', 'https://phishing.army/download/phishing-army-domains.txt'),
-)
+FEEDS = tuple((feed['name'], feed['url']) for feed in FEED_CATALOG)
 
 
 def normalize_indicator(line):
@@ -39,6 +37,7 @@ def normalize_indicator(line):
 
 
 def save_reports(name, url, text):
+    text = decode_feed(name, text)
     snapshot = str(uuid.uuid4())
     now = timezone.now()
     indicators = {}
@@ -62,7 +61,8 @@ def save_reports(name, url, text):
     if batch:
         PhishingReport.objects.bulk_create(batch, batch_size=1000, **kwargs)
     # A disappearance means no longer listed, not a verified resolution.
-    PhishingReport.objects.filter(source_name=name).exclude(snapshot=snapshot).update(currently_listed=False)
+    if BY_NAME.get(name, {}).get('snapshot', True):
+        PhishingReport.objects.filter(source_name=name).exclude(snapshot=snapshot).update(currently_listed=False)
     return {'reported_domains': len(indicators), 'new_reports': PhishingReport.objects.filter(source_name=name).count() - before}
 
 
@@ -71,6 +71,11 @@ def pull_feeds():
     for name, url in FEEDS:
         state, _ = CollectorState.objects.get_or_create(name='phishing:' + name)
         prior = state.stats or {}
+        if prior.get('retry_at',0)>timezone.now().timestamp():continue
+        interval = BY_NAME.get(name, {}).get('interval', 300)
+        if state.heartbeat and prior.get('last_attempt') and timezone.now().timestamp() - prior['last_attempt'] < interval:
+            continue
+        prior['last_attempt'] = timezone.now().timestamp()
         headers = {'User-Agent': 'Watcher Threat Monitor/1.0'}
         if prior.get('etag'):
             headers['If-None-Match'] = prior['etag']
@@ -91,7 +96,7 @@ def pull_feeds():
                         result = dict(prior, new_reports=0)
                     result.update(digest=digest, etag=response.headers.get('ETag', ''),
                                   last_modified=response.headers.get('Last-Modified', ''), source_url=url)
-            state.stats = result
+            state.stats = dict(result, last_attempt=prior['last_attempt'],retry_at=0)
             state.error = ''
             state.phase = 'completed'
             state.last_completed = timezone.now()
@@ -99,6 +104,10 @@ def pull_feeds():
         except Exception as exc:
             state.phase = 'source_error'
             state.error = type(exc).__name__
+            response=getattr(exc,'response',None)
+            if response is not None and response.status_code in (429,503):
+                prior['retry_at']=timezone.now().timestamp()+retry_delay(response.headers.get('Retry-After'))
+            state.stats = prior
             stats['feeds_failed'] += 1
         state.heartbeat = timezone.now()
         state.cycles += 1

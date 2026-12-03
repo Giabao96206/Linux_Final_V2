@@ -9,12 +9,13 @@ import time
 import uuid
 from contextlib import contextmanager
 
-KINDS = ('rss_search', 'rss_discover', 'rss_fetch', 'dns_twist', 'phishing_feed', 'cve_fetch', 'ransomware_live', 'ransomlook')
+KINDS = ('rss_search', 'rss_discover', 'rss_fetch', 'dns_twist', 'phishing_feed', 'phishing_hunt', 'cve_fetch', 'ransomware_live', 'ransomlook')
 
 
 def identity(job):
     p = job['payload']
     target = p.get('url') or p.get('domain_name') or p.get('query') or json.dumps(p.get('urls', {}), sort_keys=True)
+    if job['kind']=='phishing_hunt':target += ':'+str(p.get('slot',0))
     return hashlib.sha256((job['kind'] + ':' + target).encode()).hexdigest()
 
 
@@ -96,14 +97,18 @@ class Store:
     def ready(self):
         with self.db() as db: return not self.full(db)
 
-    def finish(self, key, job, result=None, error='', collected_at=None):
+    def finish(self, key, job, result=None, error='', collected_at=None, retry_after=0):
         """Commit result before any network acknowledgement. Return its event ID."""
         event_id = None
         with self.db() as db:
             row = db.execute('SELECT * FROM jobs WHERE key=?', (key,)).fetchone()
             if not row: return None
             failures = row['failures'] + 1 if error else 0
-            delay = min(60, 2 ** min(failures, 6)) if error else (1800 if job['kind'] in KINDS[-3:] else 0)
+            interval = 1800 if job['kind'] in KINDS[-3:] else 0
+            if job['kind']=='phishing_feed':
+                from dns_finder.feed_catalog import feed_interval
+                interval=feed_interval(job['payload']['name'])
+            delay = max(interval,min(60,2 ** min(failures,6)),min(86400,max(0,int(retry_after)))) if error else interval
             if not error:
                 payload = json.dumps(result, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
                 digest = hashlib.sha256(payload.encode()).hexdigest()

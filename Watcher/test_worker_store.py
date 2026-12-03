@@ -1,6 +1,8 @@
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent/'Watcher'/'Watcher'))
 import concurrent.futures
 import json
-from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -74,6 +76,21 @@ class StoreTests(unittest.TestCase):
     def test_catalog_deletion_stops_retired_central_job(self):
         self.s.catalog([job(),job(2)],7);self.s.catalog([job(2)],7)
         self.assertEqual(self.s.stats()['cached_tasks'],1)
+
+
+class HuntStoreTests(unittest.TestCase):
+    def test_slots_and_provider_cooldowns_survive_restart(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'state'/'queue.sqlite3';s=Store(path)
+            jobs=[{'id':i+1,'kind':'phishing_hunt','payload':{'domain_name':'microsoft.com','slot':i}} for i in range(4)]
+            s.catalog(jobs,1);self.assertEqual(s.stats()['cached_tasks'],4)
+            provider={'id':5,'kind':'phishing_feed','payload':{'name':'PhishStats','url':'https://api.phishstats.info/api/phishing'}}
+            key,j=s.acquire(provider);s.finish(key,j,error='HTTPError',retry_after=86400)
+            restored=Store(path)
+            with restored.db() as db:
+                row=db.execute('SELECT due FROM jobs WHERE key=?',(key,)).fetchone()
+                import time
+                self.assertGreater(row['due'],time.time()+23*3600)
 
 
 if __name__=='__main__':unittest.main()

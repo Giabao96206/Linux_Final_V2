@@ -201,3 +201,7 @@ Trên máy chủ, dùng cùng lệnh `exec worker_local` với hai file Compose 
 Dung lượng kết quả chờ mặc định tối đa khoảng 1 GB dữ liệu nén mỗi máy (có thể vượt nhẹ bởi việc đang chạy). Có thể thêm `WATCHER_OUTBOX_MAX_MB=2048` trong `.env.worker`, rồi tạo lại container worker để tăng lên 2 GB. Khi đầy, worker tạm ngừng nhận/quét việc mới và vẫn cố gửi hàng đợi; không tự xóa kết quả chưa đồng bộ. Dữ liệu bị máy chủ từ chối được giữ lại để kiểm tra và không chặn các kết quả hợp lệ tiếp theo.
 
 Volume giữ hàng đợi cần được giữ nguyên khi cập nhật. Lệnh `docker compose down -v` sẽ xóa volume và các kết quả chưa gửi; dùng `stop` hoặc `up -d --force-recreate worker` cho vận hành thông thường.
+
+## Săn tên miền độc lập và nguồn phishing mở rộng
+
+Xem [hướng dẫn nguồn và cách tự tìm tên miền](HUONG_DAN_TIM_TEN_MIEN_GIA_MAO.md). Worker mới hỗ trợ thêm tác vụ `phishing_hunt`; API tự nhận biết khả năng của phiên bản worker để giữ tương thích với máy chưa cập nhật.

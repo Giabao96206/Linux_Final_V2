@@ -164,6 +164,10 @@ class PhishingReport(models.Model):
     last_seen = models.DateTimeField(default=timezone.now, db_index=True)
     snapshot = models.CharField(max_length=36, blank=True)
     currently_listed = models.BooleanField(default=True)
+    discovery_method = models.CharField(max_length=20, default='reported', db_index=True)
+    matched_domain = models.CharField(max_length=253, blank=True)
+    confidence = models.PositiveSmallIntegerField(default=0)
+    evidence = models.JSONField(default=dict)
 
     class Meta:
         ordering = ['-last_seen', '-id']

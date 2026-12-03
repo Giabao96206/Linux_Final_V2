@@ -4,6 +4,8 @@ Bản triển khai Watcher trên máy ảo Ubuntu, bổ sung giao diện Việt�
 
 ## Tài liệu
 
+- [Sáu nguồn phishing và cơ chế tự tìm tên miền nghi giả mạo](Watcher/HUONG_DAN_TIM_TEN_MIEN_GIA_MAO.md)
+
 - [Năm máy cùng quét qua Tailscale — cài worker bằng Git và secret riêng](Watcher/HUONG_DAN_CLUSTER_5_MAY.md)
 - [Hướng dẫn sử dụng chi tiết — 25 mục](Watcher/HUONG_DAN_SU_DUNG_WATCHER.md)
 - [Cài đặt, vận hành máy ảo và cấu hình OpenAI](Watcher/RUN-VM.md)

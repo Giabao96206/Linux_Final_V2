@@ -213,6 +213,8 @@ class PhishingReportViewSet(viewsets.ModelViewSet):
             queryset = queryset.filter(source_name=params['source'])
         if params.get('status'):
             queryset = queryset.filter(status=params['status'])
+        if params.get('method'):
+            queryset = queryset.filter(discovery_method=params['method'])
         if params.get('listed') in ('true', 'false'):
             queryset = queryset.filter(currently_listed=params['listed'] == 'true')
         return queryset
@@ -221,8 +223,21 @@ class PhishingReportViewSet(viewsets.ModelViewSet):
     def statistics(self, request):
         from .models import PhishingReport
         from django.db.models import Count
+        from .feed_catalog import FEED_CATALOG
+        from threats_watcher.models import ClusterTask, CollectorState
+        providers=[]
+        for feed in FEED_CATALOG:
+            task=ClusterTask.objects.filter(kind='phishing_feed',payload__name=feed['name']).first()
+            state=CollectorState.objects.filter(name='phishing:'+feed['name']).first()
+            providers.append({'name':feed['name'],'url':feed['url'],'interval':feed['interval'],
+                              'snapshot':feed['snapshot'],'last_completed':state.last_completed if state else None,
+                              'failures':task.failures if task else 0,
+                              'error':(task.summary.get('error','') if task else '') or (state.error if state else '')})
         return Response({'total': PhishingReport.objects.count(),
-                         'sources': list(PhishingReport.objects.values('source_name').annotate(total=Count('id')))})
+                         'sources': list(PhishingReport.objects.values('source_name').annotate(total=Count('id'))),
+                         'methods':list(PhishingReport.objects.values('discovery_method').annotate(total=Count('id'))),
+                         'providers':providers,
+                         'hunts':list(ClusterTask.objects.filter(kind='phishing_hunt').values('state').annotate(total=Count('id')))})
 
 
 def _cluster_dns_snapshot(task):

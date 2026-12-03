@@ -41,6 +41,19 @@ class AllowedWorker(BasePermission):
         return isinstance(request.user, ClusterWorker) and request.user.enabled
 
 
+def worker_metadata(info):
+    if not isinstance(info,dict):raise ValidationError('Invalid worker info.')
+    legacy=[kind for kind in cluster.KINDS if kind!='phishing_hunt']
+    capabilities=info.get('capabilities',legacy)
+    if not isinstance(capabilities,list):raise ValidationError('Invalid worker capabilities.')
+    try:
+        stats={key:max(0,min(2**50,int(info.get(key,0)))) for key in ('cached_tasks','pending_results','rejected_results','outbox_bytes')}
+        protocol=2 if int(info.get('protocol',1))>=2 else 1
+    except (ValueError,TypeError,OverflowError):raise ValidationError('Invalid worker counters.')
+    return {'hostname':str(info.get('hostname',''))[:120], 'platform':str(info.get('platform',''))[:50],
+            'protocol':protocol,'capabilities':[kind for kind in capabilities if kind in cluster.KINDS],**stats}
+
+
 class WorkerEndpoint(APIView):
     authentication_classes = [WorkerAuthentication]
     permission_classes = [AllowedWorker]
@@ -60,10 +73,8 @@ class WorkerEndpoint(APIView):
                 info = data.get('info', {})
                 if not isinstance(info, dict):
                     raise ValidationError('Invalid worker info.')
-                ClusterWorker.objects.filter(pk=worker.pk).update(info={
-                    'hostname': str(info.get('hostname', ''))[:120],
-                    **{key: max(0, min(2**50, int(info.get(key, 0)))) for key in ('cached_tasks', 'pending_results', 'rejected_results', 'outbox_bytes')},
-                })
+                worker.info=worker_metadata(info)
+                ClusterWorker.objects.filter(pk=worker.pk).update(info=worker.info)
                 return Response(catalog(worker))
             try:
                 return Response(ingest(worker, data))
@@ -73,10 +84,8 @@ class WorkerEndpoint(APIView):
             info = data.get('info', {})
             if not isinstance(info, dict):
                 raise ValidationError('Invalid worker info.')
-            ClusterWorker.objects.filter(pk=worker.pk).update(last_seen=timezone.now(), info={
-                'hostname': str(info.get('hostname', ''))[:120], 'platform': str(info.get('platform', ''))[:50],
-                'capabilities': list(cluster.KINDS),
-                **{key: max(0, min(2**50, int(info.get(key, 0)))) for key in ('cached_tasks', 'pending_results', 'rejected_results', 'outbox_bytes')}})
+            worker.info=worker_metadata(info)
+            ClusterWorker.objects.filter(pk=worker.pk).update(last_seen=timezone.now(),info=worker.info)
             task = cluster.claim(worker)
             return Response({'job': cluster.job_payload(task) if task else None})
         try:
@@ -89,7 +98,7 @@ class WorkerEndpoint(APIView):
             return Response({'valid': ok}, status=200 if ok else 409)
         if operation == 'complete':
             try:
-                summary = cluster.complete(worker, task_id, token, data.get('result'), data.get('error', ''))
+                summary = cluster.complete(worker, task_id, token, data.get('result'), data.get('error', ''), data.get('retry_after', 0))
             except ValueError as exc:
                 return Response({'error': str(exc)}, status=409 if str(exc) == 'stale_lease' else 400)
             return Response({'accepted': True, 'summary': summary})
@@ -111,7 +120,7 @@ class ClusterStatus(APIView):
                             'last_seen': worker.last_seen, 'kind': worker.last_kind, 'task': worker.current_task,
                             'completed': worker.completed, 'failures': worker.failures,
                             'local_queue': {key: worker.info.get(key, 0) for key in ('cached_tasks', 'pending_results', 'rejected_results', 'outbox_bytes')},
-                            'capabilities': list(cluster.KINDS)})
+                            'capabilities': cluster.supported_kinds(worker), 'protocol': worker.info.get('protocol',1)})
         return Response({'enabled': cluster.enabled(), 'workers': workers,
                          'tasks': list(ClusterTask.objects.values('kind', 'state').annotate(total=Count('id'))),
                          'completed': ClusterTask.objects.filter(completed__gt=0).count()})

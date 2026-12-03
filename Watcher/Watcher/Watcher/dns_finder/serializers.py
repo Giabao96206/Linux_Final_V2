@@ -257,8 +257,10 @@ class PhishingReportSerializer(serializers.ModelSerializer):
         from .models import PhishingReport
         model = PhishingReport
         fields = ['id', 'domain_name', 'reported_url', 'source_name', 'source_url',
-                  'status', 'notes', 'first_seen', 'last_seen', 'currently_listed']
-        read_only_fields = ['source_name', 'source_url', 'first_seen', 'last_seen', 'currently_listed']
+                  'status', 'notes', 'first_seen', 'last_seen', 'currently_listed',
+                  'discovery_method', 'matched_domain', 'confidence', 'evidence']
+        read_only_fields = ['source_name', 'source_url', 'first_seen', 'last_seen', 'currently_listed',
+                            'discovery_method', 'matched_domain', 'confidence', 'evidence']
 
     def validate_domain_name(self, value):
         from .phishing_feed import normalize_indicator
@@ -279,4 +281,4 @@ class PhishingReportSerializer(serializers.ModelSerializer):
         domain = validated_data['domain_name']
         if PhishingReport.objects.filter(source_name='Manual', domain_name=domain).exists():
             raise serializers.ValidationError({'domain_name': 'This manual report already exists.'})
-        return PhishingReport.objects.create(source_name='Manual', **validated_data)
+        return PhishingReport.objects.create(source_name='Manual', discovery_method='manual', **validated_data)
