@@ -47,7 +47,8 @@ def seed_tasks(force=False):
         from dns_finder.phishing_feed import FEEDS
         for url in SEEDS:
             RSSDiscoverySite.objects.get_or_create(url=url)
-        for src in Source.objects.only('pk', 'url'):
+        sources = list(Source.objects.only('pk', 'url'))
+        for src in sources:
             enqueue('rss_fetch', src.pk, {'source_id': src.pk, 'url': src.url})
             p = urlsplit(src.url)
             if p.scheme in ('http', 'https') and p.netloc:
@@ -57,8 +58,13 @@ def seed_tasks(force=False):
         terms = list(SEARCHES) + [f'{name} news RSS feed' for name in MonitoredKeyword.objects.values_list('name', flat=True)]
         for term in terms:
             enqueue('rss_search', term, {'query': term})
-        for domain in DnsMonitored.objects.only('pk', 'domain_name'):
+        domains = list(DnsMonitored.objects.only('pk', 'domain_name'))
+        for domain in domains:
             enqueue('dns_twist', domain.pk, {'domain_id': domain.pk, 'domain_name': domain.domain_name})
+        # Connected workers must stop using targets removed by the operator.
+        ClusterTask.objects.filter(kind='rss_fetch').exclude(payload__source_id__in=[s.pk for s in sources]).delete()
+        ClusterTask.objects.filter(kind='dns_twist').exclude(payload__domain_id__in=[d.pk for d in domains]).delete()
+        ClusterTask.objects.filter(kind='rss_search').exclude(payload__query__in=terms).delete()
         for name, url in FEEDS:
             enqueue('phishing_feed', name, {'name': name, 'url': url})
         from connectors.core import get_cyberwatch_cve_config, get_ransomware_live_config, get_ransomlook_config
@@ -129,6 +135,8 @@ def heartbeat(worker, task_id=None, token=None, info=None):
 
 def complete(worker, task_id, token, result=None, error=''):
     with transaction.atomic():
+        # Match claim/sync lock order while old and new worker versions coexist.
+        worker = ClusterWorker.objects.select_for_update().get(pk=worker.pk)
         task = ClusterTask.objects.select_for_update().filter(pk=task_id).first()
         if (not task or task.worker_id != worker.pk or task.lease_token != token
                 or task.state != 'running' or not task.lease_until or task.lease_until <= timezone.now()):
@@ -155,7 +163,7 @@ def complete(worker, task_id, token, result=None, error=''):
         return summary
 
 
-def save_result(task, result):
+def save_result(task, result, insert_only=False):
     from .discovery import validate_public_url
     from .rss_scan import match_entries
     from .models import CollectorState
@@ -231,7 +239,7 @@ def save_result(task, result):
         if not isinstance(documents, dict) or set(documents) != set(payload['urls']):
             raise ValueError('invalid_intelligence_result')
         handlers = {'cve_fetch': fetch_latest_cves, 'ransomware_live': fetch_ransomware_data, 'ransomlook': fetch_ransomlook_data}
-        handlers[task.kind](documents=documents)
+        handlers[task.kind](documents=documents, insert_only=insert_only)
         return {'documents': len(documents)}
     raise ValueError('unsupported_task')
 

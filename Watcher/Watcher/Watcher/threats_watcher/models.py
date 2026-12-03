@@ -314,3 +314,14 @@ class ClusterTask(models.Model):
     completed = models.PositiveIntegerField(default=0)
     failures = models.PositiveIntegerField(default=0)
     summary = models.JSONField(default=dict)
+
+
+class ClusterObservation(models.Model):
+    worker = models.ForeignKey(ClusterWorker, on_delete=models.CASCADE)
+    event_id = models.UUIDField()
+    collected_at = models.DateTimeField()
+    received_at = models.DateTimeField(default=timezone.now)
+    summary = models.JSONField(default=dict)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['worker', 'event_id'], name='unique_worker_observation')]

@@ -6,7 +6,7 @@
 - Bốn máy còn lại kéo **cùng mã nguồn**, chạy worker + SearxNG và nhận việc qua Tailscale.
 - Mọi worker có cùng khả năng: tìm nguồn RSS qua tìm kiếm, khám phá RSS trên trang web, đọc bài/tìm từ khóa, dnstwist, thu thập OpenPhish/Phishing Army, lấy dữ liệu CVE/ransomware.
 - Không chia máy cố định theo vai trò. Worker lấy các loại việc luân phiên; tên miền/trang/nguồn khác nhau được phân công cho các máy khác nhau.
-- Kết quả được gửi về API trung tâm để kiểm tra và lưu vào **MySQL trên máy chủ**. Worker không được cấp mật khẩu MySQL, không chạy bản sao web hoặc database.
+- Kết quả được gửi về API trung tâm để kiểm tra và lưu vào **MySQL trên máy chủ**. Worker không được cấp mật khẩu MySQL; mỗi máy có SQLite cho danh sách việc và kết quả chờ gửi, không chạy bản sao web/MySQL.
 - RSS, khám phá nguồn và dnstwist không có khoảng nghỉ cố định sau thành công. Các tác vụ CVE/ransomware giữ giới hạn cập nhật gốc để không truy vấn quá mức. AI, quản trị, thông báo và luồng CertStream vẫn được điều phối tại máy chủ.
 
 ## Cách nhận diện máy
@@ -156,3 +156,48 @@ Cập nhật giá trị trong `.env.worker` của đúng máy rồi chạy lại
 ## Giới hạn
 
 Hàng đợi tránh phát cùng một lease cho nhiều máy, nhưng tác vụ có thể phải thực hiện lại sau lỗi hoặc mất kết nối. Việc lưu dữ liệu được kiểm tra chống trùng và từ chối lease cũ; đây không phải cam kết mọi yêu cầu mạng chỉ được thực hiện đúng một lần. Nguồn công khai có giới hạn cập nhật riêng, và một báo cáo phishing vẫn cần xác minh.
+
+## Tiếp tục quét khi máy chủ tắt — hàng đợi cục bộ
+
+Mỗi worker giữ một SQLite trên Docker volume `worker_state`, gồm danh sách việc đã tải, các nguồn mới tự tìm được và kết quả chờ gửi. Worker cần kết nối máy chủ thành công ít nhất một lần để nhận cấu hình tên miền/nguồn; secret riêng không chứa danh sách tên miền. Khi chưa từng nhận việc và máy chủ đang tắt, máy mới chưa có cấu hình để quét.
+
+Sau lần kết nối đầu:
+
+1. Khi máy chủ mất kết nối, worker tiếp tục chạy các việc đã lưu: tìm RSS, khám phá trang mới, đọc RSS, dnstwist và tải feed công khai. Các trang/feed RSS mới được đưa ngay vào hàng đợi cục bộ, không chờ máy chủ.
+2. Kết quả được nén và ghi xuống đĩa trước khi gửi. Khởi động lại worker hoặc tạo lại container vẫn giữ hàng đợi trong volume.
+3. Khi máy chủ trở lại, worker tự tải cấu hình mới và gửi lần lượt kết quả chờ. Máy chủ xác thực secret, kiểm tra nguồn/đích và dùng mã sự kiện riêng để chống ghi trùng khi phải gửi lại.
+4. Chỉ sau khi máy chủ xác nhận đã lưu, worker mới xóa kết quả tương ứng khỏi hàng đợi gửi. RSS/tên miền được hợp nhất với dữ liệu hiện có. Snapshot phishing cũ chỉ bổ sung lịch sử, không ghi đè trạng thái hiện hành hoặc ghi chú phân loại. Snapshot CVE/ransomware cũ vẫn bổ sung bản ghi chưa có; bản ghi đã tồn tại giữ nguyên thông tin mới hơn.
+
+Đây là đồng bộ về máy chủ rồi phân phối danh sách việc mới cho các worker. Các máy không trao đổi bản sao MySQL trực tiếp với nhau và chưa có web dashboard riêng khi máy chủ tắt. Web, AI và việc gửi thông báo vẫn phụ thuộc máy chủ; worker không cung cấp các dịch vụ này khi máy chủ tắt. Khi mất điều phối, nhiều máy có thể quét cùng một nguồn; kết quả vẫn được kiểm tra chống trùng lúc nhập.
+
+### Cập nhật máy chủ và worker đã cài
+
+Máy chủ (quyền Docker có thể cần `sudo`):
+
+```bash
+# Sau khi đã cập nhật mã nguồn
+docker compose --env-file .env.vm -f compose.vm.yml exec watcher python manage.py migrate --noinput
+docker compose --env-file .env.vm -f compose.vm.yml -f compose.cluster.yml up -d --no-deps --force-recreate watcher worker_local
+```
+
+Bốn máy worker, trong `Linux_Final_V2/Watcher`:
+
+```bash
+git pull --ff-only
+docker compose -f compose.worker.yml up -d --force-recreate worker
+docker compose -f compose.worker.yml logs -f --tail=40 worker
+```
+
+Giữ nguyên `.env.worker` và secret đang dùng. Không cần tạo lại secret. Log `offline cache` cho biết đang quét bằng danh sách cục bộ; `Queued locally` là đã lưu kết quả trên máy; `Synced observation` nghĩa là máy chủ đã xác nhận nhập.
+
+### Xem dung lượng và số kết quả chờ trên từng máy
+
+```bash
+docker compose -f compose.worker.yml exec worker python /app/worker_store.py
+```
+
+Trên máy chủ, dùng cùng lệnh `exec worker_local` với hai file Compose của máy chủ. Trên web, cột **Hàng đợi cục bộ (báo gần nhất)** hiển thị số kết quả worker đã báo lần gần nhất; khi máy chủ tắt không thể xem số liệu mới qua web.
+
+Dung lượng kết quả chờ mặc định tối đa khoảng 1 GB dữ liệu nén mỗi máy (có thể vượt nhẹ bởi việc đang chạy). Có thể thêm `WATCHER_OUTBOX_MAX_MB=2048` trong `.env.worker`, rồi tạo lại container worker để tăng lên 2 GB. Khi đầy, worker tạm ngừng nhận/quét việc mới và vẫn cố gửi hàng đợi; không tự xóa kết quả chưa đồng bộ. Dữ liệu bị máy chủ từ chối được giữ lại để kiểm tra và không chặn các kết quả hợp lệ tiếp theo.
+
+Volume giữ hàng đợi cần được giữ nguyên khi cập nhật. Lệnh `docker compose down -v` sẽ xóa volume và các kết quả chưa gửi; dùng `stop` hoặc `up -d --force-recreate worker` cho vận hành thông thường.

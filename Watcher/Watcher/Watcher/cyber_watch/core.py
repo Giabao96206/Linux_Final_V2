@@ -171,7 +171,7 @@ class _WorkerDocument:
         return self.data
 
 
-def fetch_latest_cves(documents=None):
+def fetch_latest_cves(documents=None, insert_only=False):
     """
     Fetch latest CVEs from cve.circl.lu API and store new ones in database.
     Automatically matches against active WatchRules and records hits.
@@ -303,7 +303,7 @@ def fetch_latest_cves(documents=None):
                 'fetched_at': timezone.now(),
             }
 
-            obj, created = CVEAlert.objects.update_or_create(cve_id=cve_id, defaults=defaults)
+            obj, created = (CVEAlert.objects.get_or_create if insert_only else CVEAlert.objects.update_or_create)(cve_id=cve_id, defaults=defaults)
             if created:
                 new_count += 1
                 try:
@@ -330,7 +330,7 @@ def fetch_latest_cves(documents=None):
             raise ValueError("invalid_intelligence_result") from e
 
 
-def fetch_ransomware_data(documents=None):
+def fetch_ransomware_data(documents=None, insert_only=False):
     """
     Fetch ransomware groups and recent victims from ransomware.live API.
     Automatically matches against active WatchRules and records hits.
@@ -352,7 +352,7 @@ def fetch_ransomware_data(documents=None):
                 continue
 
             # Store or update ransomware group
-            _, created = RansomwareGroup.objects.update_or_create(
+            _, created = (RansomwareGroup.objects.get_or_create if insert_only else RansomwareGroup.objects.update_or_create)(
                 name=name,
                 defaults={
                     'description': g.get('description') or '',
@@ -401,7 +401,7 @@ def fetch_ransomware_data(documents=None):
                 except Exception:
                     attacked_at = None
 
-            victim, created = RansomwareVictim.objects.update_or_create(
+            victim, created = (RansomwareVictim.objects.get_or_create if insert_only else RansomwareVictim.objects.update_or_create)(
                 group=group,
                 victim_name=victim_name,
                 attacked_at=attacked_at,
@@ -439,7 +439,7 @@ def fetch_ransomware_data(documents=None):
             raise ValueError("invalid_intelligence_result") from e
 
 
-def fetch_ransomlook_data(documents=None):
+def fetch_ransomlook_data(documents=None, insert_only=False):
     """
     Fetch ransomware data from RansomLook API.
     Includes groups, recent victims, and threat actors.
@@ -473,7 +473,7 @@ def fetch_ransomlook_data(documents=None):
                 continue
 
             # Store or update ransomware group with RansomLook as source
-            _, created = RansomwareGroup.objects.update_or_create(
+            _, created = (RansomwareGroup.objects.get_or_create if insert_only else RansomwareGroup.objects.update_or_create)(
                 name=name,
                 defaults={
                     'description': (g.get('description') or g.get('profile') or '') if isinstance(g, dict) else '',
@@ -523,7 +523,7 @@ def fetch_ransomlook_data(documents=None):
                 except Exception:
                     attacked_at = None
 
-            victim, created = RansomwareVictim.objects.update_or_create(
+            victim, created = (RansomwareVictim.objects.get_or_create if insert_only else RansomwareVictim.objects.update_or_create)(
                 group=group,
                 victim_name=victim_name,
                 attacked_at=attacked_at,

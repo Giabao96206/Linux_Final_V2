@@ -15,9 +15,14 @@ services:
     command: [python, /app/cluster_worker.py]
     volumes:
       - ./cluster_worker.py:/app/cluster_worker.py:ro
+      - ./worker_store.py:/app/worker_store.py:ro
+      - worker_state:/var/lib/watcher-worker
     depends_on:
       - watcher
       - searxng
     logging:
       driver: json-file
       options: {max-size: 10m, max-file: '3'}
+
+volumes:
+  worker_state:

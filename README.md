@@ -13,6 +13,7 @@ Bản triển khai Watcher trên máy ảo Ubuntu, bổ sung giao diện Việt�
 ## Các phần đã bổ sung
 
 - Hàng đợi worker dùng chung qua API: mọi máy thu thập RSS, tìm tên miền nghi giả mạo; lưu dữ liệu tập trung và hiển thị trạng thái từng máy.
+- Khi máy chủ mất kết nối, worker tiếp tục quét theo danh sách đã lưu, giữ kết quả trong SQLite trên máy mình và tự gửi bù khi máy chủ trở lại.
 - Lựa chọn Tiếng Việt, English và Việt–Anh cho giao diện chính.
 - Nút **Quét ngay** cho từng tên miền, trạng thái chạy nền và nút xem kết quả.
 - Liên tục tìm nguồn RSS mới qua tìm kiếm/liên kết RSS, lưu nguồn gốc và thu thập bài; xong lượt là chạy tiếp.

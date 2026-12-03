@@ -54,13 +54,29 @@ class WorkerEndpoint(APIView):
         if not isinstance(data, dict):
             raise ValidationError('JSON object required.')
         worker = request.user
+        if operation in ('catalog', 'sync'):
+            from .cluster_sync import catalog, ingest
+            if operation == 'catalog':
+                info = data.get('info', {})
+                if not isinstance(info, dict):
+                    raise ValidationError('Invalid worker info.')
+                ClusterWorker.objects.filter(pk=worker.pk).update(info={
+                    'hostname': str(info.get('hostname', ''))[:120],
+                    **{key: max(0, min(2**50, int(info.get(key, 0)))) for key in ('cached_tasks', 'pending_results', 'rejected_results', 'outbox_bytes')},
+                })
+                return Response(catalog(worker))
+            try:
+                return Response(ingest(worker, data))
+            except (ValueError, TypeError, KeyError, OSError) as exc:
+                return Response({'error': str(exc)[:160]}, status=400)
         if operation == 'claim':
             info = data.get('info', {})
             if not isinstance(info, dict):
                 raise ValidationError('Invalid worker info.')
             ClusterWorker.objects.filter(pk=worker.pk).update(last_seen=timezone.now(), info={
                 'hostname': str(info.get('hostname', ''))[:120], 'platform': str(info.get('platform', ''))[:50],
-                'capabilities': list(cluster.KINDS)})
+                'capabilities': list(cluster.KINDS),
+                **{key: max(0, min(2**50, int(info.get(key, 0)))) for key in ('cached_tasks', 'pending_results', 'rejected_results', 'outbox_bytes')}})
             task = cluster.claim(worker)
             return Response({'job': cluster.job_payload(task) if task else None})
         try:
@@ -94,6 +110,7 @@ class ClusterStatus(APIView):
                             'online': bool(worker.last_seen and worker.last_seen > now - timedelta(seconds=90)),
                             'last_seen': worker.last_seen, 'kind': worker.last_kind, 'task': worker.current_task,
                             'completed': worker.completed, 'failures': worker.failures,
+                            'local_queue': {key: worker.info.get(key, 0) for key in ('cached_tasks', 'pending_results', 'rejected_results', 'outbox_bytes')},
                             'capabilities': list(cluster.KINDS)})
         return Response({'enabled': cluster.enabled(), 'workers': workers,
                          'tasks': list(ClusterTask.objects.values('kind', 'state').annotate(total=Count('id'))),

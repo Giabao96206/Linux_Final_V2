@@ -1,4 +1,4 @@
-"""Stateless Watcher worker: all nodes run this identical program, without MySQL credentials."""
+"""Watcher worker with a durable local catalog/outbox and automatic reconnection."""
 import hashlib
 import ipaddress
 import json
@@ -142,51 +142,115 @@ class Worker:
         r.raise_for_status()
         return r.json()
 
-    def run(self):
-        failures = 0
+    def run(self, store, wake, blocked):
         while not STOP.is_set():
+            if blocked.is_set() or not store.ready():
+                STOP.wait(2); continue
+            job = None; leased = False
             try:
-                data = self.post('claim', {'info': self.info})
+                data = self.post('claim', {'info': {**self.info, **store.stats()}}, timeout=10)
                 job = data.get('job') if data else None
                 if not job:
                     STOP.wait(1); continue
-                done = threading.Event(); result = {}; lost = threading.Event()
-                def heartbeat():
-                    while not done.wait(20):
-                        try:
-                            if self.post('heartbeat', {'id': job['id'], 'lease_token': job['lease_token'], 'info': self.info}, timeout=25) is None:
-                                lost.set(); return
-                        except requests.RequestException:
-                            # The server lease fences results if a connection is lost too long.
+                selected = store.acquire(job)
+                if not selected:
+                    self.post('complete', {'id': job['id'], 'lease_token': job['lease_token'], 'error': 'local_job_busy'})
+                    STOP.wait(1); continue
+                key, _ = selected; leased = True
+            except requests.HTTPError as exc:
+                if exc.response is not None and exc.response.status_code in (401,403):
+                    blocked.set(); STOP.wait(2); continue
+                selected = store.acquire()
+                if not selected: STOP.wait(2); continue
+                key, job = selected
+            except requests.RequestException:
+                selected = store.acquire()
+                if not selected: STOP.wait(2); continue
+                key, job = selected
+            done = threading.Event()
+            def heartbeat(lease_job=job, finished=done):
+                # A lost lease does not discard findings: the durable observation
+                # endpoint imports them independently after reconnection.
+                while not finished.wait(20):
+                    try:
+                        self.post('heartbeat', {'id':lease_job['id'],'lease_token':lease_job['lease_token']}, timeout=10)
+                    except requests.RequestException: continue
+            thread = threading.Thread(target=heartbeat, daemon=True) if leased else None
+            if thread: thread.start()
+            log.info('Running %s task %s (%s)', job['kind'], key[:10], 'central' if leased else 'offline cache')
+            result = None; error = ''
+            try:
+                try: result = execute(job)
+                except Exception as exc: error = type(exc).__name__
+                # The transaction commits to disk before any result is sent.
+                event = store.finish(key, job, result=result, error=error, collected_at=time.time())
+                if error:
+                    log.warning('Failed %s (%s)', job['kind'], error)
+                    if leased:
+                        try: self.post('complete', {'id':job['id'],'lease_token':job['lease_token'],'error':error})
+                        except requests.RequestException: pass
+                elif event: log.info('Queued locally %s observation %s', job['kind'], event)
+                else:
+                    # An unchanged result still closes its online lease. No new
+                    # observation is needed because its previous one is durable.
+                    if leased:
+                        try: self.post('complete', {'id':job['id'],'lease_token':job['lease_token'],'result':result}, timeout=180)
+                        except requests.RequestException: pass
+                wake.set()
+            finally:
+                done.set()
+                if thread: thread.join(timeout=2)
+
+    def control(self, store, wake, blocked):
+        catalog_at = 0
+        while not STOP.is_set():
+            try:
+                if time.monotonic()-catalog_at>60:
+                    data=self.post('catalog', {'info':{**self.info, **store.stats()}}, timeout=30)
+                    store.catalog(data['jobs'],data['worker_id']);catalog_at=time.monotonic();blocked.clear()
+                item=store.pending()
+                if item:
+                    event_id,body=item
+                    try:
+                        answer=self.post('sync',body,timeout=180)
+                    except requests.HTTPError as exc:
+                        if exc.response is not None and exc.response.status_code in (400,413,422):
+                            store.reject(event_id, 'HTTP '+str(exc.response.status_code))
+                            log.error('Observation %s retained for review (HTTP %s)',event_id,exc.response.status_code)
                             continue
-                thread = threading.Thread(target=heartbeat, daemon=True); thread.start()
-                log.info('Running %s task %s', job['kind'], job['id'])
-                try:
-                    try: result = {'result': execute(job)}
-                    except Exception as exc: result = {'error': type(exc).__name__}
-                    if not lost.is_set():
-                        accepted = self.post('complete', {'id': job['id'], 'lease_token': job['lease_token'], **result}, timeout=180)
-                        if accepted is None:
-                            log.warning('Expired lease: discarded %s task %s', job['kind'], job['id'])
-                        elif result.get('error'):
-                            log.warning('Failed %s task %s (%s)', job['kind'], job['id'], result['error'])
-                        else:
-                            log.info('Saved %s task %s: %s', job['kind'], job['id'], accepted.get('summary', {}))
-                finally:
-                    done.set(); thread.join(timeout=2)
-                failures = 0  # immediately claim the next task
+                        raise
+                    if answer and answer.get('accepted'):
+                        store.ack(event_id)
+                        log.info('Synced observation %s: %s',event_id,answer.get('summary',{}))
+                    continue
+                wake.wait(2);wake.clear()
+            except requests.HTTPError as exc:
+                if exc.response is not None and exc.response.status_code in (401,403):blocked.set()
+                log.warning('Central API unavailable; keeping local results (%s)',type(exc).__name__)
+                wake.wait(5);wake.clear();catalog_at=0
             except requests.RequestException as exc:
-                failures += 1
-                log.warning('Server connection unavailable (%s); retrying', type(exc).__name__)
-                STOP.wait(min(60, 2 ** min(failures, 6)))
+                log.warning('Central API unreachable; local collection continues (%s)',type(exc).__name__)
+                wake.wait(5);wake.clear();catalog_at=0
+            except ValueError as exc:
+                blocked.set()
+                log.error('Worker state/configuration mismatch: %s',str(exc))
+                STOP.wait(30)
 
 
 if __name__ == '__main__':
+    os.umask(0o077)
+    from worker_store import Store
+    store = Store(); wake = threading.Event(); blocked = threading.Event()
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
     signal.signal(signal.SIGTERM, lambda *_: STOP.set())
     signal.signal(signal.SIGINT, lambda *_: STOP.set())
     slots = max(1, min(2, int(os.environ.get('WATCHER_CONCURRENCY', '2'))))
-    threads = [threading.Thread(target=lambda: Worker().run(), name=f'worker-slot-{i}', daemon=True) for i in range(slots)]
+    def thread_failed(args):
+        log.critical('Worker thread failed; restarting with persistent state', exc_info=(args.exc_type,args.exc_value,args.exc_traceback))
+        STOP.set()
+    threading.excepthook = thread_failed
+    threads = [threading.Thread(target=lambda: Worker().run(store, wake, blocked), name=f'worker-slot-{i}', daemon=True) for i in range(slots)]
+    threads.append(threading.Thread(target=lambda: Worker().control(store, wake, blocked), name='worker-sync', daemon=True))
     for thread in threads: thread.start()
     while not STOP.wait(1):
         if not any(t.is_alive() for t in threads): break

@@ -840,5 +840,9 @@
   "Worker status temporarily unavailable": "Tạm thời chưa lấy được trạng thái worker",
   "Waiting for a task": "Đang chờ nhận việc",
   "Completed": "Đã hoàn tất",
-  "Task": "Công việc"
+  "Task": "Công việc",
+  "Workers keep local queues and automatically sync results to the central server.": "Các máy lưu hàng đợi cục bộ và tự đồng bộ kết quả về máy chủ.",
+  "Local queue (last reported)": "Hàng đợi cục bộ (báo gần nhất)",
+  "retained for review": "kết quả giữ lại để kiểm tra",
+  "results to sync": "kết quả chờ đồng bộ"
 }
