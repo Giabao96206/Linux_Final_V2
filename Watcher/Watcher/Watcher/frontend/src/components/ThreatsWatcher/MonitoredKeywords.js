@@ -1,3 +1,4 @@
+import { parseArticleRows } from '../../utils/articleRows';
 import { uiText } from '../../i18n';
 import React, { Component, Fragment } from 'react';
 import { connect } from 'react-redux';
@@ -56,14 +57,7 @@ const SOURCES_FILTER_CONFIG = [
 ];
 
 function parsePostUrls(posturls = []) {
-    return posturls.map((raw, idx) => {
-        const commaIdx = raw.indexOf(',');
-        const url  = commaIdx > -1 ? raw.slice(0, commaIdx) : raw;
-        const dateStr = commaIdx > -1 ? raw.slice(commaIdx + 1) : null;
-        let domainName = '';
-        try { domainName = new URL(url).hostname; } catch (_) { domainName = url; }
-        return { id: idx, url, domainName, created_at: dateStr };
-    });
+    return parseArticleRows(posturls);
 }
 
 

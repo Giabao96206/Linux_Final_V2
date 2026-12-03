@@ -2,6 +2,7 @@ import { uiText } from '../../i18n';
 import React, {Component, Fragment} from 'react';
 import Toast from 'react-bootstrap/Toast';
 import TableManager from '../common/TableManager';
+import { parseArticleRows } from '../../utils/articleRows';
 
 const FILTER_CONFIG = [];
 
@@ -48,28 +49,10 @@ export class PostUrls extends Component {
         }
     };
 
-    parsePostUrls = () => {
-        return this.props.postUrls.map((url_date, index) => {
-            let url = url_date.split(',', 2)[0];
-            let date = new Date(url_date.split(',', 2)[1]);
-            
-            const urlParts = url.split('//', 2);
-            if (!urlParts[1]) {
-                console.warn('Invalid URL format:', url);
-                return null;
-            }
-            
-            let domainName = urlParts[1].split('/', 20)[0];
-            
-            return {
-                id: index,
-                url: url,
-                domainName: domainName,
-                title: this.getTitleAtUrl(url),
-                created_at: date.toISOString()
-            };
-        }).filter(item => item !== null);
-    };
+    parsePostUrls = () => parseArticleRows(this.props.postUrls).map(item => ({
+        ...item,
+        title: this.getTitleAtUrl(item.url),
+    }));
 
     render() {
         let title;
@@ -166,7 +149,7 @@ export class PostUrls extends Component {
                                                                 <td className={this.checkUrlState(item.url)}>{item.domainName}</td>
                                                                 <td className={this.checkUrlState(item.url)}>{item.title}</td>
                                                                 <td className={"text-end " + this.checkUrlState(item.url)}>
-                                                                    {new Date(item.created_at).toLocaleString()}
+                                                                    {item.created_at ? new Date(item.created_at).toLocaleString() : '—'}
                                                                 </td>
                                                             </tr>
                                                         ))

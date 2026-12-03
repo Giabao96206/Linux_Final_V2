@@ -3,6 +3,7 @@ import React, { Component } from 'react';
 import { Line } from 'react-chartjs-2';
 import moment from 'moment';
 import PropTypes from 'prop-types';
+import { parseArticleRows } from '../../utils/articleRows';
 
 const C = {
     primary: { solid: '#4e73df', faded: 'rgba(78,115,223,0.12)', hover: 'rgba(78,115,223,1)' },
@@ -18,12 +19,10 @@ class TrendChart extends Component {
         const { postUrls = [], word } = this.props;
 
         const dateMap = {};
-        postUrls.forEach(element => {
-            try {
-                const raw = element.split(',', 2)[1].split(' ', 2)[0];
-                const date = moment(new Date(raw)).format('YYYY-MM-DD');
-                if (date !== 'Invalid date') dateMap[date] = (dateMap[date] || 0) + 1;
-            } catch (_) {}
+        parseArticleRows(postUrls).forEach(({ created_at }) => {
+            if (!created_at) return;
+            const date = moment(created_at).format('YYYY-MM-DD');
+            dateMap[date] = (dateMap[date] || 0) + 1;
         });
 
         const sorted = Object.entries(dateMap)
