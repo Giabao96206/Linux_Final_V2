@@ -137,10 +137,17 @@ class DnsTwistedViewSet(viewsets.ModelViewSet):
     pagination_class = StandardResultsSetPagination
     
     def get_queryset(self):
-        return DnsTwisted.objects.select_related(
+        rows = DnsTwisted.objects.select_related(
             'dns_monitored',
             'keyword_monitored'
         ).order_by('-created_at')
+        target = self.request.query_params.get('dns_monitored')
+        if target:
+            from rest_framework.exceptions import ValidationError
+            if not target.isdigit() or int(target) <= 0:
+                raise ValidationError({'dns_monitored': 'A positive numeric ID is required.'})
+            rows = rows.filter(dns_monitored_id=int(target))
+        return rows
 
 
 # Alert Viewset
@@ -251,3 +258,32 @@ def _cluster_dns_snapshot(task):
             'finished_at': task.last_completed.isoformat() if task.last_completed else None,
             'new_alerts': task.summary.get('new_alerts'), 'total_alerts': task.summary.get('total_alerts'),
             'error': 'scan_failed' if state == 'failed' else None}
+
+
+class DomainCheckView(APIView):
+    """Read-only check; no target HTTP requests or changes to monitoring lists."""
+    from rest_framework.throttling import UserRateThrottle
+
+    class CheckThrottle(UserRateThrottle):
+        scope = 'domain_check'
+        rate = '10/min'
+
+    permission_classes = [permissions.IsAuthenticated]
+    throttle_classes = [CheckThrottle]
+
+    def post(self, request):
+        if not (request.user.has_perm('dns_finder.view_dnsmonitored')
+                and request.user.has_perm('dns_finder.view_phishingreport')
+                and request.user.has_perm('common.view_legitimatedomain')):
+            return Response({'code': 'domain_check_permission_denied'}, status=403)
+        if not isinstance(request.data, dict):
+            return Response({'code': 'invalid_domain'}, status=400)
+        from .domain_check import check_domain
+        domain = request.data.get('domain', '')
+        reference = request.data.get('reference_domain', '')
+        if not isinstance(reference, str):
+            return Response({'code': 'invalid_reference_domain'}, status=400)
+        try:
+            return Response(check_domain(domain, reference.strip()))
+        except ValueError:
+            return Response({'code': 'invalid_domain'}, status=400)

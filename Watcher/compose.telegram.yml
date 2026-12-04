@@ -1,0 +1,19 @@
+# Use with compose.vm.yml and compose.cluster.yml on the CENTRAL host.
+services:
+  telegram_bot:
+    image: ghcr.io/thalesgroup-cert/watcher:latest
+    restart: unless-stopped
+    env_file: .env.telegram
+    environment:
+      PYTHONUNBUFFERED: '1'
+      TZ: Asia/Ho_Chi_Minh
+    command: [python, /app/telegram_bot.py]
+    volumes:
+      - ./telegram_bot.py:/app/telegram_bot.py:ro
+      - ./telegram_text.py:/app/telegram_text.py:ro
+      - telegram_state:/var/lib/watcher-telegram
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+volumes:
+  telegram_state:

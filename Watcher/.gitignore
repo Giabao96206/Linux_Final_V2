@@ -342,3 +342,5 @@ ADMIN-CREDENTIALS.local
 
 # Private per-machine worker enrollment files
 .worker-secrets/
+
+!.env.telegram.example

@@ -4,6 +4,7 @@ from rest_framework import viewsets, permissions, status
 logger = logging.getLogger('watcher.threats_watcher')
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from rest_framework.pagination import PageNumberPagination
 from django.utils import timezone
 from django.db.models import Prefetch
 from datetime import timedelta
@@ -23,6 +24,14 @@ def _timeline_prefetch(to_attr='_timeline_events'):
     )
 
 
+def compact_page(request, queryset):
+    pager = PageNumberPagination()
+    pager.page_size = 6
+    pager.page_size_query_param = 'page_size'
+    pager.max_page_size = 50
+    return pager.get_paginated_response(list(pager.paginate_queryset(queryset, request)))
+
+
 class SourceViewSet(viewsets.ModelViewSet):
     """
     CRUD for RSS feed sources.
@@ -31,6 +40,13 @@ class SourceViewSet(viewsets.ModelViewSet):
     queryset = Source.objects.all()
     permission_classes = [permissions.DjangoModelPermissionsOrAnonReadOnly]
     serializer_class = SourceSerializer
+
+    @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated])
+    def compact(self, request):
+        rows = Source.objects.order_by('id')
+        if request.query_params.get('url'):
+            rows = rows.filter(url=request.query_params['url'][:750])
+        return compact_page(request, rows.values('id', 'url', 'last_checked', 'last_status_code'))
 
     def get_queryset(self):
         queryset = Source.objects.all().prefetch_related(_timeline_prefetch())
@@ -155,6 +171,13 @@ class MonitoredKeywordViewSet(BulkCreateMixin, BulkActionMixin, viewsets.ModelVi
     bulk_update_fields = ('level',)
     permission_classes = [permissions.DjangoModelPermissionsOrAnonReadOnly]
     serializer_class = MonitoredKeywordSerializer
+
+    @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated])
+    def compact(self, request):
+        rows = MonitoredKeyword.objects.order_by('id')
+        if request.query_params.get('name'):
+            rows = rows.filter(name__iexact=request.query_params['name'][:100])
+        return compact_page(request, rows.values('id', 'name', 'occurrences', 'last_seen', 'level'))
 
     def get_queryset(self):
         return MonitoredKeyword.objects.all().prefetch_related(_timeline_prefetch())
